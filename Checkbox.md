@@ -47,7 +47,7 @@ example_checkbox->get_state();
 
 _NOTE 1:_ You can go to `FGUI/controls/checkbox.hh` for more info about these functions.
 
-<h5>Usage:</h5>
+<h6>Usage:</h6>
 
 ```cpp
 if (example_checkbox->get_state()) 
