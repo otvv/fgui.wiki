@@ -26,10 +26,10 @@ example_checkbox->set_identificator("variable.my_checkbox");
 window->add_control(~you know what to put here~);
 ```
 
-You can use macros to add an element too.
+You can use a macro to add an element aswell:
 
 ```cpp
-ADD_CHECKBOX(example_checkbox, 15, 15,  "My Checkbox", "variable.my_checkbox", element_font, window);
+ADD_CHECKBOX(example_checkbox, 15, 15, "My Checkbox", "variable.my_checkbox", element_font, window);
 ```
 
 <h4> How to use the element:</h4>
