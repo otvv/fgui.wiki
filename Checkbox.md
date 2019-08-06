@@ -32,8 +32,30 @@ You can use macros to add an element too.
 ADD_CHECKBOX(example_checkbox, 15, 15,  "My Checkbox", "variable.my_checkbox", element_font, window);
 ```
 
+<h4> How to use the element:</h4>
+
+It's really simple, we will be using the pointer that you declared earlier.
+
+Since this framework is made using object oriented programming, we can use that to our advantage, so we won't need to declare extra variables and bound it to our control, we can just call the function that checks if the checkbox is "checked" or not.
+
+```cpp
+example_checkbox->get_state();
+```
+
+
+_NOTE 1:_ You can go to `FGUI/controls/checkbox.hh` for more info about these functions.
+
+<h5>Example:</h5>
+
+```cpp
+if (example_checkbox->get_state()) 
+{
+      // do something
+}
+```
+
 ***
 
-Macros
+# Macros
 
 You can know more about macros [here](https://github.com/iFloody/fgui/wiki/Macros).
