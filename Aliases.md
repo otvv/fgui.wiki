@@ -3,7 +3,7 @@
 <h4>Here is where the magic happens:</h4>
 
 So, you're probably wondering how this framework can work on so many graphics APIs right? Well, the answer to that is simple. We will use aliases. (..Or templates. Honestly, I couldn't came up with a better name.)
-I won't explain what an alias is or does, but in C the closest thing you can find is a `typedef`. If you know how a typedef works this won't be a problem for you.
+I won't explain what an alias is or does, but in C the closest thing you can find is a `typedef`. If you are familiar with function hooking this won't be a problem for you.
 
 <h4>Setting up:</h4>
 
