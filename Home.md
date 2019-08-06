@@ -8,5 +8,5 @@
 
 * [First Steps](https://github.com/iFloody/fgui/wiki/First-Steps)
 * [Proxies](https://github.com/iFloody/fgui/wiki/Proxies)
-* [Implementation]Implementation(https://github.com/iFloody/fgui/wiki/Implementation)
+* [Implementation](https://github.com/iFloody/fgui/wiki/Implementation)
 ```
