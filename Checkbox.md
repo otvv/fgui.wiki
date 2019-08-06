@@ -23,8 +23,10 @@ example_checkbox->set_title("My Checkbox");
 example_checkbox->set_font(element_font);
 example_checkbox->set_position(15, 15);
 example_checkbox->set_identificator("variable.my_checkbox");
-window->add_control(~you know what to put here~);
+parent->add_control(~you know what to put here~);
 ```
+
+(`parent` being a pointer to the container class or a groupbox.)
 
 You can use a macro to add an element aswell:
 
