@@ -3,7 +3,7 @@
 <h4>What it does?</h4>
 
 It's a control that allows the user to make a binary choice. (true or false.)
-I don't think there's much to explain here, since it's pretty obvious what a checkbox do.
+I don't think there's much to explain here, since it's pretty obvious what it does.
 
 <h4>Implementing the element into a window:</h4>
 
