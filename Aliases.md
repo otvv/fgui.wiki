@@ -69,10 +69,9 @@ _NOTE 1.2:_ "input_variables.keys" and "input_variables.old_keys" being a boolea
 
 After setting up your wrapper functions, or switching the arguments to match the templates, you will need to replace the aliases with your functions.
 
-<h6>How can you do that?</h6>
+<h6>How can I do that?</h6>
 
-It's simple. FOllow the code to replace the aliases with your own functions. 
-
+It's simple. Follow the code above and replace the aliases with your own functions. 
 
 ```cpp
 fgui::render.rectangle = rectangle;
