@@ -31,7 +31,7 @@ parent->add_control(~you know what to put here~);
 You can use a macro to add an element aswell:
 
 ```cpp
-ADD_CHECKBOX(example_checkbox, 15, 15, "My Checkbox", "variable.my_checkbox", element_font, window);
+ADD_CHECKBOX(example_checkbox, 15, 15, "My Checkbox", "variable.my_checkbox", element_font, parent);
 ```
 
 <h4> How to use the element:</h4>
