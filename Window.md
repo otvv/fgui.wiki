@@ -31,9 +31,10 @@ The framework uses a seperate cursor system to windows, and in order to display 
 window->update();
 window->draw();
 draw_cursor();
+
 ```
 ***
 
 ### What's next
 
-Now that you learned how to create and draw a simple window, you'll need to learn about [elements](https://github.com/iFloody/fgui/wiki/Elements) and [macros](https://github.com/iFloody/fgui/wiki/Macros).
+Now that you have learned how the container system works, you will need to learn about [elements](https://github.com/iFloody/fgui/wiki/Elements) and [macros](https://github.com/iFloody/fgui/wiki/Macros).
