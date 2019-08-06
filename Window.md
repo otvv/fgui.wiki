@@ -21,6 +21,7 @@ window->update();
 window->draw();
 ```
 It will result in a window being generated.
+
 **NOTE:** Although it only makes a 1 frame difference, the draw function should be called after the update function, in order to accurately display how the menu is positioned.
 
 In the container class's update function, the cursor style is changed.
