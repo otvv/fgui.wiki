@@ -62,7 +62,9 @@ void poll_input()
 ```
 
 _NOTE 1.0:_ Note that the first function is following the rectangle template declared on the aliases header file.
+
 _NOTE 1.1_ The second function doesn't have any arguments.
+
 _NOTE 1.2:_ "input_variables.keys" and "input_variables.old_keys" being a boolean array with size 256 and input_variables.cursor being a fgui::point variable. (Take a look at: `FGUI/dependencies/definitions.hh`.)
 
 After setting up your wrapper functions, or switching the arguments to match the templates, you will need to replace the aliases with your functions.
