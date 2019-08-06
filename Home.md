@@ -6,8 +6,7 @@
 
 <h4>Setup Guide:</h4>
 
-```
-* First Steps
-* Proxies
-* Example Implementation
+* [First Steps](https://github.com/iFloody/fgui/wiki/First-Steps)
+* [Proxies](https://github.com/iFloody/fgui/wiki/Proxies)
+* [Implementation]Implementation(https://github.com/iFloody/fgui/wiki/Implementation)
 ```
