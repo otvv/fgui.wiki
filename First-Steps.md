@@ -9,4 +9,4 @@
 ***
 
 ### What's next?
-Next we will learn what a [proxy/template](https://github.com/iFloody/fgui/wiki/Proxies) is and how to setup them. 
+Next we will start implementing/setting up [proxy/template](https://github.com/iFloody/fgui/wiki/Proxies).
