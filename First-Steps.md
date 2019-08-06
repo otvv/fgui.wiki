@@ -9,4 +9,4 @@
 ***
 
 ### What's next?
-Next we will start implementing/setting up [proxies/templates](https://github.com/iFloody/fgui/wiki/Proxies).
+Next we will start implementing/setting up [aliases/templates](https://github.com/iFloody/fgui/wiki/Aliases).
