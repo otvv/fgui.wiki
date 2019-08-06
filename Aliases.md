@@ -17,7 +17,7 @@ There you will find something like this:
 ```cpp 
 using rectangle_alias = std::add_pointer_t<void(int x, int y, int width, int height, fgui::color color)>;
 ```
-* Where `x and y` being the position where the sape will be drawned on the screen;
+* Where `x and y` being the position where the rectangle will be drawned on the screen;
 * `width and height` being the size.
 * And color is a class with a constructor that holds 3 or 4 integer values. `(fgui::color(255, 0, 0)` basically it uses RGBA as a color system.
 
