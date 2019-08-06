@@ -13,7 +13,7 @@ Here, you'll understand why this framework can work with DirectX, OpenGL, Vulkan
 
 In the `FGUI/dependencies` folder you'll find a file called _"aliases.hh"_. This is the file containing all aliases that the framework can use. (Text, Rectangles, Lines, etc.)
 
-There: you'll find something like this:
+There you will find something like this:
 ```cpp 
 using rectangle_alias = std::add_pointer_t<void(int x, int y, int width, int height, fgui::color color)>;
 ```
