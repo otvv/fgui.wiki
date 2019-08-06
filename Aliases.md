@@ -29,9 +29,9 @@ using poll_input_alias = std::add_pointer_t<void()>;
 
 Now it's the not so fun part. You'll need to have your own drawing/input functions. (If you're using this for a cheat, you'll probably be using DirectX and WinAPI, so you won't have any trouble finding the functions.)
 
-**In this example I'll be using Valve's DirectX/OpenGL Wrapper called Surface and the Input System interface.**
+**In this example I'll be using Valve's DirectX/OpenGL Wrapper called Surface and their Input System interface.**
 
-### What we will have to do next: 
+### What we will have to do is: 
 * Have functions matching the template declared on the aliases header file.
 * Replace the templates with your own functions.
 
