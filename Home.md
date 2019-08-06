@@ -9,7 +9,7 @@
 * [First Steps](https://github.com/iFloody/fgui/wiki/First-Steps)
 * [Aliases](https://github.com/iFloody/fgui/wiki/Aliases)
 * [Creating your first Window](https://github.com/iFloody/fgui/wiki/Window)
-* [Macros](https:://github.com/iFloody/fgui/wiki/Macros)
+* [Macros](https://github.com/iFloody/fgui/wiki/Macros)
 * [Fonts]()
 
 <h4>Elements:</h4>
