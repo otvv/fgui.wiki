@@ -56,7 +56,7 @@ ADD_CHECKBOX(example_checkbox, 15, 15, "My Checkbox", "variable.my_checkbox", el
 
 It's really simple, we will be using the pointer that you declared earlier.
 
-Since this framework is made using object oriented programming, we can use that to our advantage, so we won't need to declare extra variables and bound it to our control, we can just call the function that checks if the checkbox is "checked" or not.
+Since this framework was built using object oriented programming, we can use that to our advantage, so we won't need to declare extra variables and bound it to our control, we can just call the function that checks if the checkbox is "checked" or not.
 
 ```cpp
 example_checkbox->get_state();
