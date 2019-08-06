@@ -31,11 +31,11 @@ Now it's the not so fun part. You'll need to have your own drawing/input functio
 
 **In this example I'll be using Valve's DirectX/OpenGL Wrapper called Surface and the Input System interface.**
 
-### What you want to do is: 
+### What we will have to do next: 
 * Have functions matching the template declared on the aliases header file.
 * Replace the templates with your own functions.
 
-<h4> Example: </h4>
+<h4>Example:</h4>
 
 ```cpp
 
@@ -45,8 +45,6 @@ void rectangle( int x, int y, int w, int h, fgui::color color )
 	ctx::game::surface->draw_filled_rect( x, y, x + w, y + h );
 }
 ```
-or
-
 ```cpp
 void poll_input() 
 {
@@ -77,3 +75,5 @@ _NOTE 2:_ Make sure to do that only once! I recommend doing this before your app
 
 
 _NOTE 3:_ I'll provide more examples on this page.
+
+***
