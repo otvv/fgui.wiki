@@ -19,4 +19,4 @@ std::shared_ptr<fgui::container> window
 
 ### What's next
 
-Now that you learned how to create and draw a simple window, you'll need to learn about the [elements](https://github.com/iFloody/fgui/wiki/Elements) and [macros]((https://github.com/iFloody/fgui/wiki/Elements).
+Now that you learned how to create and draw a simple window, you'll need to learn about the [elements](https://github.com/iFloody/fgui/wiki/Elements) and [macros](https://github.com/iFloody/fgui/wiki/Macros).
