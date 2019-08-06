@@ -4,7 +4,7 @@
 
 --INSERT DESCRIPTION HERE--
 
-<h4>Implementing the element into a window</h4>
+<h4>Implementing the element into a window:</h4>
 
 First you need to declare a pointer for this element:
 
