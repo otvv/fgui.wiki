@@ -90,4 +90,4 @@ _NOTE 2.3:_ I'll provide more examples on this page later.
 ***
 
 ### What's next?
-Next we will be starting to create our [window](https://github.com/iFloody/fgui/wiki/Window).
+Next you will learn how to create your first [window](https://github.com/iFloody/fgui/wiki/Window).
