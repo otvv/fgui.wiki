@@ -6,15 +6,12 @@
 
 <h4>Setup Guide:</h4>
 
-```
 * [First Steps](https://github.com/iFloody/fgui/wiki/First-Steps)
 * [Aliases](https://github.com/iFloody/fgui/wiki/Aliases)
 * [Creating our first Window](https://github.com/iFloody/fgui/wiki/Window)
-```
 
 <h4>Elements:</h4>
 
-```
 * [Container]()
 * [Button]()
 * [Checkbox]()
@@ -29,4 +26,3 @@
 * [Slider]()
 * [Textbox]()
 * [Tabs]()
-```
