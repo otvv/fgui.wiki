@@ -63,6 +63,7 @@ void poll_input()
 ```
 
 _NOTE 1:_ My rectangle function is following the template declared on the aliases header file.
+
 _NOTE 1.2:_ "input_variables.keys" being an array with size 256 and cursor.x being a fgui::point variable. (Take a look at `FGUI/dependencies/definitions.hh`.)
 
 After setting up your wrapper functions, or switching the arguments to match the templates you'll need to replace the aliases with your own functions.
