@@ -2,7 +2,8 @@
 
 <h4>What it does?</h4>
 
---INSERT DESCRIPTION HERE--
+It's a control that allows the user to make a binary choice. (true or false.)
+I don't think there's much to explain here, since it's pretty obvious what a checkbox do.
 
 <h4>Implementing the element into a window:</h4>
 
@@ -14,16 +15,33 @@ std::shared_ptr<fgui::checkbox> example_checkbox;
 
 <h6>Setting up the checkbox</h6>
 
---POINT OUT THE MANDATORY STUFF FOR A ELEMENT TO WORK (FONT, ELEMENT TO BE BOUND, etc)--
+Before we start setting up our checkbox, you will need 2 things: 
+
+* A parent control. (It can be a container or a groupbox.)
+* A font. (You can use the `fgui::element_font` struct to help you with that.)
+
+<h6>Example:</h6>
+
+```cpp
+Template: { FONT_FAMILY, FONT_SIZE, FONT_FLAGS, BOLD };
+
+fgui::element_font element_foint = { "Tahoma", 12, 0x010 /* ANTIALIAS */, false };
+```
+
+Or you can declare the font manually for each element.
+
+```cpp
+example_checkbox->set_font("Tahoma", 12, 0x010 /* ANTIALIAS */, false);
+```
 
 Now we can start setting up the checkbox.
 
 ```cpp
 example_checkbox->set_title("My Checkbox");
-example_checkbox->set_font(element_font);
+example_checkbox->set_font(element_font)
 example_checkbox->set_position(15, 15);
 example_checkbox->set_identificator("variable.my_checkbox");
-parent->add_control(~you know what to put here~);
+parent->add_control(example_checkbox, -1, false); /* element, element_to_be_bound (defaults to -1) and manual size (defaults to false) */
 ```
 
 (`parent` being a pointer to the container class or a groupbox.)
