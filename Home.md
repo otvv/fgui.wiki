@@ -6,7 +6,27 @@
 
 <h4>Setup Guide:</h4>
 
+```
 * [First Steps](https://github.com/iFloody/fgui/wiki/First-Steps)
-* [Proxies](https://github.com/iFloody/fgui/wiki/Proxies)
-* [Implementation](https://github.com/iFloody/fgui/wiki/Implementation)
+* [Aliases](https://github.com/iFloody/fgui/wiki/Aliases)
+* [Creating our first Window](https://github.com/iFloody/fgui/wiki/Window)
+```
+
+<h4>Elements:</h4>
+
+```
+* [Container]()
+* [Button]()
+* [Checkbox]()
+* [Color List]()
+* [Color Picker]()
+* [Combobox]()
+* [Groupbox]()
+* [Keybinder]()
+* [Label]()
+* [Listbox]()
+* [Multibox]()
+* [Slider]()
+* [Textbox]()
+* [Tabs]()
 ```
