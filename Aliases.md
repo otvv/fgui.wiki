@@ -77,3 +77,6 @@ _NOTE 2:_ Make sure to do that only once! I recommend doing this before your app
 _NOTE 3:_ I'll provide more examples on this page.
 
 ***
+
+### What's next?
+Next we will be starting to create our [window](https://github.com/iFloody/fgui/wiki/Window).
