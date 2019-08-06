@@ -16,7 +16,7 @@
 
 * [Container]()
 * [Button]()
-* [Checkbox]()
+* [Checkbox](https://github.com/iFloody/fgui/wiki/Checkbox)
 * [Color List]()
 * [Color Picker]()
 * [Combobox]()
