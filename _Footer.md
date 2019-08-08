@@ -1,1 +1,1 @@
-You can also read the framework code for more info.
+You can also read the framework code for aditional info.
