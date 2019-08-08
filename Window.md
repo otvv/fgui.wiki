@@ -12,29 +12,51 @@ In this example I'll be using a simple shared pointer.
 ```cpp 
 std::shared_ptr<fgui::container> window
 ```
-The `container` class holds various elements and is used in this framework as windows and groupboxes.
-Elements, including other containers, registered inside of a container will be drawn and updated in a loop running inside of the containers draw and update functions respectively. If the container is run without being registered as an element in another container, meaning it does not have a parent, it will function as a window.
+The `container` element have 2 modes: The window mode and the container mode. The window mode is enabled when you don't have a parent element bound to the window/container. And the container mode gets enabled when you do have a parent element bound to the container.
+Elements (controls), tabs, and other containers, registered inside of another container will be drawn and updated in a loop inside the parent container. (aka. The main window or the container working as a groupbox.)
 
-If you run the element updates for a container that is not added to another container like so;
-```cpp 
+Now that you know the basics of a container, you can start setting up your window.
+
+<h4>Setting up your first window:</h4>
+
+What you will need to do:
+
+* Initialize the pointer that you declared earlier;
+* Setup the window (Size, position, name, etc);
+* Draw the menu
+
+```cpp
+window->set_position(200, 200) /* window position on your screen */
+window->set_size(720, 345) /* window size */
+window->set_font("Tahoma", 12, 0x080 /* SHADOW */, true); /* family name, font size, font flag, bold */
+window->set_title("Hello World); /* window title */
+window->set_key(KEY_INSERT); /* toggle key */
+```
+<h5>Setting up the cursor:</h5>
+For your window work properly you will need to set up the type of cursor you want to use aswell the cursor state. (Unlocked/Locked.)
+
+```cpp
+fgui::set_cursor(fgui::cursor_type::ARROW); /* cursor type */
+fgui::set_cursor_state(fgui::cursor_state::UNLOCKED); /* cursor state */
+```
+You can take a look at `FGUI/definitions/definitions.hh` for more info about the types of cursors.
+
+<h4>Now what?</h4>
+
+For your window draw properly you will need to call these three functions:
+
+```cpp
 window->update();
 window->draw();
+fgui::draw_cursor();
 ```
-It will result in a window being generated.
 
-**NOTE:** Although it only makes a 1 frame difference, the draw function should be called after the update function, in order to accurately display how the menu is positioned.
+_NOTE 1:_ Although it only makes a 1 frame difference, the draw function should be called after the update function. (In order to accurately display how the menu is positioned.)
 
-In the container class's update function, the cursor style is changed.
-The framework uses a seperate cursor system to windows, and in order to display the cursor you need to call `draw_cursor();` after the main window as such:
+Congratulations, You've just created and drawned your first window!
 
-```cpp 
-window->update();
-window->draw();
-draw_cursor();
-
-```
 ***
 
 ### What's next
 
-Now that you have learned how the container system works, you will need to learn about [elements](https://github.com/iFloody/fgui/wiki/Elements) and [macros](https://github.com/iFloody/fgui/wiki/Macros).
+Now that you have learned how the container system works, you will need to learn more about [elements](https://github.com/iFloody/fgui/wiki/Elements) and [macros](https://github.com/iFloody/fgui/wiki/Macros) (This can make your life very easy).
