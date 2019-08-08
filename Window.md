@@ -67,15 +67,15 @@ void render_window()
     fgui::input.poll_input();
 
     // window toggle 
-    if (fgui::input.get_key_press(fgui::button_code::KEY_HOME))
-        ctx::container->set_state(!ctx::container->get_state());
+    if (fgui::input.get_key_press(KEY_HOME))
+        window->set_state(!window->get_state());
     
     // check if the container is opened
-    if (ctx::container->get_state()) {
+    if (window->get_state()) {
         
         // draw and update the window
-        ctx::container->update();
-        ctx::container->draw();
+        window->update();
+        window->draw();
     
         // draw cursor
         fgui::cursors();
