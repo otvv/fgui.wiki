@@ -7,7 +7,7 @@ So you can create a new pointer for the window, make a unordered_map for the ele
 
 ### Example:
 
-In this example I'll be using a simple shared pointer. 
+In this example I will be using a simple shared pointer. 
 
 ```cpp 
 std::shared_ptr<fgui::container> window
