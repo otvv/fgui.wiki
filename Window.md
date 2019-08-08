@@ -26,8 +26,8 @@ What you will need to do:
 * Draw the menu
 
 ```cpp
-window->set_position(200, 200) /* window position on your screen */
-window->set_size(720, 345) /* window size */
+window->set_position(200, 200); /* window position on your screen */
+window->set_size(720, 345); /* window size */
 window->set_font("Tahoma", 12, 0x080 /* SHADOW */, true); /* family name, font size, font flag, bold */
 window->set_title("Hello World); /* window title */
 window->set_key(KEY_INSERT); /* toggle key */
