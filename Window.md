@@ -43,7 +43,7 @@ You can take a look at `FGUI/definitions/definitions.hh` for more info about the
 
 <h4>Now what?</h4>
 
-For your window draw properly you will need to call these three functions:
+For your window work properly you will need to call these three functions:
 
 ```cpp
 window->update();
