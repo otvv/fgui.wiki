@@ -71,7 +71,8 @@ void render_window()
         window->set_state(!window->get_state());
     
     // check if the container is opened
-    if (window->get_state()) {
+    if (window->get_state()) 
+    {
         
         // draw and update the window
         window->update();
