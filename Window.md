@@ -30,7 +30,6 @@ window->set_position(200, 200); /* window position on your screen */
 window->set_size(720, 345); /* window size */
 window->set_font("Tahoma", 12, 0x080 /* SHADOW */, true); /* family name, font size, font flag, bold */
 window->set_title("Hello World"); /* window title */
-window->set_key(KEY_INSERT); /* toggle key */
 ```
 <h5>Setting up the cursor:</h5>
 For your window work properly you will need to set up the type of cursor you want to use aswell the cursor state. (Unlocked/Locked.)
@@ -43,15 +42,48 @@ You can take a look at `FGUI/definitions/definitions.hh` for more info about the
 
 <h4>Now what?</h4>
 
-For your window work properly you will need to call these three functions:
+For your window work properly you will need to call these four functions:
 
 ```cpp
+fgui::input.poll_input();
 window->update();
 window->draw();
 fgui::draw_cursor();
 ```
 
-_NOTE 1:_ Although it only makes a 1 frame difference, the draw function should be called after the update function. (In order to accurately display how the menu is positioned.)
+_NOTE 1:_ Remember to call the `poll_input` function before all others.
+
+_NOTE 2:_ You can make a little wrapper for all that, to make your life easier: 
+
+```cpp
+void render_window() 
+{    
+   /*
+    * This will change in the future.
+    * The goal is for the framework do all the heavy work for you.
+    */
+
+    // poll input (this needs to be called before you use any input functions)
+    fgui::input.poll_input();
+
+    // window toggle 
+    if (fgui::input.get_key_press(fgui::button_code::KEY_HOME))
+        ctx::container->set_state(!ctx::container->get_state());
+    
+    // check if the container is opened
+    if (ctx::container->get_state()) {
+        
+        // draw and update the window
+        ctx::container->update();
+        ctx::container->draw();
+    
+        // draw cursor
+        fgui::cursors();
+    }
+}
+```
+
+_NOTE 3:_ Although it only makes a 1 frame difference, the draw function should be called after the update function. (In order to accurately display how the menu is positioned.)
 
 Congratulations, You've just created and drawned your first window!
 
