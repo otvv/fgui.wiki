@@ -12,10 +12,10 @@ In this example I will be using a simple shared pointer.
 ```cpp 
 std::shared_ptr<fgui::container> window
 ```
-The `container` element have 2 modes: The window mode and the container mode. The window mode is enabled when you don't have a parent element bound to the window/container. And the container mode gets enabled when you do have a parent element bound to the container.
-Elements (controls), tabs, and other containers, registered inside of another container will be drawn and updated in a loop inside the parent container. (aka. The main window or the container working as a groupbox.)
+The `container` element have 2 modes: The _window mode_ and the container mode. The window mode is enabled when you don't have a parent element bound to it. The _container mode_ gets enabled when you do have a parent element bound to the container so it starts behaving like a groupbox.
+Controls, tabs, and other containers, registered inside of another container will be drawn and updated in a loop inside the parent container. (aka. It can be the main container (window) or the container working as a groupbox.)
 
-Now that you know the basics of a container, you can start setting up your window.
+Now that you know the basics of the container element, you can start setting up your window.
 
 <h4>Setting up your first window:</h4>
 
