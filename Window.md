@@ -72,8 +72,7 @@ void render_window()
     
     // check if the container is opened
     if (window->get_state()) 
-    {
-        
+    {   
         // draw and update the window
         window->update();
         window->draw();
