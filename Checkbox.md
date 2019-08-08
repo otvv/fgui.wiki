@@ -41,20 +41,20 @@ example_checkbox->set_title("My Checkbox");
 example_checkbox->set_font(element_font)
 example_checkbox->set_position(15, 15);
 example_checkbox->set_identificator("variable.my_checkbox");
-parent->add_control(example_checkbox, -1, false); /* element, element_to_be_bound (defaults to -1) and manual size (defaults to false) */
+parent->add_control(example_checkbox, -1, false); /* element, element_page (defaults to -1) and manual size (defaults to false) */
 ```
 
 (`parent` being a pointer to the container class or a groupbox.)
 
-You can use a macro to add an element aswell:
+You can use the macro that comes with the framework aswell:
 
 ```cpp
 ADD_CHECKBOX(example_checkbox, 15, 15, "My Checkbox", "variable.my_checkbox", element_font, parent);
 ```
 
-<h4> How to use the element:</h4>
+<h4> How to use the checkbox:</h4>
 
-It's really simple, we will be using the pointer that you declared earlier.
+It's really simple, you can use the pointer that you've declared earlier.
 
 Since this framework was built using object oriented programming, we can use that to our advantage, so we won't need to declare extra variables and bound it to our control, we can just call the function that checks if the checkbox is "checked" or not.
 
@@ -62,8 +62,8 @@ Since this framework was built using object oriented programming, we can use tha
 example_checkbox->get_state();
 ```
 
+_NOTE 1:_ You can go to `FGUI/controls/checkbox.hh` for more info about the checkbox functions.
 
-_NOTE 1:_ You can go to `FGUI/controls/checkbox.hh` for more info about these functions.
 
 <h6>Usage:</h6>
 
