@@ -85,8 +85,6 @@ void render_window()
 
 _NOTE 3:_ Although it only makes a 1 frame difference, the draw function should be called after the update function. (In order to accurately display how the menu is positioned.)
 
-Congratulations, You've just created and drawned your first window!
-
 ***
 
 ### What's next
