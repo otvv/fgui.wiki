@@ -34,24 +34,23 @@ window->set_position(200, 200); /* window position on your screen */
 window->set_size(720, 345); /* window size */
 window->set_font("Tahoma", 12, 0x080 /* SHADOW */, true); /* family name, font size, font flag, bold */
 window->set_title("Hello World"); /* window title */
-```
-_NOTE 1:_ If you plan on using multiple windows, you can use the function `register_window` located at `FGUI/handler/handler.hh`. All you have to do is setup the windows you want (following the code above or using macros) and then you can register them by with the `register_window` function.
+fgui::set_key(KEY_HOME); /* menu toggle key
+fgui::register_window(window); /* populate the window container */
 
-```cpp
-fgui::register_window(window);
-fgui::register_window(window2);
 ```
+_NOTE 1:_ If you plan on using multiple windows, All you have to do is make another pointer and setup it. (Following the code above.)
 
 _NOTE 2:_ You can use a macro to create your windows aswell. 
 
 ```cpp 
 fgui::element_font title_font = { "Tahoma", 12, 0x080 /* SHADOW */, true }; 
 
-ADD_WINDOW(window, 200, 200, "Hello World", 720, 345, title_font); /* position, window title, window size, window font */ 
-ADD_WINDOW(window2, 15, 15, "World Hello", 300, 450, title_font);
-```
+ADD_WINDOW(window, 200, 200, "Hello World", 720, 345, KEY_HOME, title_font); /* position, window title, window size, window font */ 
+ADD_WINDOW(window2, 15, 15, "World Hello", 300, 450, KEY_F1, title_font); 
 
-_NOTE 3:_ When using the macros you won't need to call the `register_window` function. (The macro does that for you.)
+// At some point you will be able to toggle windows using a element.
+```
+_NOTE 3:_ When using the macros you won't need to call the `register_window` and `set_key` functions. (The macro does that for you.)
 
 <h5>Setting up the cursor:</h5>
 For your window be able to work properly you will need to set up the type of cursor you want to use (Hand, Arrow, Pipette, IBeam) and the cursor state. (Unlocked/Locked)
@@ -69,70 +68,12 @@ _NOTE 2:_ You can set a custom cursor for a specific element. **E.g:** If the cu
 
 <h4>Now what?</h4>
 
-If you are going to use one window, you will need to call these four functions on your drawing thread:
+Now all you have to do is call this function: `fgui::render_windows` on your drawing thread.
 
 ```cpp
-fgui::input.poll_input();
-window->update();
-window->draw();
-fgui::draw_cursor();
+fgui::render_windows(window); /* window being the pointer of the first window you created. */
 ```
-
-_NOTE 1:_ Remember to call the `poll_input` function before all others.
-
-_NOTE 2:_ You can make a little wrapper for all that, to make your life easier: 
-
-```cpp
-void render_window() 
-{    
-   /*
-    * This will change in the future.
-    * The goal is for the framework do all the heavy work for you.
-    */
-
-    // poll input (this needs to be called before you use any input functions)
-    fgui::input.poll_input();
-
-    // window toggle 
-    if (fgui::input.get_key_press(KEY_HOME))
-        window->set_state(!window->get_state());
-    
-    // check if the container is opened
-    if (window->get_state()) 
-    {   
-        // draw and update the window
-        window->update();
-        window->draw();
-    
-        // draw cursor
-        fgui::draw_cursors();
-    }
-}
-```
-
-or if you are planning on using multiple windows:
-
-```cpp
-void render_windows() 
-{
-    // poll input (this needs to be called before you use any input functions)
-    fgui::input.poll_input();
-
-    // window toggle 
-    if (fgui::input.get_key_press(KEY_HOME))
-        window->set_state(!window->get_state());
-    
-    // check if the container is opened
-    if (window->get_state()) 
-    {   
-        // draw and update the window
-        fgui::render_window(window) /* You can use this or the method above. (This one is obviously cleaner,
-                                    * but I recommend using this if you are working with multiple windows.) */
-    }
-}
-```
-
-_NOTE 3:_ Although it only makes a 1 frame difference, the draw function should be called after the update function. (In order to accurately display how the menu is positioned.)
+_NOTE 1:_ If you have more than one window, you only need to pass the first one as an argument. The framework will handle the rest for you.
 
 ***
 
