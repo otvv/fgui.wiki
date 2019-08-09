@@ -35,6 +35,24 @@ window->set_size(720, 345); /* window size */
 window->set_font("Tahoma", 12, 0x080 /* SHADOW */, true); /* family name, font size, font flag, bold */
 window->set_title("Hello World"); /* window title */
 ```
+_NOTE 1:_ If you plan on using multiple windows, you can use the function `register_window` located at `FGUI/handler/handler.hh`. All you have to do is setup the windows you want (following the code above or using macros) and then you can register them by with the `register_window` function.
+
+```cpp
+fgui::register_window(window);
+fgui::register_window(window2);
+```
+
+_NOTE 2:_ You can use a macro to create your windows aswell. 
+
+```cpp 
+fgui::element_font title_font = { "Tahoma", 12, 0x080 /* SHADOW */, true }; 
+
+ADD_WINDOW(window, 200, 200, "Hello World", 720, 345, title_font); /* position, window title, window size, window font */ 
+ADD_WINDOW(window2, 15, 15, "World Hello", 300, 450, title_font);
+```
+
+_NOTE 3:_ When using the macros you won't need to call the `register_window` function. (The macro does that for you.)
+
 <h5>Setting up the cursor:</h5>
 For your window be able to work properly you will need to set up the type of cursor you want to use (Hand, Arrow, Pipette, IBeam) and the cursor state. (Unlocked/Locked)
 
@@ -84,7 +102,32 @@ void render_window()
         window->draw();
     
         // draw cursor
-        fgui::cursors();
+        fgui::draw_cursors();
+    }
+}
+```
+
+or 
+
+```cpp
+void render_windows() 
+{
+    // poll input (this needs to be called before you use any input functions)
+    fgui::input.poll_input();
+
+    // window toggle 
+    if (fgui::input.get_key_press(KEY_HOME))
+        window->set_state(!window->get_state());
+    
+    // check if the container is opened
+    if (window->get_state()) 
+    {   
+        // draw and update the window
+        fgui::render_window(window) /* You can use this or the method above (this one is obviously "cleaner"
+                                    * but this is intended to be used with multiple windows. (This will work 
+                                    * with one window too.) */
+        // draw cursor
+        fgui::draw_cursors();
     }
 }
 ```
