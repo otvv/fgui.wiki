@@ -48,7 +48,7 @@ _NOTE 2:_ You can set a custom cursor for a specific element. **E.g:** If the cu
 
 <h4>Now what?</h4>
 
-For your window work properly you will need to call these four functions:
+Before you do anything, make sure to call these four functions on your drawing thread:
 
 ```cpp
 fgui::input.poll_input();
