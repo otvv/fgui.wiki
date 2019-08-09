@@ -59,6 +59,9 @@ For your window be able to work properly you will need to set up the type of cur
 ```cpp
 fgui::set_cursor(fgui::cursor_type::ARROW); /* cursor type */
 fgui::set_cursor_state(fgui::cursor_state::UNLOCKED); /* cursor state */
+
+// macro version
+ADD_CURSOR(fgui::cursor_type::ARROW, fgui::cursor_state::UNLOCKED);
 ```
 _NOTE 1:_ You can take a look at `FGUI/definitions/definitions.hh` for more info about the cursors.
 
