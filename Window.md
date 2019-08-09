@@ -63,7 +63,7 @@ fgui::set_cursor_state(fgui::cursor_state::UNLOCKED); /* cursor state */
 // macro
 REGISTER_CURSOR(fgui::cursor_type::ARROW, fgui::cursor_state::UNLOCKED);
 ```
-_NOTE 1:_ You can take a look at `FGUI/definitions/definitions.hh` and `FGUI/handler/handler.hh` for more info about the cursors.
+_NOTE 1:_ You can take a look at `FGUI/definitions/definitions.hh` and `FGUI/handler/handler.hh` for more info about cursors.
 
 _NOTE 2:_ You can set a custom cursor for a specific element. **E.g:** If the cursor is on a color picker, change the cursor to a pippete.
 
