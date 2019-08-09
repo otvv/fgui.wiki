@@ -129,8 +129,6 @@ void render_windows()
         fgui::render_window(window) /* You can use this or the method above (this one is obviously "cleaner"
                                     * but this is intended to be used with multiple windows. (This will work 
                                     * with one window too.) */
-        // draw cursor
-        fgui::draw_cursors();
     }
 }
 ```
