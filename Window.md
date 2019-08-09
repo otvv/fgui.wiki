@@ -69,7 +69,7 @@ _NOTE 2:_ You can set a custom cursor for a specific element. **E.g:** If the cu
 
 <h4>Now what?</h4>
 
-Before you do anything, make sure to call these four functions on your drawing thread:
+If you are going to use one window, you will need to call these four functions on your drawing thread:
 
 ```cpp
 fgui::input.poll_input();
@@ -110,7 +110,7 @@ void render_window()
 }
 ```
 
-or 
+or if you are planning on using multiple windows:
 
 ```cpp
 void render_windows() 
@@ -126,9 +126,8 @@ void render_windows()
     if (window->get_state()) 
     {   
         // draw and update the window
-        fgui::render_window(window) /* You can use this or the method above (this one is obviously "cleaner"
-                                    * but this is intended to be used with multiple windows. (This will work 
-                                    * with one window too.) */
+        fgui::render_window(window) /* You can use this or the method above. (This one is obviously cleaner,
+                                    * but I recommend using this if you are working with multiple windows.) */
     }
 }
 ```
