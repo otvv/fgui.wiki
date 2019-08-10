@@ -34,8 +34,8 @@ window->set_position(200, 200); /* window position on your screen */
 window->set_size(720, 345); /* window size */
 window->set_font("Tahoma", 12, 0x080 /* SHADOW */, true); /* family name, font size, font flag, bold */
 window->set_title("Hello World"); /* window title */
-fgui::set_key(KEY_HOME); /* menu toggle key
-fgui::register_window(window); /* populate the window container */
+fgui::set_key(KEY_HOME); /* menu toggle key */
+fgui::register_window(window);
 
 ```
 _NOTE 1:_ If you plan on using multiple windows, All you have to do is make another pointer and setup it. (Following the code above.)
