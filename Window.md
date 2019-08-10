@@ -71,9 +71,9 @@ _NOTE 2:_ You can set a custom cursor for a specific element. **E.g:** If the cu
 Now all you have to do is call this function: `fgui::render_windows` on your drawing thread.
 
 ```cpp
-fgui::render_windows(window); /* window being the pointer of the first window you created. */
+fgui::render_windows();
 ```
-_NOTE 1:_ If you have more than one window, you only need to pass the first one as an argument. The framework will handle the rest for you.
+_NOTE 1:_ Even if you have more than one window, the framework will still handle all of them.
 
 ***
 
