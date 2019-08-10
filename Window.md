@@ -2,8 +2,8 @@
 
 <h4>Creating the window: </h4>
 
-This framework uses smart pointers for its elements (containers, controls, tabs, etc)
-So you can create a new pointer for the window, make a unordered_map for the elements, anything you want as long as it is/contains a smart pointer of the element you want to create.
+This framework uses smart pointers for its elements (more specifically shared pointers).
+So you can create a new pointer for the window, make a unordered_map for the elements, you can use anything you want as long as it is/contains a smart pointer of the element you want to create.
 
 ### Example:
 
