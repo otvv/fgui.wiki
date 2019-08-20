@@ -3,31 +3,32 @@
 <h4>Creating the window: </h4>
 
 This framework uses smart pointers for its elements (more specifically shared pointers).
-So you can create a new pointer for the window, make a unordered_map for the elements, you can use anything you want as long as it is/contains a smart pointer of the element you want to create.
+So you can create a new pointer for the window and make a unordered_map for the elements. You can use anything that you want as long as it is/contains a smart pointer of the element you want to create.
 
 ### Example:
 
-In this example I will be using a simple shared pointer. 
+In this example I will be using a normal shared pointer. 
 
 ```cpp 
 std::shared_ptr<fgui::container> window
 ```
-The `container` element have 2 modes: The _window mode_ and the container mode. The window mode is enabled when you don't have a parent element bound to it. The _container mode_ gets enabled when you do have a parent element bound to the container so it starts behaving like a groupbox.
-Controls, tabs, and other containers, registered inside of another container will be drawn and updated in a loop inside the parent container. (aka. It can be the main container (window) or the container working as a groupbox.)
+The `container` element have 2 modes: The _window mode_ and the _container mode_. The window mode is enabled when you don't have a parent element bound to it. The _container mode_ is enabled when you have a parent element bound to the container so it will start behaving like a [groupbox](https://github.com/iFloody/fgui/wiki/Groupbox).
+Controls, Tabs, and other Containers (groupboxes) that are registered inside of a parent container will be drawned and updated in a loop inside the parent container.
 
-Now that you know the basics of the container element, you can start setting up your window.
+Now that you know the basics of this element, you can start setting up your first window.
 
-<h4>Setting up your first window:</h4>
+<h4>Setting up the window:</h4>
 
 What you will need to do:
 
 * Initialize the pointer that you declared earlier;
-* Setup the window (Size, position, name, etc);
+* Setup the window (Size, position, title, font, etc);
+* Setup the input system (Cursor and state)
 * Draw the menu
 
 ```cpp
 
-// initialize the window instance
+// initialize the pointer
 window = std::make_shared<fgui::container>();
 
 window->set_position(200, 200); /* window position on your screen */
@@ -38,7 +39,7 @@ fgui::handler::register_window(window);
 fgui::handler::set_key(KEY_HOME); /* menu toggle key */
 
 ```
-_NOTE 1:_ If you plan on using multiple windows, All you have to do is make another pointer and setup it. (Following the code above.)
+_NOTE 1:_ If you are planning on using multiple windows, all you have to do is make another pointer and setup it. (Following the code above.)
 
 _NOTE 2:_ You can use a macro to create your windows aswell. 
 
@@ -46,13 +47,13 @@ _NOTE 2:_ You can use a macro to create your windows aswell.
 fgui::element_font title_font = { "Tahoma", 12, 0x080 /* SHADOW */, true }; 
 
 ADD_WINDOW(window, 200, 200, "Hello World", 720, 345, KEY_HOME, title_font); /* position, window title, window size, window font */ 
-ADD_WINDOW(window2, 15, 15, "World Hello", 300, 450, KEY_F1, title_font); 
+ADD_WINDOW(window2, 15, 15, "Window 2", 300, 450, KEY_F1, title_font); 
 
-// At some point you will be able to toggle windows using a element.
+// At some point the framework will let you toggle windows using a element (This is still possible, on the current state of the framework, but it is not something that the framework can do natively).
 ```
-_NOTE 3:_ When using the macros you won't need to call the `register_window` and `set_key` functions. (The macro does that for you.)
+_NOTE 3:_ When using macros you won't need to call the `register_window` and `set_key` functions. (The macro does that for you.)
 
-<h5>Setting up the cursor:</h5>
+<h5>Setting up the input system:</h5>
 For your window be able to work properly you will need to set up the type of cursor you want to use (Hand, Arrow, Pipette, IBeam) and to enable the keyboard/mouse input.
 
 ```cpp
