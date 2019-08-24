@@ -22,7 +22,6 @@
 * [Color List]()
 * [Color Picker]()
 * [Combobox]()
-* [Groupbox]()
 * [Keybinder]()
 * [Label]()
 * [Listbox]()
