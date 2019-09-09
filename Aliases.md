@@ -41,51 +41,49 @@ Now it's the not so fun part. You'll need to have your own drawing/input functio
 
 void rectangle( int x, int y, int w, int h, fgui::color color ) 
 {
-	ctx::game::surface->draw_set_color( color.m_red, color.m_green, color.m_blue, color.m_alpha );
-	ctx::game::surface->draw_filled_rect( x, y, x + w, y + h );
+    ctx::game::surface->draw_set_color( color.m_red, color.m_green, color.m_blue, color.m_alpha );
+    ctx::game::surface->draw_filled_rect( x, y, x + w, y + h );
 }
 ```
 or
 ```cpp
 void poll_input() 
 {
+    // copy new keys (currently being pressed) to old keys (already pressed)
+    std::copy( input_variables.keys.begin(), input_variables.keys.end(), input_variables.old_keys.begin() );
 
-	// copy new keys (currently being pressed) to old keys (already pressed)
-	std::copy( input_variables.keys.begin(), input_variables.keys.end(), input_variables.old_keys.begin() );
+    for (std::size_t i = 0; i < 256; i++)
+	input_variables.keys[i] = ctx::game::input_system->is_button_down( button_code_t(i));
 
-	for ( std::size_t i = 0; i < 256; i++ )
-		input_variables.keys[ i ] = ctx::game::input_system->is_button_down( button_code_t( i ) );
-
-	// mouse position
-	fgui::input.get_mouse_position( input_variables.cursor.x, input_variables.cursor.y );
+    // mouse position
+    fgui::input.get_mouse_position(input_variables.cursor.x, input_variables.cursor.y);
 }
 ```
 
 _NOTE 1.0:_ Note that the first function is following the rectangle template declared on the aliases header file.
 
-_NOTE 1.1_ The second function doesn't have any arguments.
+_NOTE 1.1:_ "input_variables.keys" and "input_variables.old_keys" being a boolean array with size 256 and input_variables.cursor being a fgui::point variable. (Take a look at: `FGUI/dependencies/definitions.hh`.)
 
-_NOTE 1.2:_ "input_variables.keys" and "input_variables.old_keys" being a boolean array with size 256 and input_variables.cursor being a fgui::point variable. (Take a look at: `FGUI/dependencies/definitions.hh`.)
-
-After setting up your wrapper functions, or switching the arguments to match the templates, you will need to replace the aliases with your functions.
+After setting up your wrapper functions, or switching the arguments of existing functions to match the templates, you will need to replace the aliases with your own functions.
 
 <h6>How can I do that?</h6>
 
-It's simple. Follow the code above and replace the aliases with your own functions. 
+It's simple. Follow the code above to replace the aliases:
 
 ```cpp
 fgui::render.rectangle = rectangle;
 fgui::input.poll_input = poll_input;
 ```
 
-_NOTE 2.0:_ You Will need to do that for every alias that the framework is currently using. 
-(The ones that are mandatory, are marked with a "*".)
+_NOTE 2.0:_ You will need to do that for every alias that the framework is currently using. 
+(The ones that are mandatory are marked with a "\\*".)
 
-_NOTE 2.1:_ Also, you don't need to have all aliases, just the ones that the framework is using. 
+_NOTE 2.1:_ You don't need to have all of them, just the mandatory ones. 
 
-_NOTE 2.2:_ Make sure to do that only once! I recommend doing this before your application starts using the framework. (If you are using this for a cheat, call that on your DLL/SO entry point.)
+_NOTE 2.2:_ Make sure to do that only once! I recommend doing this before your application starts using the framework. (If you are using this for a cheat, call that on your cheat entry point.)
 
-_NOTE 2.3:_ I'll provide more examples on this page later.
+
+I'll provide more examples on this page later.
 
 ***
 
