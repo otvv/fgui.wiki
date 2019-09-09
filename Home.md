@@ -11,10 +11,15 @@
 * [First Steps](https://github.com/iFloody/fgui/wiki/First-Steps)
 * [Aliases](https://github.com/iFloody/fgui/wiki/Aliases)
 * [Creating your first Window](https://github.com/iFloody/fgui/wiki/Window)
+
+<h4>General:</h4>
+
 * [Macros](https://github.com/iFloody/fgui/wiki/Macros)
 * [Fonts]()
+* [Cursors]()
+* [Configs]()
 
-<h4>Elements:</h4>
+<h4>Content:</h4>
 
 * [Container]()
 * [Button]()
@@ -22,6 +27,7 @@
 * [Color List]()
 * [Color Picker]()
 * [Combobox]()
+* [Elements]() (Base Class)
 * [Keybinder]()
 * [Label]()
 * [Listbox]()
