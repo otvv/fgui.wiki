@@ -18,8 +18,9 @@
 * [Fonts]()
 * [Cursors]()
 * [Configs]()
+* [Styling]()
 
-<h4>Content:</h4>
+<h4>Elements:</h4>
 
 * [Container]()
 * [Button]()
