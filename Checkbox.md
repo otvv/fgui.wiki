@@ -46,7 +46,7 @@ parent->add_control(example_checkbox, -1, false); /* element, element_page (defa
 
 (`parent` being a pointer to the container class or a groupbox.)
 
-You can use the macro that comes with the framework aswell:
+You can use the macro that comes with the framework as well:
 
 ```cpp
 ADD_CHECKBOX(example_checkbox, 15, 15, "My Checkbox", "variable.my_checkbox", element_font, parent);
