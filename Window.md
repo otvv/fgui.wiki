@@ -49,25 +49,14 @@ fgui::element_font title_font = { "Tahoma", 12, 0x080 /* SHADOW */, true };
 ADD_WINDOW(window, 200, 200, "Hello World", 720, 345, KEY_HOME, title_font); /* position, window title, window size, window font */ 
 ADD_WINDOW(window2, 15, 15, "Window 2", 300, 450, KEY_F1, title_font); 
 
-// At some point the framework will let you toggle windows using a element (This is still possible, on the current state of the framework, but it is not something that the framework can do natively).
+// At some point the framework will let you toggle windows using a element. (This is still possible, but it is a little tricky.)
 ```
 _NOTE 3:_ When using macros you won't need to call the `register_window` and `set_key` functions. (The macro does that for you.)
 
 <h5>Setting up the input system:</h5>
-For your window be able to work properly you will need to set up the type of cursor you want to use (Hand, Arrow, Pipette, IBeam) and to enable the keyboard/mouse input.
+For your window be able to work properly you will need to set up your cursor and input. You can learn how, by accessing [this]() page.
 
-```cpp
-fgui::set_cursor(fgui::cursor_type::ARROW); /* cursor type */
-fgui::set_input_state(fgui::input_state::UNLOCKED); /* input state */
-
-// macro
-REGISTER_CURSOR(fgui::cursor_type::ARROW, fgui::input_state::UNLOCKED);
-```
-_NOTE 1:_ You can take a look at `FGUI/definitions/definitions.hh` and `FGUI/handler/handler.hh` for more info.
-
-_NOTE 2:_ You can set a custom cursor for a specific element. **E.g:** If the cursor is on a color picker, change the cursor to a pipette, or if the cursor is on a textbox, change it to a IBeam, etc.
-
-<h4>Now what?</h4>
+<h4>Drawing the window:</h4>
 
 Now all you have to do is call this function: `fgui::handler::render_window` on your drawing thread.
 
