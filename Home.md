@@ -14,9 +14,9 @@
 
 <h4>General:</h4>
 
-* [Macros](https://github.com/iFloody/fgui/wiki/Macros)
+* [Macros]()
 * [Fonts]()
-* [Cursors]()
+* [Cursors](https://github.com/iFloody/fgui/wiki/Cursors)
 * [Configs]()
 * [Styling]()
 
