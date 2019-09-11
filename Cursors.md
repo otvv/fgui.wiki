@@ -36,4 +36,5 @@ The framework comes with a very basic implementation of dynamic cursors. It chan
 
 * When you are hovering on a clickable element, it will change to the _HAND_ cursor, when you are moving the container it will change to the _MOVE_ cursor and so on. 
 
-Since the framework is very customizable, you can do other stuff as well, like: Change the cursor to a PIPETTE when hovering a [Color Picker](https://github.com/iFloody/fgui/wiki/Colorpicker) or the IBEAM cursor when hovering on a [Textbox](https://github.com/iFloody/fgui/wiki/Textbox).
+
+Since the framework is very customizable, you can do other stuff as well, like: Change the cursor to a _PIPETTE_ when hovering a [Color Picker](https://github.com/iFloody/fgui/wiki/Colorpicker) or the _IBEAM_ cursor when hovering on a [Textbox](https://github.com/iFloody/fgui/wiki/Textbox).
