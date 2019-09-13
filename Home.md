@@ -34,5 +34,6 @@
 * [Listbox]()
 * [Multibox]()
 * [Slider]()
+* [Spinner]()
 * [Textbox]()
 * [Tabs]()
