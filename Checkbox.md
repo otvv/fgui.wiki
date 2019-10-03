@@ -25,7 +25,7 @@ Before we start setting up our checkbox, you will need 2 things:
 ```cpp
 Template: { FONT_FAMILY, FONT_SIZE, FONT_FLAGS, BOLD };
 
-fgui::element_font element_foint = { "Tahoma", 12, 0x010 /* ANTIALIAS */, false };
+fgui::element_font element_font = { "Tahoma", 12, 0x010 /* ANTIALIAS */, false };
 ```
 
 Or you can declare the font manually for each element.
