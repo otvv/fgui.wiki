@@ -29,7 +29,7 @@ You can use the macro that comes with the framework as well:
 ```cpp
 REGISTER_NOTIFICATIONS(title_font);
 ```
-And now for actually drawing a notification you call this function: `void call_notification(std::string_view notification_text, fgui::animation_type animation_type);`
+And now for actually drawing a notification you call this function: `fgui::handler::call_notification(std::string_view notification_text, fgui::animation_type animation_type);`
 
 <h6>Example:</h6>
 
