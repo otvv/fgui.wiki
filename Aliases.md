@@ -22,7 +22,8 @@ using rectangle_alias = std::add_pointer_t<void(int x, int y, int width, int hei
 * And color is a class with a constructor that holds 3 or 4 integer values. `(fgui::color(255, 0, 0)` It uses RGBA as a color system.
 
 ```cpp
-using poll_input_alias = std::add_pointer_t<void()>;
+using key_held_alias = std::add_pointer_t<fgui::state(const fgui::key &key)>;
+using mouse_position_alias = std::add_pointer_t<fgui::point()>;
 ```
 
 <h6>Now what?</h6>
@@ -47,22 +48,42 @@ void rectangle( int x, int y, int w, int h, fgui::color color )
 ```
 or
 ```cpp
-void poll_input() 
+bool get_key_state(int key) 
 {
-    // copy new keys (currently being pressed) to old keys (already pressed)
-    std::copy( input_variables.keys.begin(), input_variables.keys.end(), input_variables.old_keys.begin() );
-
-    for (std::size_t i = 0; i < 256; i++)
-	input_variables.keys[i] = ctx::game::input_system->is_button_down( button_code_t(i));
-
-    // mouse position
-    fgui::input.get_mouse_position(input_variables.cursor.x, input_variables.cursor.y);
+   return ctx::game::input->is_button_down(key);
 }
+
+fgui::point get_mouse_position() 
+{
+  static fgui::point temporary_point = {0, 0};
+
+  // get cursor position
+  ctx::game::surface->surface_get_cursor_pos(temporary_point.x, temporary_point.y);
+
+  return temporary_point;
+}
+
+// or
+
+bool get_key_state(int key)
+{
+   return GetAsyncKeyState(key);
+}
+
+fgui::point get_mouse_position() 
+{
+  // NOTE: This is the Win API POINT struct.
+  POINT temporary_point = { 0, 0 }
+
+  // get cursor position
+  GetCursorPos(&temporary_point)
+
+  return { temporary_point.x, temporary_point.y };
+}
+
 ```
 
 _NOTE 1.0:_ Note that the first function is following the rectangle template declared on the aliases header file.
-
-_NOTE 1.1:_ "input_variables.keys" and "input_variables.old_keys" being a boolean array with size 256 and input_variables.cursor being a fgui::point variable. (Take a look at: `FGUI/dependencies/definitions.hh`.)
 
 After setting up your wrapper functions, or switching the arguments of existing functions to match the templates, you will need to replace the aliases with your own functions.
 
@@ -72,7 +93,8 @@ It's simple. Follow the code above to replace the aliases:
 
 ```cpp
 fgui::render.rectangle = rectangle;
-fgui::input.poll_input = poll_input;
+fgui::input.get_key_state = get_key_state;
+fgui::input.get_mouse_position = get_mouse_position;
 ```
 
 _NOTE 2.0:_ You will need to do that for every alias that the framework is currently using. 
