@@ -17,7 +17,7 @@
 * [Macros](https://github.com/iFloody/fgui/wiki/Macros)
 * [Fonts](https://github.com/iFloody/fgui/wiki/Under-Construction)
 * [Cursors](https://github.com/iFloody/fgui/wiki/Cursors)
-* [Configs](https://github.com/iFloody/fgui/wiki/Under-Construction)
+* [Configs](https://github.com/iFloody/fgui/wiki/Configs)
 * [Styling](https://github.com/iFloody/fgui/wiki/Under-Construction)
 * [Notifications](https://github.com/iFloody/fgui/wiki/Notifications)
 
