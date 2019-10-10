@@ -46,7 +46,7 @@ _NOTE 2:_ You can use a macro to create your windows aswell.
 ```cpp 
 fgui::element_font title_font = { "Tahoma", 12, 0x080 /* SHADOW */, true }; 
 
-ADD_WINDOW(window, 200, 200, "Hello World", 720, 345, KEY_HOME, title_font); /* position, window title, window size, window font */ 
+ADD_WINDOW(window, 200, 200, "Hello World", 720, 345, KEY_HOME, title_font); /* position, window title, window size, toggle key, window font */ 
 ADD_WINDOW(window2, 15, 15, "Window 2", 300, 450, KEY_F1, title_font); 
 
 // At some point the framework will let you toggle windows using a element. (This is still possible, but it is a little tricky.)
