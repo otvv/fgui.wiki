@@ -14,7 +14,7 @@ Where the `FADE` animation will fade-in/out the notification, and the `LINEAR` a
 
 You will need to register/initialize the notification system first, just like you do with [cursors](https://github.com/iFloody/fgui/wiki/Cursors#enabling-input).
 
-To do that is quite simple: you will need to call this function: `fgui::handler::register_notification(fgui::element_font notification_font);`
+To do that is quite simple: you will need to call this function: `fgui::handler::register_notification(x, y, fgui::element_font notification_font);`
 
 <h6>Example:</h6>
 
@@ -22,14 +22,18 @@ To do that is quite simple: you will need to call this function: `fgui::handler:
 
 fgui::element_font element_font = { "Tahoma", 12, 0x010 /* ANTIALIAS */, true };
 
-fgui::handler::register_notification(title_font);
+// get screen position
+static int screen_width, screen_height;
+fgui::render.get_screen_size(screen_width, screen_height);
+
+fgui::handler::register_notification(screen_width, 25, title_font);
 ```
 You can use the macro that comes with the framework as well:
 
 ```cpp
-REGISTER_NOTIFICATIONS(title_font);
+REGISTER_NOTIFICATIONS(screen_width, 25, title_font);
 ```
-And now for actually drawing a notification you call this function: `fgui::handler::call_notification(std::string_view notification_text, fgui::animation_type animation_type);`
+And now for actually drawing the notification, you call this function: `fgui::handler::call_notification(std::string_view notification_text, fgui::animation_type animation_type);`
 
 <h6>Example:</h6>
 
