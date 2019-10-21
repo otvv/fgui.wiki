@@ -55,7 +55,7 @@ ADD_WINDOW(window2, 15, 15, "Window 2", 300, 450, KEY_F1, title_font);
 _NOTE 3:_ When using macros you won't need to call the `register_window` and `set_key` functions. (The macro does that for you.)
 
 <h5>Setting up the input system:</h5>
-For your window be able to work properly you will need to set up your cursor and input. You can learn how, by accessing [this]() page.
+For your window be able to work properly you will need to set up your cursor and input. You can learn how, by accessing [this](https://github.com/iFloody/fgui/wiki/Cursors) page.
 
 <h4>Drawing the window:</h4>
 
