@@ -37,7 +37,7 @@ Now we can start setting up the slider.
 
 ```cpp
 example_slider->set_title("My Slider");
-example_slider->set_font(element_font)
+example_slider->set_font(element_font);
 example_slider->set_position(15, 15);
 example_slider->set_identificator("variable.my_slider");
 example_slider->set_value(10.f); // the slider will be set to 10 by default (THIS IS OPTIONAL)
