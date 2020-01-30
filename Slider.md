@@ -33,7 +33,7 @@ Or you can declare the font manually for each element.
 example_slider->set_font("Tahoma", 12, 0x010 /* ANTIALIAS */, false);
 ```
 
-Now we can start setting up the checkbox.
+Now we can start setting up the slider.
 
 ```cpp
 example_slider->set_title("My Slider");
@@ -50,7 +50,7 @@ parent->add_control(example_slider, -1, false); /* element, element_page (defaul
 You can use the macro that comes with the framework as well:
 
 ```cpp
-ADD_CHECKBOX(example_slider, 15, 15, "My Slider", "variable.my_slider", element_font, parent);
+ADD_SLIDER(example_slider, 15, 15, "My Slider", 10.f, 0.f, 255.f, "variable.my_slider", element_font, parent, -1);
 ```
 
 <h4> How to use the slider:</h4>
