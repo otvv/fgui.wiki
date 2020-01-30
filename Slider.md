@@ -63,7 +63,7 @@ Since this framework was built using object oriented programming, we can use tha
 example_slider->get_value();
 ```
 
-_NOTE 1:_ You can go to `FGUI/controls/slider.hh` for more info about the checkbox functions.
+_NOTE 1:_ You can go to `FGUI/controls/slider.hh` for more info about the functions.
 
 
 <h6>Usage:</h6>
