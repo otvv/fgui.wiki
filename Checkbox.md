@@ -62,7 +62,7 @@ Since this framework was built using object oriented programming, we can use tha
 example_checkbox->get_state();
 ```
 
-_NOTE 1:_ You can go to `FGUI/controls/checkbox.hh` for more info about the checkbox functions.
+_NOTE 1:_ You can go to `FGUI/controls/checkbox.hh` for more info about the functions.
 
 
 <h6>Usage:</h6>
