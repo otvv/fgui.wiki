@@ -34,7 +34,7 @@
 * [Label](https://github.com/iFloody/fgui/wiki/Under-Construction)
 * [Listbox](https://github.com/iFloody/fgui/wiki/Under-Construction)
 * [Multibox](https://github.com/iFloody/fgui/wiki/Under-Construction)
-* [Slider](https://github.com/iFloody/fgui/wiki/Under-Construction)
+* [Slider](https://github.com/iFloody/fgui/wiki/Slider)
 * [Spinner](https://github.com/iFloody/fgui/wiki/Under-Construction)
 * [Textbox](https://github.com/iFloody/fgui/wiki/Under-Construction)
 * [Tabs](https://github.com/iFloody/fgui/wiki/Under-Construction)
