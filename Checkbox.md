@@ -49,7 +49,7 @@ parent->add_control(example_checkbox, -1, false); /* element, element_page (defa
 You can use the macro that comes with the framework as well:
 
 ```cpp
-ADD_CHECKBOX(example_checkbox, 15, 15, "My Checkbox", "variable.my_checkbox", element_font, parent);
+ADD_CHECKBOX(example_checkbox, 15, 15, "My Checkbox", "variable.my_checkbox", element_font, parent, -1);
 ```
 
 <h4> How to use the checkbox:</h4>
