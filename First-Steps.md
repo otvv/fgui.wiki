@@ -7,7 +7,8 @@
 3. Go to the folder called `FGUI`, move/copy it into your project.
 4. Include the main header file on your project.
 ```cpp
-#define FGUI_IMPLEMENTATION // make sure this is defined before you include the header file
+#define FGUI_IMPLEMENTATION // make sure this is defined before
+                            // you include the header file
 #include <FGUI/FGUI.hpp>
 ```
 
