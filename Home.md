@@ -10,31 +10,26 @@
 
 * [First Steps](https://github.com/otvv/fgui/wiki/First-Steps)
 * [Aliases](https://github.com/otvv/fgui/wiki/Aliases)
-* [Creating your first Window](https://github.com/otvv/fgui/wiki/Window)
+* [Creating your first Form](https://github.com/otvv/fgui/wiki/Under-Construction)
 
 <h4>General:</h4>
 
-* [Macros](https://github.com/otvv/fgui/wiki/Macros)
+* [Builder](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Fonts](https://github.com/otvv/fgui/wiki/Under-Construction)
-* [Cursors](https://github.com/otvv/fgui/wiki/Cursors)
-* [Configs](https://github.com/otvv/fgui/wiki/Configs)
-* [Styling](https://github.com/otvv/fgui/wiki/Under-Construction)
-* [Notifications](https://github.com/otvv/fgui/wiki/Notifications)
+* [Configs](https://github.com/otvv/fgui/wiki/Under-Construction)
 
-<h4>Elements:</h4>
+<h4>Widgets:</h4>
 
-* [Container](https://github.com/otvv/fgui/wiki/Under-Construction)
+* [GroupBox](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Button](https://github.com/otvv/fgui/wiki/Under-Construction)
-* [Checkbox](https://github.com/otvv/fgui/wiki/Checkbox)
+* [CheckBox](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [ColorList](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [ColorPicker](https://github.com/otvv/fgui/wiki/Under-Construction)
-* [Combobox](https://github.com/otvv/fgui/wiki/Under-Construction)
-* [Elements](https://github.com/otvv/fgui/wiki/Under-Construction) (Base Class)
-* [Keybinder](https://github.com/otvv/fgui/wiki/Under-Construction)
+* [MultiBox](https://github.com/otvv/fgui/wiki/Under-Construction)
+* [Widgets](https://github.com/otvv/fgui/wiki/Under-Construction) (Base Class)
+* [KeyBinder](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Label](https://github.com/otvv/fgui/wiki/Under-Construction)
-* [Listbox](https://github.com/otvv/fgui/wiki/Under-Construction)
-* [Multibox](https://github.com/otvv/fgui/wiki/Under-Construction)
-* [Slider](https://github.com/otvv/fgui/wiki/Slider)
-* [Spinner](https://github.com/otvv/fgui/wiki/Under-Construction)
+* [ListBox](https://github.com/otvv/fgui/wiki/Under-Construction)
+* [Slider](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Textbox](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Tabs](https://github.com/otvv/fgui/wiki/Under-Construction)
