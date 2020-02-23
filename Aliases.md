@@ -11,19 +11,19 @@ Here, you'll understand why this framework can work with DirectX, OpenGL, Vulkan
 
 <h6>First things first:</h6>
 
-In the `FGUI/dependencies` folder you'll find a file called _"aliases.hh"_. This is the file containing all aliases that the framework can use. (Text, Rectangles, Lines, etc.)
+In the `FGUI/dependencies` folder you'll find a file called _"aliases.hpp"_. This is the file containing all aliases that the framework can use. (Text, Rectangles, Lines, etc.)
 
 There you will find something like this:
 ```cpp 
-using rectangle_alias = std::add_pointer_t<void(int x, int y, int width, int height, fgui::color color)>;
+using pDrawRectangle = std::add_pointer_t<void(int x, int y, int width, int height, const FGUI::COLOR &color)>;
 ```
-* Where `x and y` being the position where the rectangle will be drawned on the screen;
+* Where `x and y` being the position where the rectangle will be drawn on the screen;
 * `width` and `height` being the size.
-* And color is a class with a constructor that holds 3 or 4 integer values. `(fgui::color(255, 0, 0)` It uses RGBA as a color system.
+* And color is a class with a constructor that holds 3 or 4 integer values. `(FGUI::COLOR(255, 0, 0)` It uses RGBA as a color system.
 
 ```cpp
-using key_held_alias = std::add_pointer_t<fgui::state(const fgui::key &key)>;
-using mouse_position_alias = std::add_pointer_t<fgui::point()>;
+using pGetKeyState = std::add_pointer_t<bool(int key)>;
+using pGetMousePos = std::add_pointer_t<const FGUI::POINT&()>;
 ```
 
 <h6>Now what?</h6>
@@ -40,22 +40,22 @@ Now it's the not so fun part. You'll need to have your own drawing/input functio
 
 ```cpp
 
-void rectangle( int x, int y, int w, int h, fgui::color color ) 
+void DrawRectangle( int x, int y, int w, int h, const FGUI::COLOR &color ) 
 {
-    ctx::game::surface->draw_set_color( color.m_red, color.m_green, color.m_blue, color.m_alpha );
+    ctx::game::surface->draw_set_color( color.m_ucRed, color.m_ucGreen, color.m_ucBlue, color.m_ucAlpha );
     ctx::game::surface->draw_filled_rect( x, y, x + w, y + h );
 }
 ```
 or
 ```cpp
-bool get_key_state(int key) 
+bool GetKeyState(int key) 
 {
    return ctx::game::input->is_button_down(key);
 }
 
-fgui::point get_mouse_position() 
+const FGUI::POINT &GetMousePos() 
 {
-  static fgui::point temporary_point = {0, 0};
+  static FGUI::POINT temporary_point = {0, 0};
 
   // get cursor position
   ctx::game::surface->surface_get_cursor_pos(temporary_point.x, temporary_point.y);
@@ -65,17 +65,16 @@ fgui::point get_mouse_position()
 
 // or
 
-bool get_key_state(int key)
+bool GetKeyState(int key)
 {
    return GetAsyncKeyState(key);
 }
 
-fgui::point get_mouse_position() 
+const FGUI::POINT &GetCursorPos() 
 {
-  // NOTE: This is the Win API POINT struct.
-  POINT temporary_point = { 0, 0 }
+  // NOTE: This is the WinAPI POINT struct.
+  static POINT temporary_point = { 0, 0 }
 
-  // get cursor position
   GetCursorPos(&temporary_point)
 
   return { temporary_point.x, temporary_point.y };
@@ -89,20 +88,18 @@ After setting up your wrapper functions, or switching the arguments of existing 
 
 <h6>How can I do that?</h6>
 
-It's simple. Follow the code above to replace the aliases:
+It's simple. Follow the code below to replace the aliases:
 
 ```cpp
-fgui::render.rectangle = rectangle;
-fgui::input.get_key_state = get_key_state;
-fgui::input.get_mouse_position = get_mouse_position;
+FGUI::Render.Rectangle = Rectangle;
+FGUI::INPUT.GetKeyState = GetKeyState;
+FGUI::INPUT.GetMousePos = GetMousePosition;
 ```
-
-_NOTE 2.0:_ You will need to do that for every alias that the framework is currently using. 
-(The ones that are mandatory are marked with a "\\*".)
+_NOTE 2.0:_ You will need to do that for every alias that the library is currently using. 
 
 _NOTE 2.1:_ You don't need to have all of them, just the mandatory ones. 
 
-_NOTE 2.2:_ Make sure to do that only once! I recommend doing this before your application starts using the framework. (If you are using this for a cheat, call that on your cheat entry point.)
+_NOTE 2.2:_ Make sure to do that only once! I recommend doing this before your application starts using the library.
 
 
 I'll provide more examples on this page later.
