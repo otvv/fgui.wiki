@@ -2,16 +2,16 @@
 
 <h4>Here is where the magic happens:</h4>
 
-So, you're probably wondering how this framework can work on so many graphics APIs right? Well, the answer to that is simple. We will use aliases. (..Or templates. Honestly, I couldn't came up with a better name.)
-I won't explain what an alias is or does, but in C the closest thing you can find is a `typedef`. If you are familiar with function hooking this won't be a problem for you.
+So, you're probably wondering how this library can work on so many graphics APIs right? Well, the answer to that is simple. We will use aliases. (..Or templates/pointers. Honestly, I couldn't came up with a decent name.)
+I won't explain what an alias is or does, but in C the closest thing you can compare this with is a `typedef`. If you are familiar with function hooking or variadic templates this won't be a problem for you.
 
 <h4>Setting up:</h4>
 
-Here, you'll understand why this framework can work with DirectX, OpenGL, Vulkan or anything that can draw shapes and text on your screen.
+Here, you'll understand why this library can work with DirectX, OpenGL, Vulkan or anything that can draw shapes and text on your screen.
 
 <h6>First things first:</h6>
 
-In the `FGUI/dependencies` folder you'll find a file called _"aliases.hpp"_. This is the file containing all aliases that the framework can use. (Text, Rectangles, Lines, etc.)
+In the `FGUI/dependencies` folder you'll find a file called _"aliases.hpp"_. This is the file containing all aliases that the library currently use. (Text, Rectangles, Lines, etc.)
 
 There you will find something like this:
 ```cpp 
@@ -19,7 +19,7 @@ using pDrawRectangle = std::add_pointer_t<void(int x, int y, int width, int heig
 ```
 * Where `x and y` being the position where the rectangle will be drawn on the screen;
 * `width` and `height` being the size.
-* And color is a class with a constructor that holds 3 or 4 integer values. `(FGUI::COLOR(255, 0, 0)` It uses RGBA as a color system.
+* And FGUI::COLOR is a struct with a constructor that holds 3 or 4 byte values. `FGUI::COLOR(255, 0, 0)` It uses RGBA as a color system.
 
 ```cpp
 using pGetKeyState = std::add_pointer_t<bool(int key)>;
@@ -107,4 +107,4 @@ I'll provide more examples on this page later.
 ***
 
 ### What's next?
-Next you will learn how to create your first [form](https://github.com/otvv/fgui/wiki/Under-Construction).
+Next you will learn how to create your first [form](https://github.com/otvv/fgui/wiki/Form).
