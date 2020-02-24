@@ -18,7 +18,7 @@ So this _unordered_map_ will take 2 arguments, a `std::string` to act as a token
 
 It will look something like this: `std::unordered_map<std::string, FGUI::CForm> Forms`
 
-After you create your unordered map container, it's time to initialize the form.
+After you create your container, it's time to initialize the form.
 
 ```cpp
 Forms["#MAIN_WINDOW"] = std::make_shared<FGUI::CForm>();
