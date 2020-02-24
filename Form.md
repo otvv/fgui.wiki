@@ -6,7 +6,7 @@ If you are here, you're probably wondering how to create (and draw) a Form. With
 
 <h4>Introduction:</h4>
 
-So we can start setting up our Form will need a pointer (instance) of the _FGUI::CForm_ class. You can create one by using smart pointers. (More specifically a `std::shared_ptr`.)
+So we can start setting up our Form we will need a pointer (instance) of the _FGUI::CForm_ class. You can create one by using smart pointers. (More specifically a `std::shared_ptr`.)
 
 <h6>First things first:<h6>
 
