@@ -10,7 +10,6 @@
 
 * [First Steps](https://github.com/otvv/fgui/wiki/First-Steps)
 * [Aliases](https://github.com/otvv/fgui/wiki/Aliases)
-* [Creating your first Form](https://github.com/otvv/fgui/wiki/Form)
 
 <h4>General:</h4>
 
@@ -20,13 +19,13 @@
 
 <h4>Widgets:</h4>
 
+* [Form](https://github.com/otvv/fgui/wiki/Form)
 * [GroupBox](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Button](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [CheckBox](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [ColorList](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [ColorPicker](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [MultiBox](https://github.com/otvv/fgui/wiki/Under-Construction)
-* [Widgets](https://github.com/otvv/fgui/wiki/Under-Construction) (Base Class)
 * [KeyBinder](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Label](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [ListBox](https://github.com/otvv/fgui/wiki/Under-Construction)
