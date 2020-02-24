@@ -45,7 +45,7 @@ _NOTE:_ There's no particular order on which function you call first.
 
 _NOTE:_ Make sure to call this ONLY ONCE! (Preferably when you initialize your application.)
 
-* `Widget()` takes an the Widget pointer, in that case the Form.
+* `Widget()` takes the Widget pointer, in that case the Form.
 * `Title()` is the Widget title.
 * `Size()` Widget size. (width, height)
 * `Position()` Widget position. (x, y)
