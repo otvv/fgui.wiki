@@ -10,21 +10,18 @@ So we can start setting up our Form we will need a pointer (instance) of the `FG
 
 <h6>First things first:<h6>
 
-In this example I'll be using an `std::unordered_map` to make things easy to understand.
+In this example I'll be using a normal `std::shared_ptr` to make things easy to understand.
 
-_(I DON'T RECOMMEND USING THIS METHOD, THINGS CAN BECOME VERY CONFUSING AFTER A WHILE AND THEN CAUSING A LOT OF PROBLEMS.)_
+_(I DON'T RECOMMEND USING MAPS or UNORDERED_MAPS, THINGS CAN BECOME VERY CONFUSING AFTER A WHILE AND THEN CAUSING A LOT OF PROBLEMS.)_
 
-So this _unordered_map_ will take 2 arguments, a `std::string` to act as a token of sorts and a pointer of the `FGUI::CForm` class.
+So this shared_ptr will take 1 template argument, a pointer of the `FGUI::CForm` class.
 
-It will look something like this: `std::unordered_map<std::string, FGUI::CForm> Forms`
+It will look something like this: `std::shared_ptr<FGUI::CForm> Form`
 
-After you create your container, it's time to initialize the form.
+After you create your instance, it's time to initialize it.
 
 ```cpp
-Forms["#MAIN_WINDOW"] = std::make_shared<FGUI::CForm>();
-
-// "#MAIN_WINDOW" is the token, so make sure to use the same 
-// name on all the places you're using your Form or any widget for that matter.
+Form = std::make_shared<FGUI::CForm>();
 ```
 
 Now we will need an instance of the `FGUI::CBuilder` class. (The builder pattern.)
@@ -38,8 +35,8 @@ Now that we have everything we need, we can finally start setting up our Form.
 You just follow the ~flow~ builder pattern, like this:
 
 ```cpp
-Forms["#MAIN_WINDOW"] = std::make_shared<FGUI::CForm>();
-buildrPattern.Widget(Forms["#MAIN_WINDOW"]).Title("Hello World!").Size(725, 345).Position(200, 200).Font("Tahoma", 12, true).Key(KEY_HOME);
+Form = std::make_shared<FGUI::CForm>();
+buildrPattern.Widget(Form).Title("Hello World!").Size(725, 345).Position(200, 200).Font("Tahoma", 12, true).Key(KEY_HOME);
 ```
 _NOTE:_ There's no particular order on which function you call first.
 
@@ -58,7 +55,7 @@ Now that you have created your Form, it's time to draw it. For this, we'll need 
 
 You just call that function on your drawing thread, like this:
 ```cpp
-Forms["#MAIN_WINDOW"]->Render();
+Form->Render();
 ```
 
 ## Result:
