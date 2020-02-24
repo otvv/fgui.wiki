@@ -10,7 +10,7 @@
 
 * [First Steps](https://github.com/otvv/fgui/wiki/First-Steps)
 * [Aliases](https://github.com/otvv/fgui/wiki/Aliases)
-* [Creating your first Form](https://github.com/otvv/fgui/wiki/Under-Construction)
+* [Creating your first Form](https://github.com/otvv/fgui/wiki/Form)
 
 <h4>General:</h4>
 
