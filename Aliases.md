@@ -82,7 +82,7 @@ const FGUI::POINT &GetCursorPos()
 
 ```
 
-_NOTE 1.0:_ Note that the first function is following the rectangle template declared on the aliases header file.
+_NOTE:_ Note that the first function is following the rectangle template declared on the aliases header file.
 
 After setting up your wrapper functions, or switching the arguments of existing functions to match the templates, you will need to replace the aliases with your own functions.
 
@@ -95,12 +95,11 @@ FGUI::Render.Rectangle = Rectangle;
 FGUI::INPUT.GetKeyState = GetKeyState;
 FGUI::INPUT.GetMousePos = GetMousePosition;
 ```
-_NOTE 2.0:_ You will need to do that for every alias that the library is currently using. 
+_NOTE:_ You will need to do that for every alias that the library is currently using.
 
-_NOTE 2.1:_ You don't need to have all of them, just the mandatory ones. 
+_NOTE:_ You don't need to have all of them, just the mandatory ones.
 
-_NOTE 2.2:_ Make sure to do that only once! I recommend doing this before your application starts using the library.
-
+_NOTE:_ Make sure to do that only once! I recommend doing this before your application starts using the library.
 
 I'll provide more examples on this page later.
 
