@@ -91,7 +91,7 @@ After setting up your wrapper functions, or switching the arguments of existing 
 It's simple. Follow the code below to replace the aliases:
 
 ```cpp
-FGUI::Render.Rectangle = Rectangle;
+FGUI::RENDER.Rectangle = Rectangle;
 FGUI::INPUT.GetKeyState = GetKeyState;
 FGUI::INPUT.GetMousePos = GetMousePosition;
 ```
