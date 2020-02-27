@@ -37,7 +37,13 @@ You just follow the ~flow~ builder pattern, like this:
 ```cpp
 Form = std::make_shared<FGUI::CForm>();
 buildrPattern.Widget(Form).Title("Hello World!").Size(725, 345).Position(200, 200).Font("Tahoma", 12, true).Key(KEY_HOME);
+
+// or if you want to add a child form
+std::shared_ptr<FGUI::CForm> ChildForm = std::make_shared<FGUI::CForm>();
+buildrPattern.Widget(ChildForm).Title("Child Form").Size(725, 345).Position(200, 200).Font("Tahoma", 12, true).Key(KEY_INSERT).Spawn(Form, Child);
 ```
+_NOTE:_ You'll only need to call the `Spawn` function when you are adding a child form into the menu.
+
 _NOTE:_ There's no particular order on which function you call first.
 
 _NOTE:_ Make sure to call this ONLY ONCE! (Preferably when you initialize your application.)
@@ -48,6 +54,7 @@ _NOTE:_ Make sure to call this ONLY ONCE! (Preferably when you initialize your a
 * `Position()` Widget initial position. (x, y)
 * `Font()` Widget font. (family, size, bold, flags)
 * `Key()` Widget key. (toggle key)
+* `Spawn()` Takes the parent form and child form pointers. (form, child)
 
 <h4>Rendering your first Form</h4>
 
@@ -57,6 +64,8 @@ You just call that function on your drawing thread, like this:
 ```cpp
 Form->Render();
 ```
+
+_NOTE_: Even if you have a child form, the parent form, will handle the drawing of it, so don't worry.
 
 ## Result:
 
