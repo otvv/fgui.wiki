@@ -31,6 +31,7 @@
 
 * [AddCallback](https://github.com/otvv/fgui/wiki/AddCallback)
 * [AddEntry](https://github.com/otvv/fgui/wiki/AddEntry)
+* [AddColor](https://github.com/otvv/fgui/wiki/AddColor)
 
 </h6>
 
