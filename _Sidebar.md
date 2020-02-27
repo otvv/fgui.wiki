@@ -27,6 +27,4 @@
 
 <h6>Functions:</h6>
 
-* [Setters](https://github.com/otvv/fgui/wiki/Under-Construction)
-* [Getters](https://github.com/otvv/fgui/wiki/Under-Construction)
-* [Adders](https://github.com/otvv/fgui/wiki/Under-Construction)
+* [AddCallback](https://github.com/otvv/fgui/wiki/AddCallback)
