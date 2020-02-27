@@ -4,6 +4,7 @@
 * [Aliases](https://github.com/otvv/fgui/wiki/Aliases)
 
 <h6>General:</h6>
+
 * [Builder Pattern](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Fonts](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Config system](https://github.com/otvv/fgui/wiki/Under-Construction)
