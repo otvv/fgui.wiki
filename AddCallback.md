@@ -8,7 +8,7 @@ This function adds a function callback for the widget to trigger. In other words
 
 This function takes a `std::function<void()>` argument. So in theory you can only add callbacks with no arguments. 
 
-NOTE: If you want to add a function with arguments, take a look at [std::bind](https://en.cppreference.com/w/cpp/utility/functional/bind).
+_NOTE:_ If you want to add a function with arguments, take a look at [std::bind](https://en.cppreference.com/w/cpp/utility/functional/bind).
 
 <h4>Widgets:</h4>
 
