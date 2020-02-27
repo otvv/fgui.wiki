@@ -1,4 +1,4 @@
-<h6>Setup:</h6>
+<h4>Setup:</h4>
 
 * [First Steps](https://github.com/otvv/fgui/wiki/First-Steps)
 * [Aliases](https://github.com/otvv/fgui/wiki/Aliases)
