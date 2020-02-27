@@ -3,13 +3,13 @@
 * [First Steps](https://github.com/otvv/fgui/wiki/First-Steps)
 * [Aliases](https://github.com/otvv/fgui/wiki/Aliases)
 
-<h6>General:</h6>
+<h4>General:</h4>
 
 * [Builder Pattern](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Fonts](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Config system](https://github.com/otvv/fgui/wiki/Under-Construction)
 
-<h6>Widgets:</h6>
+<h4>Widgets:</h4>
 
 * [Form](https://github.com/otvv/fgui/wiki/Form)
 * [GroupBox](https://github.com/otvv/fgui/wiki/Under-Construction)
@@ -25,6 +25,19 @@
 * [Textbox](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Tabs](https://github.com/otvv/fgui/wiki/Under-Construction)
 
-<h6>Functions:</h6>
+<h4>Functions:</h4>
+
+<h6>Adders:
 
 * [AddCallback](https://github.com/otvv/fgui/wiki/AddCallback)
+* [AddEntry](https://github.com/otvv/fgui/wiki/AddEntry)
+
+</h6>
+
+<h6>Getters:
+
+</h6>
+
+<h6>Setters:
+
+</h6>
