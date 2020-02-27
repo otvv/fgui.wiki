@@ -48,4 +48,4 @@ You can call `Entry()` inside a loop, to make your life easier.
 ***
 
 ### What's next?
-Next you will learn about the [AddEntry](https://github.com/otvv/fgui/wiki/AddColor) function.
+Next you will learn about the [AddColor](https://github.com/otvv/fgui/wiki/AddColor) function.
