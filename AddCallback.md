@@ -23,7 +23,7 @@ List of widgets that are using this function and how the callbacks are triggered
 
 <h4>Setting up a Callback</h4>
 
-Here's how you can add a callback to one of those widgets. 
+Here's how you can add a callback to one of these widgets. 
 First we'll need a function to call.
 
 ```cpp
