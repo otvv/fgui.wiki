@@ -54,7 +54,7 @@ _NOTE:_ Make sure to call this ONLY ONCE! (Preferably when you initialize your a
 * `Position()` Widget initial position. (x, y)
 * `Font()` Widget font. (family, size, bold, flags)
 * `Key()` Widget key. (toggle key)
-* `Spawn()` Takes the parent form and child form pointers. (form, child)
+* `Spawn()` Takes the parent form and child form pointers. (parent_form, child_form)
 
 <h4>Rendering your first Form</h4>
 
