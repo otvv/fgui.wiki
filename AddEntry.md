@@ -41,7 +41,7 @@ buildrPattern.Widget(ListBox).Title("ListBox").Font("Tahoma", 12).Position(30, 3
 
 _NOTE:_ There's an extra function added into the pattern: `Entry`. This function takes the name of the entry, but you see that I'm not setting a custom value, as I said, its not mandatory.
 
-After adding this into my menu, I should have a [ListBox](https://github.com/otvv/fgui/wiki/ListBox) with 10 entries.
+After adding this into your menu, You should have a [ListBox](https://github.com/otvv/fgui/wiki/ListBox) with 10 entries.
 
 You can call `Entry()` inside a loop, to make your life easier.
 
