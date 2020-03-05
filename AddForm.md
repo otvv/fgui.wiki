@@ -2,7 +2,7 @@
 
 <h4>What it does:</h4>
 
-This function adds a new Form into the Form container. In other words it will add a new Form into the stack. (Multiple Form support.)
+This function adds a new Form into the Form container. In other words it will add a new Form into the stack.
 
 <h4>Parameters:</h4>
 
