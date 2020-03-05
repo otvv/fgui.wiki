@@ -36,7 +36,7 @@ Now it's the not so fun part. You'll need to have your own drawing/input functio
 * Have functions matching the template declared on the aliases header file.
 * Replace the templates with your own functions.
 
-<h4>Example:</h4>
+<h4>Examples:</h4>
 
 ```cpp
 
@@ -47,8 +47,6 @@ void DrawRectangle( int x, int y, int w, int h, const FGUI::COLOR &color )
 }
 
 ```
-
-or
 
 ```cpp
 
