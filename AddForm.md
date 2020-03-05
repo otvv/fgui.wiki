@@ -27,7 +27,7 @@ _NOTE:_ You might've noticed that the Spawn function is a little different. This
 
 _NOTE:_ You don't need to call the `Spawn` function for normal Forms.
 
-After adding this into your menu, You should have a Second [Form](https://github.com/otvv/fgui/wiki/Form) added, you can toggle it with the key you set.
+After adding this into your menu, You should have a Second [Form](https://github.com/otvv/fgui/wiki/Form) added. You can toggle it with the key you set. _(You will be able to toggle Forms with another widget soon.)_
 
 ***
 
