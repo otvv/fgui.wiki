@@ -39,4 +39,4 @@ After adding this into your menu, You should have a [ColorList](https://github.c
 ***
 
 ### What's next?
-Next you will learn about the [AddTab](https://github.com/otvv/fgui/wiki/AddWidget) function.
+Next you will learn about the [AddTab](https://github.com/otvv/fgui/wiki/AddTab) function.
