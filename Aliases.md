@@ -23,7 +23,7 @@ using pDrawRectangle = std::add_pointer_t<void(int x, int y, int width, int heig
 
 ```cpp
 using pGetKeyState = std::add_pointer_t<bool(int key)>;
-using pGetMousePos = std::add_pointer_t<const FGUI::POINT&()>;
+using pGetCursorPos = std::add_pointer_t<const FGUI::POINT&()>;
 ```
 
 <h6>Now what?</h6>
