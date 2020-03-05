@@ -11,7 +11,7 @@ The argument is: The instance (pointer) of the tab that you want to add into the
 
 <h4>Widgets:</h4>
 
-List of widgets that is using this function:
+List of widgets that are using this function:
 
 * `Form`
 * `Tab` (Not implemented yet.)
