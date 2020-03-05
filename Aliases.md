@@ -54,9 +54,7 @@ void DrawRectangle( int x, int y, int w, int h, const FGUI::COLOR &color )
 std::array<bool, 256> current_pressed_keys, old_pressed_keys;
 FGUI::POINT cursor_position, cursor_position_delta;
 int cursor_wheel_delta;
-```
 
-```cpp
 void PullInput()
 {
   static FGUI::POINT last_known_position = {0, 0};
