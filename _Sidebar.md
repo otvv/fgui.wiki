@@ -33,6 +33,7 @@
 * [AddEntry](https://github.com/otvv/fgui/wiki/AddEntry)
 * [AddColor](https://github.com/otvv/fgui/wiki/AddColor)
 * [AddTab](https://github.com/otvv/fgui/wiki/AddTab)
+* [AddForm](https://github.com/otvv/fgui/wiki/AddForm)
 
 </h6>
 
