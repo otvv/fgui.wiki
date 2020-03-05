@@ -84,8 +84,7 @@ void PullInput()
 
 void PullInput()
 {
-  // this is the WinAPI point struct.
-  static POINT last_known_position = {0, 0};
+  static FGUI::POINT last_known_position = {0, 0};
 
   // copy new keys (current being pressed) to old keys (already pressed)
   std::copy(current_pressed_keys.begin(), current_pressed_keys.end(), old_pressed_keys.begin());
