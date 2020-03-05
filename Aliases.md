@@ -96,7 +96,7 @@ void PullInput()
   }
 
   // get cursor wheel delta
-  wrapper::get_wheel_delta(cursor_wheel_delta);
+  cursor_wheel_delta = wrapper::get_wheel_delta();
   // On WNDPROC: cursor_wheel_delta = (wParam / 120)
   // Just make a function that returns the result of "(wParam / 120)".
   // NOTE: This function is not necessary. If you remove it, you just won't be able to scroll with your mouse wheel.
