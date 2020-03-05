@@ -34,7 +34,7 @@ buildrPattern.Widget(ListBox).Title("ColorList").Font("Tahoma", 12).Position(30,
 
 _NOTE:_ There's an extra function added into the pattern: `Color`. As you can see, there's multiple ways you can add a new color. Just pick the one you think looks better.
 
-After adding this into my menu, I should have a [ColorList](https://github.com/otvv/fgui/wiki/ColorList) with 6 colors.
+After adding this into your menu, You should have a [ColorList](https://github.com/otvv/fgui/wiki/ColorList) with 6 colors.
 
 ***
 
