@@ -16,6 +16,7 @@ _NOTE:_ You don't need to set the gradient state.
 List of widgets that are using this function:
 
 * `ColorList`
+* `ColorPicker` (Not implemented yet.)
 
 <h4>Setting up a ColorList</h4>
 
