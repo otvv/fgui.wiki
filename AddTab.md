@@ -24,7 +24,7 @@ Here's how you can add a new tab into the Form:
 buildrPattern.Widget(Tab).Title("Tab").Font("Tahoma", 12, true).Spawn(Form);
 ```
 
-_NOTE:_ For more tabs, just follow the same process.
+_NOTE:_ For more tabs, just repeat the same process.
 
 After adding this into your menu, You should have a [Form](https://github.com/otvv/fgui/wiki/Form) with 1 tab.
 
