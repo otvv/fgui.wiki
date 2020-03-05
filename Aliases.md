@@ -186,4 +186,4 @@ I'll provide more examples on this page later.
 ***
 
 ### What's next?
-Next you will learn how to create your first [form](https://github.com/otvv/fgui/wiki/Form).
+Next you will learn how to create your first [Form](https://github.com/otvv/fgui/wiki/Form).
