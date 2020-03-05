@@ -74,4 +74,4 @@ _PENDING IMAGE_
 ***
 
 ### What's next?
-Next you will learn how to add [Tabs](https://github.com/otvv/fgui/wiki/Tabs) inside the Form.
+Next you will learn about [Tabs](https://github.com/otvv/fgui/wiki/Tabs).
