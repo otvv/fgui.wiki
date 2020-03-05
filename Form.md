@@ -40,7 +40,7 @@ buildrPattern.Widget(Form).Title("Hello World!").Size(725, 345).Position(200, 20
 
 // or if you want to add a child form
 std::shared_ptr<FGUI::CForm> ChildForm = std::make_shared<FGUI::CForm>();
-buildrPattern.Widget(ChildForm).Title("Child Form").Size(725, 345).Position(200, 200).Font("Tahoma", 12, true).Key(KEY_INSERT).Spawn(Form, Child);
+buildrPattern.Widget(ChildForm).Title("Child Form").Size(725, 345).Position(200, 200).Font("Tahoma", 12, true).Key(KEY_INSERT).Spawn(Form, ChildForm);
 ```
 _NOTE:_ You'll only need to call the `Spawn` function when you are adding a child form into the menu.
 
