@@ -54,7 +54,7 @@ buildrPattern.Widget(Button).Title("Click me!").Font("Tahoma", 12, true).Positio
 
 _NOTE:_ There's an extra function added into the pattern: `Callback`. This function takes an instance of the function that we want to call. So as you saw above: It's just the function name without the _()_.
 
-After adding this into my menu, whenever I click the button it will print this into my console:
+After adding this into your menu, whenever you click on the button it will call this function.
 
 **RESULT:** `callback called!`
 
