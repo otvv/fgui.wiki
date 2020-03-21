@@ -2,7 +2,7 @@
 
 <h4>What it does:</h4>
 
-This function adds a new Form into the Form container. In other words it will add a new Form into the stack.
+This function adds a new Form into the Form container (Yeah, I know). In other words it will add a new child Form.
 
 <h4>Parameters:</h4>
 
@@ -27,7 +27,7 @@ _NOTE:_ You might've noticed that the Spawn function is a little different. This
 
 _NOTE:_ You don't need to call the `Spawn` function for normal Forms.
 
-After adding this into your menu, You should have a Second [Form](https://github.com/otvv/fgui/wiki/Form) added. You can toggle it with the key you set. _(You will be able to toggle Forms with another widget soon.)_
+After adding this into your menu, You should have a Second [Form](https://github.com/otvv/fgui/wiki/Form) added. You can toggle it with the key you set. _(You will be able to toggle Forms with a widget soon.)_
 
 ***
 
