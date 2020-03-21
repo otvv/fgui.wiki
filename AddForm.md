@@ -2,7 +2,7 @@
 
 <h4>What it does:</h4>
 
-This function adds a new Form into the Form container (Yeah, I know). In other words it will add a new child Form.
+This function adds a new Form into the Form container (yeah, I know). In other words it will add a new child Form.
 
 <h4>Parameters:</h4>
 
