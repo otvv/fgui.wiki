@@ -15,7 +15,7 @@ List of widgets that is using this function:
 
 * `Tabs`
 * `GroupBox`
-* 'SubTabs` (not implemented yet)
+* `SubTabs` (not implemented yet)
 
 <h4>Setting up a Widget</h4>
 
