@@ -35,6 +35,6 @@ _NOTE:_ _"MyWidget"_ can be any `Widget`. (Excluding `Forms`, `Tabs` and `SubTab
 
 _NOTE:_ You might've noticed that in the first example the Spawn function took only 1 argument, and the second example takes 2 arguments. That's because the first example we are adding the widget directly into our Tab and on the second example we are adding the widget inside a GroupBox located on the desired Tab.
 
-_NOTE:_ If you don't have a GroupBox on your menu, you can add the Widget directly on the Tab.
+_NOTE:_ If you don't have a `GroupBox` on your menu, you can add the Widget directly on the Tab.
 
 ***
