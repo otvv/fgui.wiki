@@ -34,6 +34,7 @@
 * [AddColor](https://github.com/otvv/fgui/wiki/AddColor)
 * [AddTab](https://github.com/otvv/fgui/wiki/AddTab)
 * [AddForm](https://github.com/otvv/fgui/wiki/AddForm)
+* [AddWidget](https://github.com/otvv/fgui/wiki/AddWidget)
 
 </h6>
 
