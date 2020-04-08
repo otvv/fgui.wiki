@@ -22,7 +22,7 @@ _(Except the Tab and SubTab widgets)_
 Let's say I want to add a second widget 20 pixels below the first one.
 
 ```cpp
-buildrPattern.Widget(SecondButton).Title("Click me!").Font("Tahoma", 12, true).Position(30, (FirstButton->GetPosition().y + 20)).Spawn(Tab);
+buildrPattern.Widget(SecondButton).Title("Click me!").Font("Tahoma", 12, true).Position(30, (FirstButton->GetPosition().m_iY + 20)).Spawn(Tab);
 ```
 
 This is just a example where this function might be useful. You don't need to use this to assemble your menu.
