@@ -50,6 +50,16 @@
 * [GetPage](https://github.com/otvv/fgui/wiki/GetPage)
 * [GetType](https://github.com/otvv/fgui/wiki/GetType)
 * [GetFont](https://github.com/otvv/fgui/wiki/GetFont)
+* [GetKey](https://github.com/otvv/fgui/wiki/GetKey)
+* [GetText](https://github.com/otvv/fgui/wiki/GetText)
+* [GetColor](https://github.com/otvv/fgui/wiki/GetColor)
+* [GetValue](https://github.com/otvv/fgui/wiki/GetValue)
+* [GetIndex](https://github.com/otvv/fgui/wiki/GetIndex)
+* [GetStyle](https://github.com/otvv/fgui/wiki/GetStyle)
+* [GetMultiEntryInfo](https://github.com/otvv/fgui/wiki/GetMultiEntryInfo)
+* [GetColorInfo](https://github.com/otvv/fgui/wiki/GetColorInfo)
+* [GetWidgetArea](https://github.com/otvv/fgui/wiki/GetWidgetArea)
+* [GetFocusedWidget](https://github.com/otvv/fgui/wiki/GetFocusedWidget)
 
 </h6>
 
