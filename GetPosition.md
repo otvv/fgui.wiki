@@ -31,4 +31,4 @@ _NOTE:_ This function is mainly meant to be used inside the library and by the l
 ***
 
 ### What's next?
-Next you will learn about the [AddEntry](https://github.com/otvv/fgui/wiki/GetAbsolutePosition) function.
+Next you will learn about the [GetAbsolutePosition](https://github.com/otvv/fgui/wiki/GetAbsolutePosition) function.
