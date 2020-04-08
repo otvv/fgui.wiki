@@ -2,7 +2,7 @@
 
 <h4>What it does:</h4>
 
-This function returns the current position of the widget inside the menu. 
+This function returns the current position of the widget inside the Form or GroupBox. 
 
 
 <h4>What it returns:</h4>
