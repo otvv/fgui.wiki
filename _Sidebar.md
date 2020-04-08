@@ -40,6 +40,17 @@
 
 <h6>Getters:
 
+* [GetPosition](https://github.com/otvv/fgui/wiki/GetPosition)
+* [GetAbsolutePosition](https://github.com/otvv/fgui/wiki/GetAbsolutePosition)
+* [GetSize](https://github.com/otvv/fgui/wiki/GetSize)
+* [GetTitle](https://github.com/otvv/fgui/wiki/GetTitle)
+* [GetFlag](https://github.com/otvv/fgui/wiki/GetFlag)
+* [GetMedium](https://github.com/otvv/fgui/wiki/GetMedium)
+* [GetParentForm](https://github.com/otvv/fgui/wiki/GetParentForm)
+* [GetPage](https://github.com/otvv/fgui/wiki/GetPage)
+* [GetType](https://github.com/otvv/fgui/wiki/GetType)
+* [GetFont](https://github.com/otvv/fgui/wiki/GetFont)
+
 </h6>
 
 <h6>Setters:
