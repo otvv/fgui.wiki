@@ -13,7 +13,7 @@ This function returns a `FGUI::DIMENSION` instance. _(width, height)_
 List of widgets that are using this function:
 
 * All of them. 
-_(Except Tabs and SubTabs.)_
+_(Except for Tabs and SubTabs.)_
 
 <h4>Example:</h4>
 
