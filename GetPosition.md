@@ -4,7 +4,6 @@
 
 This function returns the current position of the widget inside the Form or GroupBox. 
 
-
 <h4>What it returns:</h4>
 
 This function returns a `FGUI::POINT` instance. _(x, y)_
