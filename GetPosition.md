@@ -15,7 +15,7 @@ _NOTE:_ This function doesn't return the widget Absolute Position (Form + Widget
 List of widgets that are using this function:
 
 * All of them. 
-_(Except the Tab and SubTab widgets)_
+_(Except for Tabs and SubTabs)_
 
 <h4>Example:</h4>
 
