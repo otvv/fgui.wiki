@@ -52,6 +52,7 @@
 * [GetFont](https://github.com/otvv/fgui/wiki/GetFont)
 * [GetKey](https://github.com/otvv/fgui/wiki/GetKey)
 * [GetText](https://github.com/otvv/fgui/wiki/GetText)
+* [GetState](https://github.com/otvv/fgui/wiki/GetState)
 * [GetColor](https://github.com/otvv/fgui/wiki/GetColor)
 * [GetValue](https://github.com/otvv/fgui/wiki/GetValue)
 * [GetIndex](https://github.com/otvv/fgui/wiki/GetIndex)
