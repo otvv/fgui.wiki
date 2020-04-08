@@ -19,15 +19,13 @@ _(Except the Tab and SubTab widgets)_
 
 <h4>Example:</h4>
 
-Let's say I want to add a second widget 20 pixels below the first one.
+Let's say I want to add a second widget at the same `y` position of the first widget.
 
 ```cpp
-buildrPattern.Widget(SecondButton).Title("Click me!").Font("Tahoma", 12, true).Position(30, (FirstButton->GetPosition().m_iY + 20)).Spawn(Tab);
+buildrPattern.Widget(SecondButton).Title("Click me!").Font("Tahoma", 12, true).Position(200, FirstButton->GetPosition().m_iY).Spawn(Tab);
 ```
 
 This is just a example where this function might be useful. You don't need to use this to assemble your menu.
-
-_NOTE:_ This function is mainly meant to be used inside the library and by the library.
 
 ***
 
