@@ -20,7 +20,7 @@ Let's say I want to display the current Form title on a watermark.
 
 ```cpp
 
-FGUI::Render.Text(10, 10, fntWatermark, FGUI::COLOR(200, 200, 200), ExampleForm->GetTitle());
+FGUI::RENDER.Text(10, 10, fntWatermark, FGUI::COLOR(200, 200, 200), ExampleForm->GetTitle());
 ```
 
 _NOTE:_ This is just an example, of what you could do with this function, feel free to use your creativity.
