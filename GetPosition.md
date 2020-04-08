@@ -2,17 +2,21 @@
 
 <h4>What it does:</h4>
 
-This function returns the current position of the widget inside the menu.
+This function returns the current position of the widget inside the menu. 
 
-<h4>Return Value:</h4>
 
-_NOTE:_ This function doesn't return the widget absolute position (form + widget), but the widget initial position.
+<h4>What it returns:</h4>
+
+This function returns a `FGUI::POINT` instance. _(x, y)_
+
+_NOTE:_ This function doesn't return the widget Absolute Position (Form + Widget), but the widget initial position.
 
 <h4>Widgets:</h4>
 
 List of widgets that are using this function:
 
-* All of them. (Except the Tab and SubTab widget)
+* All of them. 
+_(Except the Tab and SubTab widgets)_
 
 <h4>Example:</h4>
 
