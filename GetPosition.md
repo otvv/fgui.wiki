@@ -4,9 +4,7 @@
 
 This function returns the current position of the widget inside the menu.
 
-<h4>Parameters:</h4>
-
-This function takes two `int` as arguments. 
+<h4>Return Value:</h4>
 
 _NOTE:_ This function doesn't return the widget absolute position (form + widget), but the widget initial position.
 
