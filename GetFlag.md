@@ -23,7 +23,7 @@ List of widgets that are using this function:
 Let's say I want to check if a GroupBox can be drawned.
 
 ```cpp
- if (GroupBox->GetFlag(FGUI::WIDGET_FLAG::DRAWABLE)) 
+if (GroupBox->GetFlag(FGUI::WIDGET_FLAG::DRAWABLE)) 
 {
   // do stuff
 }
