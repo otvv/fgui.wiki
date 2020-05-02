@@ -14,7 +14,7 @@ In this example I'll be using a normal `std::shared_ptr` to make things easy to 
 
 _(I DON'T RECOMMEND USING MAPS or UNORDERED_MAPS, THINGS CAN BECOME VERY CONFUSING AFTER A WHILE AND THEN CAUSING A LOT OF PROBLEMS.)_
 
-So this shared_ptr will take 1 template argument, a pointer of the `FGUI::CForm` class.
+So this shared_ptr will take 1 template argument, a `FGUI::CForm` class.
 
 It will look something like this: `std::shared_ptr<FGUI::CForm> Form`
 
