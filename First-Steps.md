@@ -12,6 +12,15 @@
 #include <FGUI/FGUI.hpp>
 ```
 
+_NOTE_: If you plan on using DirectX or OpenGL as your render back-end, make sure to use `#define FGUI_USE_D3D9`/`#define FGUI_USE_OPENGL` pre-processor options inside the aliases file. (`FGUI/dependencies/aliases.hpp`) 
+
+```cpp
+// library includes
+#define FGUI_USE_D3D9 // tell FGUI to use another renderer
+#include "definitions.hpp"
+#include "helpers.hpp"
+```
+
 ***
 
 ### What's next?
