@@ -42,8 +42,8 @@ Now it's the not so fun part. You'll need to have your own drawing/input functio
 
 void DrawRectangle( int x, int y, int w, int h, const FGUI::COLOR &color ) 
 {
-    ctx::game::surface->draw_set_color( color.m_ucRed, color.m_ucGreen, color.m_ucBlue, color.m_ucAlpha );
-    ctx::game::surface->draw_filled_rect( x, y, x + w, y + h );
+    ISurface->DrawSetColor( color.m_ucRed, color.m_ucGreen, color.m_ucBlue, color.m_ucAlpha );
+    ISurface->DrawFilledRect( x, y, x + w, y + h );
 }
 
 ```
@@ -101,9 +101,7 @@ void PullInput()
   // NOTE: This function is not necessary. If you remove it, you just won't be able to scroll with your mouse wheel.
 
   // get cursor position (this is the WinAPI 'POINT' struct)
-  POINT temporary_pos = {0, 0};
-  GetCursorPos(&temporary_pos);
-  cursor_position = { temporary_pos.x, temporary_pos.y };
+  GetCursorPos(reinterpret_cast<LPPOINT>(&cursor_position));
 
   // calculate the cursor position delta
   cursor_position_delta = {(cursor_position.m_iX - last_known_position.m_iX), (cursor_position.m_iY - last_known_position.m_iY)};
