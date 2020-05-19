@@ -46,7 +46,7 @@ _NOTE:_ You'll only need to call the `Spawn` function when you are adding a chil
 
 _NOTE:_ There's no particular order on which function you call first.
 
-_NOTE:_ Make sure to call this ONLY ONCE! (Preferably when you initialize your application.)
+_NOTE:_ Make sure to call this _**ONLY ONCE!**_ (Preferably when you initialize your application.)
 
 * `Widget()` takes the Widget pointer, in that case the Form.
 * `Title()` is the Widget title.
