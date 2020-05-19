@@ -12,7 +12,7 @@ So we can start setting up our Form we will need a pointer (instance) of the `FG
 
 In this example I'll be using a normal `std::shared_ptr` to make things easy to understand.
 
-_(I DON'T RECOMMEND USING MAPS or UNORDERED_MAPS, THINGS CAN BECOME VERY CONFUSING AFTER A WHILE AND THEN CAUSING A LOT OF PROBLEMS.)_
+**_(I DON'T RECOMMEND USING MAPS or UNORDERED_MAPS! THINGS CAN BECOME VERY CONFUSING AFTER A WHILE AND THEN CAUSING A LOT OF PROBLEMS.)_**
 
 So this shared_ptr will take 1 template argument, a `FGUI::CForm` class.
 
