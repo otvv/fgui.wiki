@@ -64,14 +64,14 @@ void PullInput()
 
   for (std::size_t i = 0; i < 256; i++)
   {
-    current_pressed_keys.at(i) = ctx::game::input_system->is_button_down(i);
+    current_pressed_keys.at(i) = IInputSystem->IsButtonDown(i);
   }
 
   // get cursor wheel delta
-  cursor_wheel_delta = ctx::game::input_system->get_analog_delta(analog_code_t::MOUSE_WHEEL);
+  cursor_wheel_delta = IInputSystem->GetAnalogDelta(analog_code_t::MOUSE_WHEEL);
 
   // get cursor position
-  ctx::game::input_system->get_cursor_position(&cursor_position.m_iX, &cursor_position.m_iY);
+  IInputSystem->GetCursorPosition(&cursor_position.m_iX, &cursor_position.m_iY);
 
   // calculate the cursor position delta
   cursor_position_delta = {(cursor_position.m_iX - last_known_position.m_iX), (cursor_position.m_iY - last_known_position.m_iY)};
