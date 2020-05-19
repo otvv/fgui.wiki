@@ -65,11 +65,7 @@ You just call that function on your drawing thread, like this:
 Form->Render();
 ```
 
-_NOTE_: Even if you have a child form, the parent form will handle the drawing of it, so don't worry.
-
-## Result:
-
-_PENDING IMAGE_
+_NOTE_: Even if you have a child form, the parent form will handle the drawing and input, so don't worry.
 
 ***
 
