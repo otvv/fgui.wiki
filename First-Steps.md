@@ -1,6 +1,6 @@
 # Introduction
 
-<h4> To start using FGUI:</h4>
+<h4>To start using FGUI:</h4>
 
 1. Clone or download the repository: `https://github.com/otvv/fgui.git`
 2. Open the cloned folder: `cd fgui` (Or extract it if you decided to download the repository.)
@@ -12,7 +12,9 @@
 #include <FGUI/FGUI.hpp>
 ```
 
-_NOTE_: If you plan on using DirectX or OpenGL as your render back-end, make sure to use `#define FGUI_USE_D3D9`/`#define FGUI_USE_OPENGL` pre-processor options inside the aliases file. (`FGUI/dependencies/aliases.hpp`) 
+<h4>Renderer helpers:</h4>
+
+If you plan on using DirectX or OpenGL as your render back-end, make sure to use `#define FGUI_USE_D3D9` or `#define FGUI_USE_OPENGL` pre-processor options inside the aliases file. (`FGUI/dependencies/aliases.hpp`) 
 
 ```cpp
 // library includes
