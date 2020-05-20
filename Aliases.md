@@ -145,7 +145,8 @@ int GetCursorWheelDelta()
 
 bool IsCursorInArea(const FGUI::AREA &area)
 {
-  return (cursor_position.m_iX > area.m_iLeft && cursor_position.m_iY > area.m_iTop && cursor_position.m_iX < area.m_iLeft + area.m_iRight && cursor_position.m_iY < area.m_iTop + area.m_iBottom);
+ return (GetCursorPos().m_iX > area.m_iLeft && GetCursorPos().m_iY > area.m_iTop &&
+   GetCursorPos().m_iX < area.m_iLeft + area.m_iRight && GetCursorPos().m_iY < area.m_iTop + area.m_iBottom);
 }
 
 ```
