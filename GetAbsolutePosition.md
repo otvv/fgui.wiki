@@ -1,4 +1,4 @@
-## CWidget::GetAbsolutePosition
+## CWidgets::GetAbsolutePosition
 
 <h4>What it does:</h4>
 
