@@ -1,4 +1,4 @@
-## CWidget::GetMedium
+## CWidgets::GetMedium
 
 <h4>What it does:</h4>
 
