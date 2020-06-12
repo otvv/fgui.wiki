@@ -1,4 +1,4 @@
-## CWidget::AddEntry
+## CWidgets::AddEntry
 
 <h4>What it does:</h4>
 
