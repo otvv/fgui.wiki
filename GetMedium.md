@@ -36,4 +36,4 @@ _NOTE:_ In this case, the widgets will only appear when "MediumCheckbox" is enab
 ***
 
 ### What's next?
-Next you will learn about the [GetMedium](https://github.com/otvv/fgui/wiki/GetParentForm) function.
+Next you will learn about the [GetParentForm](https://github.com/otvv/fgui/wiki/GetParentForm) function.
