@@ -1,4 +1,4 @@
-## CWidget::GetPosition
+## CWidgets::GetPosition
 
 <h4>What it does:</h4>
 
