@@ -1,4 +1,4 @@
-## CWidget::AddColor
+## CWidgets::AddColor
 
 <h4>What it does:</h4>
 
