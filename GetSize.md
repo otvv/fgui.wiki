@@ -1,4 +1,4 @@
-## CWidget::GetSize
+## CWidgets::GetSize
 
 <h4>What it does:</h4>
 
