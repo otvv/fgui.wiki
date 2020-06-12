@@ -1,4 +1,4 @@
-## CWidget::AddCallback
+## CWidgets::AddCallback
 
 <h4>What it does:</h4>
 
