@@ -1,4 +1,4 @@
-## CWidget::GetTitle
+## CWidgets::GetTitle
 
 <h4>What it does:</h4>
 
