@@ -46,7 +46,7 @@ void DrawRectangle( int x, int y, int w, int h, const FGUI::COLOR &color )
 }
 
 ```
-
+_NOTE:_ Note that the first function is following the rectangle template declared on the aliases header file.
 ```cpp
 void PullInput()
 {
@@ -78,9 +78,6 @@ bool GetKeyState(int key_code)
   return current_pressed_keys.at(key_code);
 }
 ```
-
-_NOTE:_ Note that the first function is following the rectangle template declared on the aliases header file.
-
 After setting up your wrapper functions, or switching the arguments of existing functions to match the templates, you will need to replace the aliases with your own functions.
 
 <h6>How can I do that?</h6>
