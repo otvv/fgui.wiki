@@ -39,22 +39,15 @@ Now it's the not so fun part. You'll need to have your own drawing/input functio
 <h4>Examples:</h4>
 
 ```cpp
-
 void DrawRectangle( int x, int y, int w, int h, const FGUI::COLOR &color ) 
 {
-    ISurface->DrawSetColor( color.m_ucRed, color.m_ucGreen, color.m_ucBlue, color.m_ucAlpha );
-    ISurface->DrawFilledRect( x, y, x + w, y + h );
+    ISurface->DrawSetColor(color.m_ucRed, color.m_ucGreen, color.m_ucBlue, color.m_ucAlpha);
+    ISurface->DrawFilledRect(x, y, x + w, y + h);
 }
 
 ```
 
 ```cpp
-
-// variables (you can put these inside a struct or w/e place you feel comfortable with.)
-std::array<bool, 256> current_pressed_keys, old_pressed_keys;
-FGUI::POINT cursor_position, cursor_position_delta;
-int cursor_wheel_delta;
-
 void PullInput()
 {
   static FGUI::POINT last_known_position = {0, 0};
@@ -79,76 +72,11 @@ void PullInput()
   // get last known position of the cursor
   last_known_position = cursor_position;
 }
-
-// or
-
-void PullInput()
-{
-  static FGUI::POINT last_known_position = {0, 0};
-
-  // copy new keys (current being pressed) to old keys (already pressed)
-  std::copy(current_pressed_keys.begin(), current_pressed_keys.end(), old_pressed_keys.begin());
-
-  for (std::size_t i = 0; i < 256; i++)
-  {
-    current_pressed_keys.at(i) = GetAsyncKeyState(i);
-  }
-
-  // get cursor wheel delta
-  cursor_wheel_delta = wrapper::get_wheel_delta();
-  // On WNDPROC: cursor_wheel_delta = (wParam / 120)
-  // Just make a function that returns the result of "(wParam / 120)".
-  // NOTE: This function is not necessary. If you remove it, you just won't be able to scroll with your mouse wheel.
-
-  // get cursor position (this is the WinAPI 'POINT' struct)
-  GetCursorPos(reinterpret_cast<LPPOINT>(&cursor_position));
-
-  // calculate the cursor position delta
-  cursor_position_delta = {(cursor_position.m_iX - last_known_position.m_iX), (cursor_position.m_iY - last_known_position.m_iY)};
-
-  // get last known position of the cursor
-  last_known_position = cursor_position;
-}
-
-```
-
-```cpp 
+ 
 bool GetKeyState(int key_code)
 {
   return current_pressed_keys.at(key_code);
 }
-
-bool GetKeyRelease(int key_code)
-{
-  return (!current_pressed_keys.at(key_code) && old_pressed_keys.at(key_code));
-}
-
-bool GetKeyPress(int key_code)
-{
-  return (current_pressed_keys.at(key_code) && !old_pressed_keys.at(key_code));
-}
-
-const FGUI::POINT &GetCursorPos() 
-{
-  return cursor_position;
-}
-
-const FGUI::POINT &GetCursorPosDelta()
-{
-  return cursor_position_delta;
-}
-
-int GetCursorWheelDelta()
-{
-  return cursor_wheel_delta;
-}
-
-bool IsCursorInArea(const FGUI::AREA &area)
-{
- return (GetCursorPos().m_iX > area.m_iLeft && GetCursorPos().m_iY > area.m_iTop &&
-   GetCursorPos().m_iX < area.m_iLeft + area.m_iRight && GetCursorPos().m_iY < area.m_iTop + area.m_iBottom);
-}
-
 ```
 
 _NOTE:_ Note that the first function is following the rectangle template declared on the aliases header file.
@@ -166,12 +94,6 @@ FGUI::RENDER.Rectangle = Rectangle;
 
 FGUI::INPUT.PullInput = PullInput;
 FGUI::INPUT.GetKeyState = GetKeyState;
-FGUI::INPUT.GetKeyRelease = GetKeyRelease;
-FGUI::INPUT.GetKeyPress = GetKeyPress;
-FGUI::INPUT.GetCursorPos = GetCursorPos;
-FGUI::INPUT.GetCursorPosDelta = GetCursorPosDelta;
-FGUI::INPUT.GetCursorWheelDelta = GetCursorWheelDelta;
-FGUI::INPUT.IsCursorInArea = IsCursorInArea;
 ```
 _NOTE:_ You will need to do that for every alias that the library is currently using.
 
@@ -179,7 +101,7 @@ _NOTE:_ You don't need to have all of them, just the mandatory ones.
 
 _NOTE:_ Make sure to do that only once! I recommend doing this before your application starts using the library.
 
-I'll provide more examples on this page later.
+You can check this [page](https://github.com/otvv/fgui/tree/master/examples) for more examples.
 
 ***
 
