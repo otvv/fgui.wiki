@@ -29,9 +29,9 @@ buildrPattern.Widget(CheckBox).Title("Example CheckBox").Position(15, 70).Font("
 ```
 _NOTE:_ The second argument on the `Medium` function is a boolean, which means that it will only draw those widgets when the Medium `(MediumCheckBox)` is true. (toggled)
 
-_ NOTE:_ If you use another widget, lets say a MultiBox, instead of true, you put the number of the entry that you want. For instance: `Medium(MediumMultiBox, 2)` - It will only draw the widget if the entry selected on the MultiBox is the 3rd one. (counting from 0) 
-
 _NOTE:_ In this case, the widgets will only appear when "MediumCheckbox" is enabled.
+
+_NOTE:_ If you use another widget, lets say a MultiBox. Instead of true, you put the number of the entry that you want. For instance: `Medium(MediumMultiBox, 2)` - It will only draw the widget if the entry selected on the MultiBox is the 3rd one. (counting from 0) Or if you want to use a Slider as a medium. You put the value. So when the slider reach a certain value, it will draw the widget. `Medium(MediumSlider, 150)`
 
 ***
 
