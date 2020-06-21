@@ -1,7 +1,7 @@
 ***
 
 <p align="center">
-  <img width="178" src="https://github.com/otvv/fgui/blob/master/resources/fgui_logo.png" alt="logo">
+  <img width="178" src="https://github.com/otvv/fgui/blob/master/resources/repo/fgui_logo.png" alt="logo">
 </p>
 
 ***
