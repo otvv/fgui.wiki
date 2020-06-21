@@ -1,5 +1,3 @@
-***
-
 <p align="center">
   <img width="178" src="https://github.com/otvv/fgui/blob/master/resources/repo/fgui_logo.png" alt="logo">
 </p>
