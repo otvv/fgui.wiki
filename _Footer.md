@@ -1,1 +1,1 @@
-You can also read the library code for additional info.
+You can also read the library code/comments for additional info.
