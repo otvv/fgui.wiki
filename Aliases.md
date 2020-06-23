@@ -2,44 +2,45 @@
 
 <h4>Here is where the magic happens:</h4>
 
-So, you're probably wondering how this library can work on so many graphics APIs right? Well, the answer to that is simple. We will use aliases. (..Or templates/pointers. Honestly, I couldn't came up with a decent name.)
-I won't explain what an alias is or does, but in C the closest thing you can compare this with is a `typedef`. If you are familiar with function hooking or variadic templates this won't be a problem for you.
+So, you're probably wondering how this library can work on multiple graphics APIs right? Well, the answer to that is simple. We will use aliases. (..Or templates/pointers. Honestly, I couldn't came up with a decent name.)
+I won't explain what an alias is or does, but in C the closest thing to it, is a `typedef`. If you are familiar with function hooking or variadic templates this won't be a problem for you.
 
 <h4>Setting up:</h4>
 
-Here, you'll understand why this library can work with DirectX, OpenGL, Vulkan or anything that can draw shapes and text on your screen.
+Here, you'll understand why this library can work with DirectX 9, OpenGL, etc.
 
 <h6>First things first:</h6>
 
-In the `FGUI/dependencies` folder you'll find a file called _"aliases.hpp"_. This is the file containing all aliases that the library currently use. (Text, Rectangles, Lines, etc.)
+In the `FGUI/dependencies` folder you'll find a file called _"aliases.hpp"_. This is the file containing all aliases that the library currently use. (Text, Rectangle, Line, Gradient, etc.)
 
 There you will find something like this:
 ```cpp 
-using pDrawRectangle = std::add_pointer_t<void(int x, int y, int width, int height, const FGUI::COLOR &color)>;
+using pDrawRectangle = std::add_pointer_t<void(int x, int y, int width, int height, FGUI::COLOR color)>;
 ```
 * Where `x and y` being the position where the rectangle will be drawn on the screen;
 * `width` and `height` being the size.
-* And FGUI::COLOR is a struct with a constructor that holds 3 or 4 byte values. `FGUI::COLOR(255, 0, 0)` It uses RGBA as a color system.
+* And FGUI::COLOR is a struct with a constructor that holds 3 or unsigned chars. `FGUI::COLOR(255, 0, 0)` It uses RGBA as a color system.
 
 ```cpp
-using pGetKeyState = std::add_pointer_t<bool(int key)>;
-using pGetCursorPos = std::add_pointer_t<const FGUI::POINT&()>;
+using pGetKeyState = std::add_pointer_t<bool(unsigned int key)>;
 ```
+* Where `key` being the key that you want to check if it's being held.
+
 
 <h6>Now what?</h6>
 
-Now it's the not so fun part. You'll need to have your own drawing/input functions. (If you're using this for a cheat, you will probably be using DirectX and WinAPI functions. So you won't have any trouble finding corresponding functions on the internet.)
+Now it's the not so fun part. You'll need to have your own drawing/input functions.
 
-**In this example I will be using Valve's DirectX/OpenGL wrapper called Surface and their input interface (IInputSystem).**
+**In this example I will be using Valve's DirectX wrapper called Surface and their input interface (InputSystem).**
 
-### What we will have to do is: 
-* Have functions matching the template declared on the aliases header file.
-* Replace the templates with your own functions.
+### What we will need: 
+1. Have functions matching the template declared on the aliases header file.
+2. Replace the templates with your own functions.
 
 <h4>Examples:</h4>
 
 ```cpp
-void DrawRectangle( int x, int y, int w, int h, const FGUI::COLOR &color ) 
+void DrawRectangle(int x, int y, int w, int h, FGUI::COLOR color) 
 {
     ISurface->DrawSetColor(color.m_ucRed, color.m_ucGreen, color.m_ucBlue, color.m_ucAlpha);
     ISurface->DrawFilledRect(x, y, x + w, y + h);
@@ -48,32 +49,7 @@ void DrawRectangle( int x, int y, int w, int h, const FGUI::COLOR &color )
 ```
 _NOTE:_ Note that the first function is following the rectangle template declared on the aliases header file.
 ```cpp
-void PullInput()
-{
-  static FGUI::POINT last_known_position = {0, 0};
-
-  // copy new keys (current being pressed) to old keys (already pressed)
-  std::copy(current_pressed_keys.begin(), current_pressed_keys.end(), old_pressed_keys.begin());
-
-  for (std::size_t i = 0; i < 256; i++)
-  {
-    current_pressed_keys.at(i) = IInputSystem->IsButtonDown(i);
-  }
-
-  // get cursor wheel delta
-  cursor_wheel_delta = IInputSystem->GetAnalogDelta(analog_code_t::MOUSE_WHEEL);
-
-  // get cursor position
-  IInputSystem->GetCursorPosition(&cursor_position.m_iX, &cursor_position.m_iY);
-
-  // calculate the cursor position delta
-  cursor_position_delta = {(cursor_position.m_iX - last_known_position.m_iX), (cursor_position.m_iY - last_known_position.m_iY)};
-
-  // get last known position of the cursor
-  last_known_position = cursor_position;
-}
- 
-bool GetKeyState(int key_code)
+bool GetKeyState(unsigned int key_code)
 {
   return current_pressed_keys.at(key_code);
 }
@@ -86,15 +62,12 @@ It's simple. Follow the code below to replace the aliases:
 
 ```cpp
 FGUI::RENDER.Rectangle = Rectangle;
-
-//
-
-FGUI::INPUT.PullInput = PullInput;
+// 
 FGUI::INPUT.GetKeyState = GetKeyState;
 ```
 _NOTE:_ You will need to do that for every alias that the library is currently using.
 
-_NOTE:_ You don't need to have all of them, just the mandatory ones.
+_NOTE:_ You don't need to have all of them, just the ones the library is using.
 
 _NOTE:_ Make sure to do that only once! I recommend doing this before your application starts using the library.
 
