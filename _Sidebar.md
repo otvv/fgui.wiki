@@ -71,4 +71,9 @@
 
 <h6>Virtuals:
 
+* [Geometry](https://github.com/otvv/fgui/wiki/Geometry)
+* [Input](https://github.com/otvv/fgui/wiki/Input)
+* [Update](https://github.com/otvv/fgui/wiki/Update)
+* [Movement](https://github.com/otvv/fgui/wiki/Movement)
+
 </h6>
