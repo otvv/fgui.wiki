@@ -13,28 +13,20 @@ The argument is: The instance (pointer) of the widget (control) that you want to
 
 List of widgets that is using this function:
 
-* `Tabs`
-* `GroupBox`
-* `SubTabs` (not implemented yet)
+* `Container`
 
 <h4>Setting up a Widget</h4>
 
 Here's how you can add a new Widget:
 
 ```cpp
-buildrPattern.Widget(MyWidget).Title("Widget").(...).Spawn(Tab);
-
-// or
-
-buildrPattern.Widget(MyWidget).Title("Widget").(...).Spawn(GroupBox, Tab);
+buildrPattern.Widget(MyWidget).Title("Widget Title").(...).Spawn(Container);
 ```
 
-_NOTE:_ `(...)` are the rest of the functions that you need to set up a widget (Title, Size, etc)
+_NOTE:_ `(...)` are the rest of the functions that you need to set up a widget (Position, Size, Font, etc)
 
-_NOTE:_ _"MyWidget"_ can be any `Widget`. (Excluding `Forms`, `Tabs` and `SubTabs` for obvious reasons.)
+_NOTE:_ _"MyWidget"_ can be any `Widget`.
 
-_NOTE:_ You might've noticed that in the first example the Spawn function took only 1 argument, and the second example takes 2 arguments. That's because the first example we are adding the widget directly into our Tab and on the second example we are adding the widget inside a GroupBox located on the desired Tab.
-
-_NOTE:_ If you don't have a `GroupBox` on your menu, you can add the Widget directly on the Tab.
+_NOTE:_ You can spawn your widget inside any Container.
 
 ***
