@@ -16,14 +16,14 @@ _NOTE:_ You don't need to set the gradient state.
 List of widgets that are using this function:
 
 * `ColorList`
-* `ColorPicker` (Not implemented yet.)
+* `ColorPicker`
 
 <h4>Setting up a ColorList</h4>
 
 Here's how you can add a new entry to the ColorList:
 
 ```cpp
-buildrPattern.Widget(ListBox).Title("ColorList").Font("Tahoma", 12).Position(30, 30).Size(200, 300)
+buildrPattern.Widget(ColorList).Title("ColorList").Font("Tahoma", 12).Position(30, 30).Size(200, 300)
 .Color("Color 1", FGUI::COLOR(255, 255, 0))
 .Color("Color 2", FGUI::COLOR(0, 255, 255, 255))
 .Color("Color 3", 65, 25, 245)
