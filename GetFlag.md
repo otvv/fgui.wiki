@@ -20,10 +20,10 @@ List of widgets that are using this function:
 
 <h4>Example:</h4>
 
-Let's say I want to check if a GroupBox can be drawned.
+Let's say I want to check if a Container can be drawned.
 
 ```cpp
-if (GroupBox->GetFlag(FGUI::WIDGET_FLAG::DRAWABLE)) 
+if (Container->GetFlags(FGUI::WIDGET_FLAG::DRAWABLE)) 
 {
   // do stuff
 }
