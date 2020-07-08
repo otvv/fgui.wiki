@@ -16,7 +16,7 @@ List of widgets that are using this function and how the callbacks are triggered
 
 * `Label` - It will trigger the callback when you click on a label.
 * `Button` - It will trigger the callback when you click on the button.
-* `Form` - It will trigger the callback when you draw your window (toggled)
+* `Container` (Window) - It will trigger the callback when it's active (toggled)
 * `CheckBox` - It will trigger the callback when your checkbox state is set to true (checked)
 * `MultiBox` - It will trigger the callback when you select something on the dropdown list
 * `ListBox` - It will trigger the callback when you select something on the list
