@@ -15,8 +15,7 @@ _NOTE:_ This function is not meant to be used outside the library.
 
 List of widgets that are using this function:
 
-* All of them. 
-_(Except for Tabs, SubTabs and Forms)_
+* All of them.
 
 ### What's next?
 Next you will learn about the [GetSize](https://github.com/otvv/fgui/wiki/GetSize) function.
