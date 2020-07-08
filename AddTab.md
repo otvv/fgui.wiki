@@ -13,22 +13,24 @@ The argument is: The instance (pointer) of the tab that you want to add into the
 
 List of widgets that are using this function:
 
-* `Form`
-* `Tab` (Not implemented yet.)
+* `Tab`
 
 <h4>Setting up a Tab</h4>
 
 Here's how you can add a new tab into the Form:
 
 ```cpp
-buildrPattern.Widget(Tab).Title("Tab").Font("Tahoma", 12, true).Spawn(Form);
+buildrPattern.Widget(Tab).Tab("Tab 1")
+.Tab("Tab 2")
+.Tab("Tab 3")
+.Tab("Tab 4")
+.Tab("Tab 5")
+.Font("Tahoma", 12, true).Spawn(Container);
 ```
 
-_NOTE:_ For more tabs, just repeat the same process.
-
-After adding this into your menu, You should have a [Form](https://github.com/otvv/fgui/wiki/Form) with 1 tab.
+After adding this into your menu, You should have a Tab widget with 5 tab buttons.
 
 ***
 
 ### What's next?
-Next you will learn about the [AddForm](https://github.com/otvv/fgui/wiki/AddForm) function.
+Next you will learn about the [AddWidget](https://github.com/otvv/fgui/wiki/AddWidget) function.
