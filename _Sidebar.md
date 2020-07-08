@@ -11,12 +11,11 @@
 
 <h4>Widgets:</h4>
 
-* [Form](https://github.com/otvv/fgui/wiki/Form)
-* [GroupBox](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Button](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [CheckBox](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [ColorList](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [ColorPicker](https://github.com/otvv/fgui/wiki/Under-Construction)
+* [Container](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [ComboBox](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [KeyBinder](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Label](https://github.com/otvv/fgui/wiki/Under-Construction)
@@ -34,7 +33,6 @@
 * [AddEntry](https://github.com/otvv/fgui/wiki/AddEntry)
 * [AddColor](https://github.com/otvv/fgui/wiki/AddColor)
 * [AddTab](https://github.com/otvv/fgui/wiki/AddTab)
-* [AddForm](https://github.com/otvv/fgui/wiki/AddForm)
 * [AddWidget](https://github.com/otvv/fgui/wiki/AddWidget)
 
 </h6>
@@ -45,9 +43,10 @@
 * [GetAbsolutePosition](https://github.com/otvv/fgui/wiki/GetAbsolutePosition)
 * [GetSize](https://github.com/otvv/fgui/wiki/GetSize)
 * [GetTitle](https://github.com/otvv/fgui/wiki/GetTitle)
-* [GetFlag](https://github.com/otvv/fgui/wiki/GetFlag)
+* [GetFlags](https://github.com/otvv/fgui/wiki/GetFlag)
 * [GetMedium](https://github.com/otvv/fgui/wiki/GetMedium)
-* [GetParentForm](https://github.com/otvv/fgui/wiki/GetParentForm)
+* [GetParentWidget](https://github.com/otvv/fgui/wiki/GetParentWidget)
+* [GetContainerWindow](https://github.com/otvv/fgui/wiki/GetContainerWindow)
 * [GetPage](https://github.com/otvv/fgui/wiki/GetPage)
 * [GetType](https://github.com/otvv/fgui/wiki/GetType)
 * [GetFont](https://github.com/otvv/fgui/wiki/GetFont)
@@ -58,8 +57,6 @@
 * [GetValue](https://github.com/otvv/fgui/wiki/GetValue)
 * [GetIndex](https://github.com/otvv/fgui/wiki/GetIndex)
 * [GetStyle](https://github.com/otvv/fgui/wiki/GetStyle)
-* [GetMultiEntryInfo](https://github.com/otvv/fgui/wiki/GetMultiEntryInfo)
-* [GetColorInfo](https://github.com/otvv/fgui/wiki/GetColorInfo)
 * [GetWidgetArea](https://github.com/otvv/fgui/wiki/GetWidgetArea)
 * [GetFocusedWidget](https://github.com/otvv/fgui/wiki/GetFocusedWidget)
 
@@ -74,6 +71,7 @@
 * [Geometry](https://github.com/otvv/fgui/wiki/Geometry)
 * [Input](https://github.com/otvv/fgui/wiki/Input)
 * [Update](https://github.com/otvv/fgui/wiki/Update)
-* [Movement](https://github.com/otvv/fgui/wiki/Movement)
+* [Save](https://github.com/otvv/fgui/wiki/Save)
+* [Load](https://github.com/otvv/fgui/wiki/Load)
 
 </h6>
