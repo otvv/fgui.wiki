@@ -12,7 +12,7 @@ This function takes `std::shared_ptr<FGUI::CWidget>` and a `unsigned int` as arg
 
 List of widgets that are using this function:
 
-* All of them. _(Except for Tabs, Subtabs and Forms)_
+* All of them.
 
 <h4>Example:</h4>
 
@@ -20,12 +20,12 @@ Let's say I want to draw a number of widgets (options) when another CheckBox is 
 ```cpp
 
 // Medium
-buildrPattern.Widget(MediumCheckBox).Title("Enable All").Position(15, 15).Font("Tahoma", 12).Spawn(GroupBox, Tab);
+buildrPattern.Widget(MediumCheckBox).Title("Enable All").Position(15, 15).Font("Tahoma", 12).Spawn(Container);
 
 // Options
-buildrPattern.Widget(Slider).Title("Example Value").Position(15, 15).Font("Tahoma", 12, true).Medium(MediumCheckBox, true).Spawn(GroupBox, Tab);
-buildrPattern.Widget(KeyBinder).Title("Example Key").Position(15, 40).Font("Tahoma", 12).Medium(MediumCheckBox, true).Spawn(GroupBox, Tab);
-buildrPattern.Widget(CheckBox).Title("Example CheckBox").Position(15, 70).Font("Tahoma", 12).Medium(MediumCheckBox, true).Spawn(GroupBox, Tab);
+buildrPattern.Widget(Slider).Title("Example Value").Position(15, 15).Font("Tahoma", 12, true).Medium(MediumCheckBox, true).Spawn(Container);
+buildrPattern.Widget(KeyBinder).Title("Example Key").Position(15, 40).Font("Tahoma", 12).Medium(MediumCheckBox, true).Spawn(Container);
+buildrPattern.Widget(CheckBox).Title("Example CheckBox").Position(15, 70).Font("Tahoma", 12).Medium(MediumCheckBox, true).Spawn(Container);
 ```
 _NOTE:_ The second argument on the `Medium` function is a boolean, which means that it will only draw those widgets when the Medium `(MediumCheckBox)` is true. (toggled)
 
