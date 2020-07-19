@@ -7,11 +7,11 @@ I won't explain what an alias is or does, but in C the closest thing to it, is a
 
 <h4>Setting up:</h4>
 
-Here, you'll understand why this library can work with DirectX 9, OpenGL, etc.
+Here, you'll understand why this library can work with DirectX 9/10 and OpenGL.
 
 <h6>First things first:</h6>
 
-In the `FGUI/dependencies` folder you'll find a file called _"aliases.hpp"_. This is the file containing all aliases that the library currently use. (Text, Rectangle, Line, Gradient, etc.)
+In the `FGUI/misc` folder you'll find a file called _"aliases.hpp"_. This is the file containing all aliases that the library currently use. (Text, Rectangle, Line, Gradient, etc.)
 
 There you will find something like this:
 ```cpp 
@@ -22,7 +22,7 @@ using pDrawRectangle = std::add_pointer_t<void(int x, int y, int width, int heig
 * And FGUI::COLOR is a struct with a constructor that holds 3 or unsigned chars. `FGUI::COLOR(255, 0, 0)` It uses RGBA as a color system.
 
 ```cpp
-using pGetKeyState = std::add_pointer_t<bool(unsigned int key)>;
+using pGetKeyHeld = std::add_pointer_t<bool(unsigned int key)>;
 ```
 * Where `key` being the key that you want to check if it's being held.
 
@@ -31,7 +31,7 @@ using pGetKeyState = std::add_pointer_t<bool(unsigned int key)>;
 
 Now it's the not so fun part. You'll need to have your own drawing/input functions.
 
-**In this example I will be using Valve's DirectX wrapper called Surface and their input interface (InputSystem).**
+**In this example I will be using Valve's DirectX wrapper called Surface and their input wrapper (InputSystem).**
 
 ### What we will need: 
 1. Have functions matching the template declared on the aliases header file.
@@ -49,7 +49,7 @@ void DrawRectangle(int x, int y, int w, int h, FGUI::COLOR color)
 ```
 _NOTE:_ Note that the first function is following the rectangle template declared on the aliases header file.
 ```cpp
-bool GetKeyState(unsigned int key_code)
+bool GetKeyHeld(unsigned int key_code)
 {
   return current_pressed_keys.at(key_code);
 }
@@ -63,11 +63,9 @@ It's simple. Follow the code below to replace the aliases:
 ```cpp
 FGUI::RENDER.Rectangle = DrawRectangle;
 // 
-FGUI::INPUT.GetKeyState = GetKeyState;
+FGUI::INPUT.GetKeyHeld = GetKeyState;
 ```
-_NOTE:_ You will need to do that for every alias that the library is currently using.
-
-_NOTE:_ You don't need to have all of them, just the ones the library is using.
+_NOTE:_ You will need to do that for every alias that the library is currently using..
 
 _NOTE:_ Make sure to do that only once! I recommend doing this before your application starts using the library.
 
