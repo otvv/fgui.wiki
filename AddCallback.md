@@ -45,11 +45,11 @@ void callback_example2(std::string text)
 Now that we have a simple callback we can add it into our widget. I'll be using a [Button](https://github.com/otvv/fgui/wiki/Button) as an example.
 
 ```cpp
-buildrPattern.Widget(Button).Title("Click me!").Font("Tahoma", 12, true).Position(30, 30).Callback(callback_example1).Spawn(Tab);
+buildrPattern.Widget(Button).Title("Click me!").Font("Tahoma", 12, true).Position(30, 30).Callback(callback_example1).Spawn(Container);
 
 // or
 
-buildrPattern.Widget(Button).Title("Click me!").Font("Tahoma", 12, true).Position(30, 30).Callback(std::bind(callback_example2, "callback called!\n")).Spawn(Tab);
+buildrPattern.Widget(Button).Title("Click me!").Font("Tahoma", 12, true).Position(30, 30).Callback(std::bind(callback_example2, "callback called!\n")).Spawn(Container);
 ```
 
 _NOTE:_ There's an extra function added into the pattern: `Callback`. This function takes an instance of the function that we want to call. So as you saw above: It's just the function name without the _()_.
