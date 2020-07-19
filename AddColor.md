@@ -30,8 +30,9 @@ buildrPattern.Widget(ColorList).Title("ColorList").Font("Tahoma", 12).Position(3
 .Color("Color 4", 245, 25, 65, 200) // 200 = alpha
 .Color("Color 5", {255, 75, 75})
 .Color("Color 6", {75, 75, 255, 255})
-.Spawn(Tab);
+.Spawn(Container);
 ```
+_NOTE:_ The process is the same for the ColorPicker.
 
 _NOTE:_ There's an extra function added into the pattern: `Color`. As you can see, there's multiple ways you can add a new color. Just pick the one you think looks better.
 
