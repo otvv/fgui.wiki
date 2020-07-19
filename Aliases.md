@@ -74,4 +74,4 @@ You can check this [page](https://github.com/otvv/fgui/tree/master/examples) for
 ***
 
 ### What's next?
-Next you will learn how to create your first [Form](https://github.com/otvv/fgui/wiki/Form).
+Next you will learn how to create your first [Container (Window)](https://github.com/otvv/fgui/wiki/Container).
