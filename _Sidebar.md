@@ -73,5 +73,6 @@
 * [Update](https://github.com/otvv/fgui/wiki/Update)
 * [Save](https://github.com/otvv/fgui/wiki/Save)
 * [Load](https://github.com/otvv/fgui/wiki/Load)
+* [Tooltip](https://github.com/otvv/fgui/wiki/Tooltip)
 
 </h6>
