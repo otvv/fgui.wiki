@@ -25,7 +25,7 @@ buildrPattern.Widget(MyWidget).Title("Widget Title").(...).Spawn(Container);
 
 _NOTE:_ `(...)` are the rest of the functions that you need to set up a widget (Position, Size, Font, etc)
 
-_NOTE:_ _"MyWidget"_ can be any `Widget`.
+_NOTE:_ _"MyWidget"_ can be *any* widget.
 
 _NOTE:_ You can spawn your widget inside any Container.
 
