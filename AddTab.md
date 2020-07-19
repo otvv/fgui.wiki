@@ -25,7 +25,7 @@ buildrPattern.Widget(Tab).Tab("Tab 1")
 .Tab("Tab 3")
 .Tab("Tab 4")
 .Tab("Tab 5")
-.Font("Tahoma", 12, true).Spawn(Container);
+.Font("Tahoma", 12, true).SpawnIn(Container);
 ```
 
 After adding this into your menu, You should have a Tab widget (panel) with 5 tab buttons.
