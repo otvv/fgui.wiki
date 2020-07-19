@@ -36,7 +36,7 @@ buildrPattern.Widget(ListBox).Title("ListBox").Font("Tahoma", 12).Position(30, 3
 .Entry("Entry 8")
 .Entry("Entry 9")
 .Entry("Entry 10")
-.Spawn(Tab);
+.Spawn(Container);
 ```
 
 _NOTE:_ There's an extra function added into the pattern: `Entry`. This function takes the name of the entry, but you see that I'm not setting a custom value, as I said, its not mandatory.
