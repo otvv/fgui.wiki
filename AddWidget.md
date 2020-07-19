@@ -20,7 +20,7 @@ List of widgets that is using this function:
 Here's how you can add a new Widget:
 
 ```cpp
-buildrPattern.Widget(MyWidget).Title("Widget Title").(...).Spawn(Container);
+buildrPattern.Widget(MyWidget).Title("Widget Title").(...).SpawnIn(Container);
 ```
 
 _NOTE:_ `(...)` are the rest of the functions that you need to set up a widget (Position, Size, Font, etc)
