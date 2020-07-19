@@ -30,8 +30,7 @@ buildrPattern.Widget(ColorList).Title("ColorList").Font("Tahoma", 12).Position(3
 .Color("Color 3", 65, 25, 245)
 .Color("Color 4", 245, 25, 65, 200) // 200 = alpha
 .Color("Color 5", {255, 75, 75})
-.Color("Color 6", {75, 75, 255, 255})
-.Spawn(Container);
+.Color("Color 6", {75, 75, 255, 255}).SpawnIn(Container);
 ```
 _NOTE:_ The process is the same for the ColorPicker and Labels.
 
