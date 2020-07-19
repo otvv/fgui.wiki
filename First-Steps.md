@@ -26,4 +26,4 @@ If you plan on using DirectX or OpenGL as your render back-end, make sure to use
 ***
 
 ### What's next?
-Next we will learn how to set up [aliases/templates](https://github.com/iFloody/fgui/wiki/Aliases).
+Next we will learn how to set up [aliases/templates](https://github.com/otvv/fgui/wiki/Aliases).
