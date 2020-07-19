@@ -21,7 +21,7 @@ List of widgets that are using this function:
 Let's say I want to add a second widget at the same `y` position of the first widget.
 
 ```cpp
-buildrPattern.Widget(SecondButton).Title("Click me!").Font("Tahoma", 12, true).Position(200, FirstButton->GetPosition().m_iY).Spawn(Container);
+buildrPattern.Widget(SecondButton).Title("Click me!").Font("Tahoma", 12, true).Position(200, FirstButton->GetPosition().m_iY).SpawnIn(Container);
 ```
 
 This is just a example where this function might be useful. You don't need to use this to assemble your menu.
