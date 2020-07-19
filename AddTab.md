@@ -1,12 +1,12 @@
-## CForm::AddTab
+## CTabs::AddTab
 
 <h4>What it does:</h4>
 
-This function adds a new tab inside the Form.
+This function adds a new tab inside a Container.
 
 <h4>Parameters:</h4>
 
-This function takes a `std::shared_ptr<FGUI::CTab>` as an argument. 
+This function takes a `std::shared_ptr<FGUI::CTabs>` as an argument. 
 The argument is: The instance (pointer) of the tab that you want to add into the Form.
 
 <h4>Widgets:</h4>
