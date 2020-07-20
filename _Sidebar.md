@@ -64,6 +64,8 @@
 
 <h6>Setters:
 
+* [SetMedium](https://github.com/otvv/fgui/wiki/SetMedium)
+
 </h6>
 
 <h6>Virtuals:
