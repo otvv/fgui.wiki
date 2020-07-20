@@ -1,0 +1,14 @@
+## CWidgets::GetMedium
+
+<h4>What it does:</h4>
+
+This functions returns the current Medium (Controller) of a widget.
+
+<h4>Widgets:</h4>
+
+List of widgets that are using this function:
+
+* All of them
+
+### What's next?
+Next you will learn about the [GetParentWidget](https://github.com/otvv/fgui/wiki/GetParentWidget) function.
