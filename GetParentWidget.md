@@ -1,6 +1,5 @@
 ## CWidgets::GetParentWidget
 
-
 <h4>What it does:</h4>
 
 This functions returns the parent widget of another widget. In most cases will be either a Window Container or a GroupBox Container.
