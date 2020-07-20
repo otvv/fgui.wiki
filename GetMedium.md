@@ -2,7 +2,7 @@
 
 <h4>What it does:</h4>
 
-This functions returns the current Medium (Controller) of a widget.
+This functions returns the current medium (Controller) of a widget.
 
 <h4>Widgets:</h4>
 
