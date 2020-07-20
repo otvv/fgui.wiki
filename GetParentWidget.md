@@ -14,4 +14,4 @@ List of widgets that are using this function:
 * MultiBox
 
 ### What's next?
-Next you will learn about the [GetContainerWindow](https://github.com/otvv/fgui/wiki/GetContainerWindow) function.
+Next you will learn about the [GetWindowContainer](https://github.com/otvv/fgui/wiki/GetWindowContainer) function.
