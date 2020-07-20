@@ -4,7 +4,7 @@
 
 This functions returns a instance of the main container. In another words, your window. 
 
-<h4>Widgets:</h4>
+<h4>Usage:</h4>
 
 This function is currently being used in the [GetAbsolutePosition](https://github.com/otvv/fgui/wiki/GetAbsolutePosition) function.
 It will check if the parent widget (See: [GetParentWidget](https://github.com/otvv/fgui/wiki/GetParentWidget)) is the container window.
