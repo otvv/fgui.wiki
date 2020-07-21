@@ -10,13 +10,17 @@ This function takes `std::shared_ptr<FGUI::CWidget>` and a `unsigned int` as arg
 
 <h4>Widgets:</h4>
 
-List of widgets that are using this function:
+List of widgets that you can use on this function
 
-* All of them.
+* CheckBox
+* ComboBox
+* ListBox
+* Slider
+* Tabs
 
 <h4>Example:</h4>
 
-Let's say I want to draw a number of widgets (options) when another CheckBox is toggled.
+Let's say I want to draw a number of widgets (options) when another CheckBox is checked (toggled).
 ```cpp
 
 // Medium
@@ -27,11 +31,11 @@ buildrPattern.Widget(Slider).Title("Example Value").Position(15, 15).Font("Tahom
 buildrPattern.Widget(KeyBinder).Title("Example Key").Position(15, 40).Font("Tahoma", 12).Medium(MediumCheckBox, true).SpawnIn(Container);
 buildrPattern.Widget(CheckBox).Title("Example CheckBox").Position(15, 70).Font("Tahoma", 12).Medium(MediumCheckBox, true).SpawnIn(Container);
 ```
-_NOTE:_ The second argument on the `Medium` function is a boolean, which means that it will only draw those widgets when the Medium `(MediumCheckBox)` is true. (toggled)
+_NOTE:_ The second argument on the `Medium` function is a boolean, which means that it will only draw those widgets when the Medium `(MediumCheckBox)` is checked. (true)
 
 _NOTE:_ In this case, the widgets will only appear when "MediumCheckbox" is enabled.
 
-_NOTE:_ If you use another widget, lets say a ComboBox. Instead of true, you put the number of the entry that you want. For instance: `Medium(MediumComboBox, 2)` - It will only draw the widget if the entry selected on the ComboBox is the 3rd one. (counting from 0) Or if you want to use a Slider as a medium. You put the value. So when the slider reach a certain value, it will draw the widget. `Medium(MediumSlider, 150)`
+_NOTE:_ If you use another widget, lets say a ComboBox, instead of true, you put the number of the entry that you want. For instance: `Medium(MediumComboBox, 2)` - It will only draw the widget if the entry selected on the ComboBox is the 3rd one. (counting from 0.) Or if you want to use a Slider as a medium. You put the desired slider value, so when the slider reach this value, it will draw the widget. `Medium(MediumSlider, 150.f)`
 
 ***
 
