@@ -6,7 +6,7 @@ This functions returns the current medium (Controller) of a widget.
 
 <h4>Widgets:</h4>
 
-List of widgets that are using this function:
+List of widgets that can use this function:
 
 * All of them
 
