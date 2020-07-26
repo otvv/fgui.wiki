@@ -2,7 +2,7 @@
 
 <h4>What it does:</h4>
 
-This functions returns a instance of the main container. In another words, your window. 
+This function is pretty similar to `CWidgets::GetParentWidget`, where it could return either a Window Container or a GroupBox Container. In this case it will always return an instance of the first Container (Your window).
 
 <h4>Usage:</h4>
 
