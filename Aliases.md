@@ -49,7 +49,7 @@ void DrawRectangle(int x, int y, int w, int h, FGUI::COLOR color)
 ```
 _NOTE:_ Note that the first function is following the rectangle template declared on the aliases header file.
 ```cpp
-bool GetKeyHeld(unsigned int key_code)
+bool IsKeyHeld(unsigned int key_code)
 {
   return current_pressed_keys.at(key_code);
 }
@@ -63,7 +63,7 @@ It's simple. Follow the code below to replace the aliases:
 ```cpp
 FGUI::RENDER.Rectangle = DrawRectangle;
 // 
-FGUI::INPUT.GetKeyHeld = GetKeyState;
+FGUI::INPUT.IsKeyHeld = IsKeyHeld;
 ```
 _NOTE:_ You will need to do that for every alias that the library is currently using..
 
