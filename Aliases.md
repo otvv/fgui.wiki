@@ -19,7 +19,7 @@ using pDrawRectangle = std::add_pointer_t<void(int x, int y, int width, int heig
 ```
 * Where `x and y` being the position where the rectangle will be drawn on the screen;
 * `width` and `height` being the size.
-* And FGUI::COLOR is a struct with a constructor that holds 3 or unsigned chars. `FGUI::COLOR(255, 0, 0)` It uses RGBA as a color system.
+* And FGUI::COLOR is a struct with a constructor that can hold 3 or 4 `unsigned char` as arguments. `FGUI::COLOR(255, 0, 0, 255)` It uses RGBA as a color system.
 
 ```cpp
 using pGetKeyHeld = std::add_pointer_t<bool(unsigned int key)>;
