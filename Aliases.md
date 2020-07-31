@@ -51,7 +51,7 @@ _NOTE:_ Note that the first function is following the rectangle template declare
 ```cpp
 bool IsKeyHeld(unsigned int key_code)
 {
-  return current_pressed_keys.at(key_code);
+  return m_prgpCurrentPressedKeys.at(key_code);
 }
 ```
 After setting up your wrapper functions, or switching the arguments of existing functions to match the templates, you will need to replace the aliases with your own functions.
