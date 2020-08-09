@@ -11,7 +11,7 @@ Here, you'll understand why this library can work with DirectX 9/10 and OpenGL.
 
 <h6>First things first:</h6>
 
-In the `FGUI/misc` folder you'll find a file called _"aliases.hpp"_. This is the file containing all aliases that the library currently use. (Text, Rectangle, Line, Gradient, etc.)
+In the `FGUI/internal` folder you'll find a file called _"aliases.hpp"_. This is the file containing all aliases that the library currently use. (Text, Rectangle, Line, Gradient, etc.)
 
 There you will find something like this:
 ```cpp 
