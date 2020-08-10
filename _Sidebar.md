@@ -23,7 +23,7 @@
 * [MultiBox](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Slider](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Textbox](https://github.com/otvv/fgui/wiki/Under-Construction)
-* [Tabs](https://github.com/otvv/fgui/wiki/Under-Construction)
+* [TabPanel](https://github.com/otvv/fgui/wiki/Under-Construction)
 
 <h4>Functions:</h4>
 
