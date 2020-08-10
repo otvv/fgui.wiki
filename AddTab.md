@@ -1,4 +1,4 @@
-## CTabs::AddTab
+## CTabPanel::AddTab
 
 <h4>What it does:</h4>
 
