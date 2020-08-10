@@ -13,14 +13,14 @@ The argument is: The name of the tab that you want to add into the Tab Panel.
 
 List of widgets that are using this function:
 
-* `Tab`
+* `TabPanel`
 
 <h4>Setting up a Tab</h4>
 
 Here's how you can add a new tab into the Tab Panel:
 
 ```cpp
-buildrPattern.Widget(Tab).Tab("Tab 1")
+buildrPattern.Widget(TabPanel).Tab("Tab 1")
 .Tab("Tab 2")
 .Tab("Tab 3")
 .Tab("Tab 4")
@@ -28,7 +28,7 @@ buildrPattern.Widget(Tab).Tab("Tab 1")
 .Font("Tahoma", 12, true).Position(..).Font(...).SpawnIn(Container);
 ```
 
-After adding this into your menu, You should have a Tab widget (panel) with 5 tab buttons.
+After adding this into your menu, You should have a Tab Panel (widget) with 5 tab buttons.
 
 ***
 
