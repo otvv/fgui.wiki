@@ -12,4 +12,4 @@ If so, it will set the initial widget position accordingly.
 
 
 ### What's next?
-Next you will learn about the [GetPage](https://github.com/otvv/fgui/wiki/GetPage) function.
+Next you will learn about the [GetPixelation](https://github.com/otvv/fgui/wiki/GetPixelation) function.
