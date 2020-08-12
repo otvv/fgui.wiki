@@ -47,7 +47,7 @@
 * [GetMedium](https://github.com/otvv/fgui/wiki/GetMedium)
 * [GetParentWidget](https://github.com/otvv/fgui/wiki/GetParentWidget)
 * [GetWindowContainer](https://github.com/otvv/fgui/wiki/GetWindowContainer)
-* [GetPage](https://github.com/otvv/fgui/wiki/GetPage)
+* [GetPixelation](https://github.com/otvv/fgui/wiki/GetPixelation)
 * [GetType](https://github.com/otvv/fgui/wiki/GetType)
 * [GetFont](https://github.com/otvv/fgui/wiki/GetFont)
 * [GetKey](https://github.com/otvv/fgui/wiki/GetKey)
