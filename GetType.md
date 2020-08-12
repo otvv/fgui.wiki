@@ -3,8 +3,9 @@
 <h4>What it does:</h4>
 
 This functions returns the current type (kind) of widget. 
-This function is mostly used to compare widgets inside a container (`std::vector`).
 
+<h4>Usage:</h4>
+This function is mostly used to compare widgets.
 
 <h4>What it returns:</h4>
 
