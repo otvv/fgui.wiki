@@ -59,6 +59,8 @@
 * [GetStyle](https://github.com/otvv/fgui/wiki/GetStyle)
 * [GetWidgetArea](https://github.com/otvv/fgui/wiki/GetWidgetArea)
 * [GetFocusedWidget](https://github.com/otvv/fgui/wiki/GetFocusedWidget)
+* [GetScrollOffset](https://github.com/otvv/fgui/wiki/GetScrollOffset)
+* [GetScrollBarState](https://github.com/otvv/fgui/wiki/GetScrollBarState)
 
 </h6>
 
