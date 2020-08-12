@@ -7,7 +7,7 @@
 
 * [Builder Pattern](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Fonts](https://github.com/otvv/fgui/wiki/Under-Construction)
-* [Config system](https://github.com/otvv/fgui/wiki/Under-Construction)
+* [Config System](https://github.com/otvv/fgui/wiki/Under-Construction)
 
 <h4>Widgets:</h4>
 
