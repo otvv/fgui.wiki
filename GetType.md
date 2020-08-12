@@ -10,7 +10,7 @@ This function returns an `int` value.
 
 <h4>Usage:</h4>
 
-This function is mostly used to compare widgets. Currently being used by the Container widget and the builder pattern.
+This function is mostly used to compare widgets. Currently being used by the [Container](https://github.com/otvv/fgui/wiki/Container) and the [Builder Pattern](https://github.com/otvv/fgui/wiki/BuilderPattern).
 
 _NOTE:_ This function is not meant to be used outside the library.
 
