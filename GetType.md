@@ -19,5 +19,9 @@ List of widgets that are using this function:
 
 * Container
 
+Widgets that can use this function:
+
+* All of them.
+
 ### What's next?
 Next you will learn about the [GetFont](https://github.com/otvv/fgui/wiki/GetFont) function.
