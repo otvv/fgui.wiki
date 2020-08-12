@@ -2,7 +2,7 @@
 
 <h4>What it does:</h4>
 
-This functions returns the current type (kind) of widget. 
+This functions returns the current type (kind) of a widget. 
 
 <h4>Usage:</h4>
 This function is mostly used to compare widgets.
