@@ -61,6 +61,7 @@
 * [GetFocusedWidget](https://github.com/otvv/fgui/wiki/GetFocusedWidget)
 * [GetScrollOffset](https://github.com/otvv/fgui/wiki/GetScrollOffset)
 * [GetScrollBarState](https://github.com/otvv/fgui/wiki/GetScrollBarState)
+* [GetTooltip](https://github.com/otvv/fgui/wiki/GetTooltip)
 
 </h6>
 
