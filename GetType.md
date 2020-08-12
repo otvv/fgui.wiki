@@ -4,12 +4,13 @@
 
 This functions returns the current type (kind) of a widget. 
 
-<h4>Usage:</h4>
-This function is mostly used to compare widgets.
-
 <h4>What it returns:</h4>
 
 This function returns an `int` value.
+
+<h4>Usage:</h4>
+
+This function is mostly used to compare widgets. Currently being used by the Container widget and the builder pattern.
 
 _NOTE:_ This function is not meant to be used outside the library.
 
