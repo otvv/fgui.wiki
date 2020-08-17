@@ -2,7 +2,7 @@
 
 <h4>What it does:</h4>
 
-This functions returns the current pixelation of the color pallet inside the ColorPicker or ColorList.
+This functions returns the current pixelation of the color pallet inside the ColorPicker.
 
 <h4>What it returns:</h4>
 
@@ -12,7 +12,6 @@ This function returns an `int` value.
 
 List of widgets that are using this function:
 
-* ColorList
 * ColorPicker
 
 ### What's next?
