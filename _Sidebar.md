@@ -13,7 +13,6 @@
 
 * [Button](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [CheckBox](https://github.com/otvv/fgui/wiki/Under-Construction)
-* [ColorList](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [ColorPicker](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Container](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [ComboBox](https://github.com/otvv/fgui/wiki/Under-Construction)
