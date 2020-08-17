@@ -40,4 +40,4 @@ _NOTE:_ If you use another widget, lets say a ComboBox, instead of true, you put
 ***
 
 ### What's next?
-Next you will learn about the [GetParentForm](https://github.com/otvv/fgui/wiki/GetParentForm) function.
+Next you will learn about the [SetColor](https://github.com/otvv/fgui/wiki/SetColor) function.
