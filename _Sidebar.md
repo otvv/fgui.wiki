@@ -30,7 +30,6 @@
 
 * [AddCallback](https://github.com/otvv/fgui/wiki/AddCallback)
 * [AddEntry](https://github.com/otvv/fgui/wiki/AddEntry)
-* [AddColor](https://github.com/otvv/fgui/wiki/AddColor)
 * [AddTab](https://github.com/otvv/fgui/wiki/AddTab)
 * [AddWidget](https://github.com/otvv/fgui/wiki/AddWidget)
 
@@ -67,6 +66,7 @@
 <h6>Setters:
 
 * [SetMedium](https://github.com/otvv/fgui/wiki/SetMedium)
+* [SetColor](https://github.com/otvv/fgui/wiki/SetColor)
 
 </h6>
 
