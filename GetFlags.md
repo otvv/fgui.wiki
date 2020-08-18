@@ -1,4 +1,4 @@
-## CWidgets::GetFlag
+## CWidgets::GetFlags
 
 <h4>What it does:</h4>
 
