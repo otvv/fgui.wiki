@@ -18,7 +18,7 @@ _NOTE:_ This function is not meant to be used outside the library.
 
 List of widgets that are using this function:
 
-* Container
+* `Container`
 
 Widgets that can use this function:
 
