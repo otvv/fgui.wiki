@@ -18,6 +18,7 @@ List of widgets that are using this function:
 * `MultiBox`
 * `ComboBox`
 * `ListBox`
+* `ItemSelector`
 
 <h4>Setting up a list</h4>
 
@@ -43,7 +44,7 @@ _NOTE:_ There's an extra function added into the pattern: `Entry`. This function
 
 After adding this into your menu, You should have a [ListBox](https://github.com/otvv/fgui/wiki/ListBox) with 10 entries.
 
-You can call `Entry()` inside a loop, to make your life easier.
+You can call `Entry()` inside a loop, to make your life easier or use the `Entries()` function.
 
 ***
 
