@@ -42,7 +42,7 @@
 * [GetAbsolutePosition](https://github.com/otvv/fgui/wiki/GetAbsolutePosition)
 * [GetSize](https://github.com/otvv/fgui/wiki/GetSize)
 * [GetTitle](https://github.com/otvv/fgui/wiki/GetTitle)
-* [GetFlags](https://github.com/otvv/fgui/wiki/GetFlag)
+* [GetFlags](https://github.com/otvv/fgui/wiki/GetFlags)
 * [GetMedium](https://github.com/otvv/fgui/wiki/GetMedium)
 * [GetParentWidget](https://github.com/otvv/fgui/wiki/GetParentWidget)
 * [GetWindowContainer](https://github.com/otvv/fgui/wiki/GetWindowContainer)
