@@ -12,11 +12,12 @@ This function takes `std::shared_ptr<FGUI::CWidget>` and a `unsigned int` as arg
 
 List of widgets that you can use on this function
 
-* CheckBox
-* ComboBox
-* ListBox
-* Slider
-* Tabs
+* `CheckBox`
+* `ComboBox`
+* `ListBox`
+* `Slider`
+* `TabPanel`
+* `ItemSelector`
 
 <h4>Example:</h4>
 
