@@ -16,6 +16,7 @@
 * [ColorPicker](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Container](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [ComboBox](https://github.com/otvv/fgui/wiki/Under-Construction)
+* [ItemSelector](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [KeyBinder](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [Label](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [ListBox](https://github.com/otvv/fgui/wiki/Under-Construction)
