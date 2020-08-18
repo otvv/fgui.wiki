@@ -16,7 +16,7 @@ This function returns a `bool`. _(true or false)_
 
 List of widgets that are using this function:
 
-* Container
+* `Container`
 
 List of widgets that can use this function:
 
