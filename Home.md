@@ -4,4 +4,4 @@
 
 Welcome, 
 
-Here you will find any kind of information about the library, such as information about Widgets, Functions and some examples on how to get started with FGUI!
+Here you will find any kind of information about the library, such as information about Widgets, Functions and examples on how to get started with FGUI!
