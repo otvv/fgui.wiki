@@ -8,10 +8,10 @@ This function returns the parent widget of another widget. In most cases will be
 
 List of widgets that are using this function:
 
-* ComboBox
-* ColorPicker
-* Container
-* MultiBox
+* `ComboBox`
+* `ColorPicker`
+* `Container`
+* `MultiBox`
 
 Widgets that can use this function:
 
