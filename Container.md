@@ -6,7 +6,7 @@ In FGUI we don't have Forms or GroupBoxes. Instead we have Containers. It will b
 
 <h4>How it works:</h4>
 
-On FGUI we have our Widgets, they usually need a parent widget, the Container will just look at that. If the Container doesn't have a parent widget, it will work as a Form (Because logically it doesn't have anything above him, so it will become the parent of every widget added on the menu.), and if it does have a parent widget it will behave like a GroupBox.
+Every widget on FGUI usually is attached to a Container. Even if we are going to add a new Container into the menu, we need to attach it into another Container, so if the Container has a parent widget (is attached to another Container), it will behave as a GroupBox and if it doesn't have any parent widget (doesn't have anything attached to it) it will behave like a window. (Logically it doesn't have anything above him, so it will become the parent of every widget added on the menu.)
 
 <h4>First things first:</h4>
 
@@ -36,13 +36,15 @@ buildrPattern.Widget(GroupBox).Title("GroupBox").Position(15, 35).Size(280, 300)
 ```
 _NOTE:_ On the second example I've added a new function to the pattern: `SpawnIn` you will use this function to tell FGUI where do you want your widget to be spawned. In this case our GroupBox needs to be Spawned inside the Container (Window) so it can have a parent and then behave like a GroupBox.
 
+_(There's other functions of the builder pattern that you can use when setting up a GroupBox Container or a Window Container.)_
+
 <h5>Rendering:<h5/>
 
 Now that we've created our Window and GroupBox, we need to render it. You just need to call one function.
 Assuming that your Window pointer is declared and initialized correctly, you just need to call this function inside your drawing thread (_EndScene, PaintTraverse/Paint (Source Engine), etc._): 
 ```cpp
 // inside paint traverse or w/e function you use to draw stuff on screen.
-Container->Render()
+Container->Render() // NOTE: This is the Window pointer (aka. the Container that is behaving like a Window)
 ```
 
 ***
