@@ -28,4 +28,4 @@ _NOTE:_ This is just an example of what you could do with this function, feel fr
 ***
 
 ### What's next?
-Next you will learn about the [GetFlag](https://github.com/otvv/fgui/wiki/GetFlag) function.
+Next you will learn about the [GetFlags](https://github.com/otvv/fgui/wiki/GetFlags) function.
