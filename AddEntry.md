@@ -49,4 +49,4 @@ You can call `Entry()` inside a loop, to make your life easier or use the `Entri
 ***
 
 ### What's next?
-Next you will learn about the [AddColor](https://github.com/otvv/fgui/wiki/AddColor) function.
+Next you will learn about the [GetPosition](https://github.com/otvv/fgui/wiki/GetPosition) function.
