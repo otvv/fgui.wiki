@@ -8,7 +8,7 @@ This functions returns the current medium (Controller) of a widget.
 
 List of widgets that can use this function:
 
-* All of them
+* All of them.
 
 ### What's next?
 Next you will learn about the [GetParentWidget](https://github.com/otvv/fgui/wiki/GetParentWidget) function.
