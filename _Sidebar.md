@@ -11,7 +11,7 @@
 
 <h4>Widgets:</h4>
 
-* [Button](https://github.com/otvv/fgui/wiki/Under-Construction)
+* [Button](https://github.com/otvv/fgui/wiki/Button)
 * [CheckBox](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [ColorPicker](https://github.com/otvv/fgui/wiki/Under-Construction)
 * [ComboBox](https://github.com/otvv/fgui/wiki/Under-Construction)
