@@ -32,5 +32,5 @@ After adding this Button into your menu, whenever you click the button it will c
 
 ***
 
-# What's next?
+### What's next?
 Next you will learn about the [CheckBox](https://github.com/otvv/fgui/wiki/Checkbox) Widget.
