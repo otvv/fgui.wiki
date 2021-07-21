@@ -1,4 +1,4 @@
-## CWidgets::GetType
+## CWidgets::GetFont
 
 <h4>What it does:</h4>
 
