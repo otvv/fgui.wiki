@@ -30,7 +30,7 @@ First we'll need a function to call.
 void callback_example1()
 {
   // this function will print a colored text in the console
-  ctx::game::cvar->ConsoleColorPrintf(255, 255, 0, 255, "callback called!\n");
+  ICVar->ConsoleColorPrintf(255, 255, 0, 255, "callback called!\n");
 }
 
 // or
@@ -38,7 +38,7 @@ void callback_example1()
 void callback_example2(std::string text)
 {
   // this function will print a colored text in the console
-  ctx::game::cvar->ConsoleColorPrintf(255, 255, 0, 255, text.c_str());
+  ICVar->ConsoleColorPrintf(255, 255, 0, 255, text.c_str());
 }
 ```
 
