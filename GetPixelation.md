@@ -14,5 +14,7 @@ List of widgets that are using this function:
 
 * `ColorPicker`
 
+***
+
 ### What's next?
 Next you will learn about the [GetType](https://github.com/otvv/fgui/wiki/GetType) function.
