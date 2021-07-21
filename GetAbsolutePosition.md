@@ -17,5 +17,7 @@ List of widgets that are using this function:
 
 * All of them.
 
+***
+
 ### What's next?
 Next you will learn about the [GetSize](https://github.com/otvv/fgui/wiki/GetSize) function.
