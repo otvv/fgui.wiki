@@ -14,14 +14,14 @@ Here I will show how to setup your first Container with and without the [Builder
 
 <h6>Example:</h6>
 
-You will need to declare a pointer for your Widget and then initialize it: 
+You will need to declare a pointer for your Widget and to initialize it: 
 
 ```cpp
 std::shared_ptr<FGUI::CContainer> Container;
 std::shared_ptr<FGUI::CContainer> GroupBox;
 ```
 
-Now you can start setting up your widget with the [Builder Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern).
+Now you can start setting up your widget using the [Builder Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern).
 
 ```cpp
 FGUI::CBuilder buildrPattern;
