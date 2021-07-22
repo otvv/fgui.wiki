@@ -1,34 +1,45 @@
 # Button
 
-**Introduction:**
-Buttons are type of Widgets,
-used to Trigger a Callback which do something fancy.
+<h4>Introduction:</h4>
 
-**Parameters:**
-AddCallback takes a `std::function<void()>` argument.
-See [CWidgets::AddCallback](https://github.com/otvv/fgui/wiki/AddCallback)
+Buttons is a widget used to trigger a specific [callback](https://github.com/otvv/fgui/wiki/AddCallback) (Function).
 
+<h4>How it works:</h4>
 
-Setting up a Callback
+When a callback is set, whenever tou click the Button widget it will trigger that [callback](https://github.com/otvv/fgui/wiki/AddCallback), in other words it will call the function that you set for your button.
 
-```C++
-void btn_callback() 
-{
-	std::cout << "Callback Triggered" << std::endl;
+<h6>Example:</h6>
+
+You will need to declare a pointer for your Widget and to initialize it:
+
+```cpp
+std::shared_ptr<FGUI::CButton> Button;
+```
+
+```cpp
+void MyCustomCallback() {
+
+  ICVar->ConsoleColorPrintf(255, 255, 0, 255, "callback called!\n");
+
 }
 ```
-Now we can create a Button with our Callback:
-```C++
-std::shared_ptr<FGUI::CButton> Button;
+
+Now you can start setting up your widget usign the [Builder Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern).
+
+```cpp
+FGUI::CBuilder buildrPattern;
+
+// Button
 Button = std::make_shared<FGUI::CButton>();
-
-buildrPattern.Widget(Button).Title("Example Button").Font("Tahoma", 13, true).
-Callback(btn_callback).SpawnIn(Container);
+buildrPattern.Widget(Button).Title("Click Me!").Font("Tahoma", 12, true).Callback(MyCustomCallback).SpawnIn(Container);
 ```
-Learn more about Builder Pattern [here](https://github.com/otvv/fgui/wiki/Container#example).
-After adding this Button into your menu, whenever you click the button it will call the function we created above.
 
-**RESULT:** `Callback Triggered`
+_(`"MyCustomCallback"`) is the function that you wan't to trigger when clicking the Button._
+
+<h5>Result:<h5/>
+
+`callback called!`
+
 
 ***
 
