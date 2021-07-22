@@ -34,7 +34,7 @@ Button = std::make_shared<FGUI::CButton>();
 buildrPattern.Widget(Button).Title("Click Me!").Font("Tahoma", 12, true).Callback(MyCustomCallback).SpawnIn(Container);
 ```
 
-_(`"MyCustomCallback"`) is the function that you wan't to trigger when clicking the Button._
+_(`"MyCustomCallback"`) is the function that you want to trigger when clicking the Button._
 
 <h5>Result:<h5/>
 
