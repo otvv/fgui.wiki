@@ -6,7 +6,7 @@ Buttons is a widget used to trigger a specific [callback](https://github.com/otv
 
 <h4>How it works:</h4>
 
-When a callback is set, whenever tou click the Button widget it will trigger that [callback](https://github.com/otvv/fgui/wiki/AddCallback), in other words it will call the function that you set for your button.
+When a callback is set, whenever you click the Button widget it will trigger that [callback](https://github.com/otvv/fgui/wiki/AddCallback), in other words it will call the function that you set for your button.
 
 <h6>Example:</h6>
 
