@@ -6,7 +6,7 @@ CheckBox is a widget that permits the user to make a binary choice. In other wor
 
 <h4>How it works:</h4>
 
-When the user checks or unchecks a CheckBox it will return one of 2 states: true or false.
+When the user checks or unchecks a CheckBox it will return one of 2 states: `true` or `false`.
 
 <h6>Example:</h6>
 
