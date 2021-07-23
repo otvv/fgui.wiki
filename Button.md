@@ -10,7 +10,7 @@ When a callback is set, whenever you click the Button widget it will trigger tha
 
 <h6>Example:</h6>
 
-You will need to declare a pointer for your Widget and to initialize it:
+You will need to declare a pointer for your widget and to initialize it:
 
 ```cpp
 std::shared_ptr<FGUI::CButton> Button;
