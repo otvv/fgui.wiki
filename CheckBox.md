@@ -52,4 +52,4 @@ if (Something) {
 ***
 
 ### What's next?
-Next you will learn about the [CheckBox](https://github.com/otvv/fgui/wiki/ColorPicker) Widget.
+Next you will learn about the [ColorPicker](https://github.com/otvv/fgui/wiki/ColorPicker) Widget.
