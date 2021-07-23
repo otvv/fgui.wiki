@@ -15,6 +15,7 @@ You will need to declare a pointer for your widget and to initialize it:
 ```cpp
 std::shared_ptr<FGUI::CButton> Button;
 ```
+You'll also need a callback to trigger.
 
 ```cpp
 void MyCustomCallback() {
