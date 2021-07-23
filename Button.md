@@ -44,4 +44,4 @@ _(`"MyCustomCallback"`) is the function that you want to trigger when clicking t
 ***
 
 ### What's next?
-Next you will learn about the [CheckBox](https://github.com/otvv/fgui/wiki/Checkbox) Widget.
+Next you will learn about the [CheckBox](https://github.com/otvv/fgui/wiki/CheckBox) Widget.
