@@ -10,7 +10,7 @@ When the user checks or unchecks a CheckBox it will return one of 2 states: `tru
 
 <h6>Example:</h6>
 
-You will need to declare a pointer for your Widget and to initialize it:
+You will need to declare a pointer for your widget and to initialize it:
 
 ```cpp
 std::shared_ptr<FGUI::CCheckBox> CheckBox;
