@@ -33,7 +33,7 @@ _(There's other functions of the builder pattern that you can use when setting u
 <h5>Usage:<h5/>
 
 ```cpp
-// this will check if the CheckBox is checked
+// this will check if the CheckBox is checked (true)
 if (CheckBox->GetState()) {
 
   // do stuff
@@ -42,6 +42,8 @@ if (CheckBox->GetState()) {
 
 // or
 
+// this will set a custom state for the checkbox if Something is true
+// you can do much more, those are just some simple examples
 if (Something) {
 
   CheckBox->SetState(true/false);
