@@ -50,4 +50,4 @@ Container->Render() // NOTE: This is the Window pointer (aka. the Container that
 ***
 
 ### What's next?
-Next you will learn how to create a [Item Selector](https://github.com/otvv/fgui/wiki/Item-Selector).
+Next you will learn how to create a [ItemSelector](https://github.com/otvv/fgui/wiki/Item-Selector).
