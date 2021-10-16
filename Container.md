@@ -6,7 +6,7 @@ In FGUI we don't have Forms or GroupBoxes. Instead we have Containers. It will b
 
 <h4>How it works:</h4>
 
-Every widget on FGUI usually is attached to a Container. Even if we are going to add a new Container into the menu, we need to attach it into another Container, so if the Container has a parent widget (is attached to another Container), it will behave as a GroupBox and if it doesn't have any parent widget (doesn't have anything attached to it) it will behave like a window. (Logically it doesn't have anything above him, so it will become the parent of every widget added on the menu.)
+Every widget on FGUI is usually attached to a Container. Even if we are going to add a new Container into the menu, we need to attach it into another Container, so if the Container has a parent widget (is attached to another Container), it will behave as a GroupBox and if it doesn't have any parent widget (doesn't have anything attached to it) it will behave like a window. (Logically it doesn't have anything above him, so it will become the parent of every widget added on the menu.)
 
 <h4>First things first:</h4>
 
