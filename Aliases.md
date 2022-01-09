@@ -65,11 +65,9 @@ FGUI::RENDER.Rectangle = DrawRectangle;
 // 
 FGUI::INPUT.IsKeyHeld = IsKeyHeld;
 ```
-_NOTE:_ You will need to do that for every alias that the library is currently using..
+_NOTE:_ You will need to do that for every alias that the library is currently using.
 
 _NOTE:_ Make sure to do that only once! I recommend doing this before your application starts using the library.
-
-You can check this [page](https://github.com/otvv/fgui/tree/master/examples) for more examples.
 
 ***
 
