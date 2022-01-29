@@ -14,7 +14,7 @@
 
 <h4>Renderer helpers:</h4>
 
-If you plan on using DirectX or OpenGL as your render back-end, make sure to use `#define FGUI_USE_D3D9`, `#define FGUI_USE_D3D10` or `#define FGUI_USE_OPENGL` pre-processor options inside the aliases file. (`FGUI/internal/aliases.hpp`) 
+If you plan on using DirectX or OpenGL as your render back-end, make sure to use `#define FGUI_USE_D3D9/10` or `#define FGUI_USE_OPENGL` pre-processor options inside the aliases file. (`FGUI/internal/aliases.hpp`)
 
 ```cpp
 // library includes
