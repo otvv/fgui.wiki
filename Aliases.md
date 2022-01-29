@@ -48,6 +48,9 @@ void DrawRectangle(int x, int y, int w, int h, FGUI::COLOR color)
 
 ```
 _NOTE:_ Note that the first function is following the rectangle template declared on the aliases header file.
+
+_NOTE:_ In theory FGUI can work with anything that can draw shapes and text. As long as you have the functions to draw it, you can just point your drawing functions to the FGUI aliases and it should work. Even if FGUI doesn't explicitly supports it. (The same thing goes for the input aliases)
+
 ```cpp
 bool IsKeyHeld(unsigned int key_code)
 {
@@ -65,7 +68,7 @@ FGUI::RENDER.Rectangle = DrawRectangle;
 // 
 FGUI::INPUT.IsKeyHeld = IsKeyHeld;
 ```
-_NOTE:_ You will need to do that for every alias that the library is currently using.
+_NOTE:_ You will need to do that for the aliases that the library is currently using.
 
 _NOTE:_ Make sure to do that only once! I recommend doing this before your application starts using the library.
 
