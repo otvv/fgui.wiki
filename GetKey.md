@@ -42,4 +42,4 @@ if (FGUI::INPUT.IsKeyHeld(KeyBinder->GetKey()) {
 ***
 
 ### What's next?
-Next you will learn about the [GetKey](https://github.com/otvv/fgui/wiki/GetKey) function.
+Next you will learn about the [GetText](https://github.com/otvv/fgui/wiki/GetText) function.
