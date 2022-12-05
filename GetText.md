@@ -23,7 +23,7 @@ List of widgets that are using this function:
 Let's say I want to draw what I'm typing on the screen:
 
 ```cpp
-// This will render a string on the screen with the text typed on the TextBox.
+// This will render a string on the screen with the text typed in the TextBox.
 FGUI::REBDER.Text(10, 10, myFont, TextBox->GetText())
 ```
 
