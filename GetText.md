@@ -6,7 +6,7 @@ This functions returns the current typed text from a widget.
 
 <h4>What it returns:</h4>
 
-This function returns an `std::string`.
+This function returns a `std::string`.
 
 <h4>Usage:</h4>
 
