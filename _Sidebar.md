@@ -161,7 +161,7 @@
 * [CTextBox::SetLength](https://github.com/otvv/fgui/wiki/SetLength)
 * [CTextBox::SetText](https://github.com/otvv/fgui/wiki/SetText)
 
-<h4>Animation:</h4>
+<h4>CAnimation:</h4>
 
 * [Animation](https://github.com/otvv/fgui/wiki/Animation)
 * [CAnimation::GetEase](https://github.com/otvv/fgui/wiki/CAnimation-GetEase)
@@ -169,7 +169,7 @@
 * [CAnimation::SetEase](https://github.com/otvv/fgui/wiki/CAnimation-SetEase)
 * [CAnimation::SetSpeed](https://github.com/otvv/fgui/wiki/CAnimation-SetSpeed)
 
-<h4>Renderer:</h4>
+<h4>CRenderer:</h4>
 
 * [Renderer](https://github.com/otvv/fgui/wiki/Renderer)
 * [CRenderer::BeginFrame](https://github.com/otvv/fgui/wiki/CRenderer-BeginFrame)
@@ -196,7 +196,7 @@
 * [CRenderer::Text](https://github.com/otvv/fgui/wiki/CRenderer-Text)
 * [CRenderer::Window](https://github.com/otvv/fgui/wiki/CRenderer-Window)
 
-<h4>Input System:</h4>
+<h4>CInput:</h4>
 
 * [Win32 Input](https://github.com/otvv/fgui/wiki/Win32-Input)
 * [CInput::AddWheel](https://github.com/otvv/fgui/wiki/CInput-AddWheel)
@@ -211,7 +211,7 @@
 * [CInput::IsKeyReleased](https://github.com/otvv/fgui/wiki/CInput-IsKeyReleased)
 * [CInput::PullInput](https://github.com/otvv/fgui/wiki/CInput-PullInput)
 
-<h4>External Overlay:</h4>
+<h4>COverlay:</h4>
 
 * [Overlay](https://github.com/otvv/fgui/wiki/Overlay)
 * [COverlay::Follow](https://github.com/otvv/fgui/wiki/COverlay-Follow)
