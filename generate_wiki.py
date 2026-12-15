@@ -10,8 +10,12 @@ ROOT = Path(__file__).resolve().parent
 W = "https://github.com/otvv/fgui/wiki"
 
 
+def wiki_label(slug: str) -> str:
+    return slug.replace("-", " ")
+
+
 def L(name: str) -> str:
-    return f"[{name}]({W}/{name})"
+    return f"[{wiki_label(name)}]({W}/{name})"
 
 
 SETUP_SLUGS = ["First-Steps", "Builder-Pattern", "Definitions", "Color-Scheme"]
@@ -169,20 +173,8 @@ CUSTOM_WIDGET_API = {
 }
 
 
-def slug_label(slug: str) -> str:
-    if slug.startswith("CBuilder-"):
-        return slug[len("CBuilder-") :]
-    if slug.startswith("CRenderer-"):
-        return slug[len("CRenderer-") :]
-    if slug.startswith("CInput-"):
-        return slug[len("CInput-") :]
-    if slug.startswith("COverlay-"):
-        return slug[len("COverlay-") :]
-    return slug
-
-
 def L_slug(slug: str) -> str:
-    return f"[{slug_label(slug)}]({W}/{slug})"
+    return f"[{wiki_label(slug)}]({W}/{slug})"
 
 
 def fn(
@@ -272,10 +264,10 @@ def build_sidebar(page_slugs: set[str]) -> str:
         else:
             funcs.append(slug)
 
-    funcs.sort(key=slug_label)
-    render.sort(key=slug_label)
-    inp.sort(key=slug_label)
-    overlay.sort(key=slug_label)
+    funcs.sort(key=wiki_label)
+    render.sort(key=wiki_label)
+    inp.sort(key=wiki_label)
+    overlay.sort(key=wiki_label)
 
     lines = ["<h4>Setup:</h4>", ""]
     for slug in SETUP_SLUGS:
