@@ -6,7 +6,7 @@ Selects the widget that the next chained calls configure.
 
 <h4>Parameters:</h4>
 
-`std::shared_ptr<CWidgets>` — must be constructed first.
+`std::shared_ptr<CWidgets>` - must be constructed first.
 
 ***
 
