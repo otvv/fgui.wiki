@@ -12,6 +12,10 @@ Hit-tests a rectangle.
 
 `bool`.
 
+<h4>Used on:</h4>
+
+* [Win32-Input](https://github.com/otvv/fgui/wiki/Win32-Input) (`FGUI::INPUT`)
+
 ***
 
 ### What's next?

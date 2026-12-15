@@ -8,10 +8,6 @@ Selects the widget that the next chained calls configure.
 
 `std::shared_ptr<CWidgets>` — must be constructed first.
 
-<h4>Widgets:</h4>
-
-Start of every chain.
-
 ***
 
 ### What's next?

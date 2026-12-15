@@ -8,10 +8,6 @@ Registers `AddCallback` where supported.
 
 `std::function<void()>`
 
-<h4>Widgets:</h4>
-
-Button, checkbox, combo, list, label, window.
-
 ***
 
 ### What's next?

@@ -8,6 +8,10 @@ Runs the Win32 message loop for the FGUI window.
 
 `false` when the window closes.
 
+<h4>Used on:</h4>
+
+* [Renderer](https://github.com/otvv/fgui/wiki/Renderer) (`FGUI::RENDER`)
+
 ***
 
 ### What's next?

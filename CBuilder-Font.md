@@ -6,11 +6,7 @@ Calls `SetFont`.
 
 <h4>Parameters:</h4>
 
-family, size, bold, flags — or `WIDGET_FONT`.
-
-<h4>Widgets:</h4>
-
-All widgets.
+family, size, bold, flags, or `WIDGET_FONT`.
 
 ***
 

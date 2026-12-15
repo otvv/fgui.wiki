@@ -8,6 +8,10 @@ Window sampled by `BlurredRectangle`.
 
 Target `HWND`.
 
+<h4>Used on:</h4>
+
+* [Renderer](https://github.com/otvv/fgui/wiki/Renderer) (`FGUI::RENDER`)
+
 ***
 
 ### What's next?

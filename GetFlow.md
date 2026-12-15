@@ -8,9 +8,9 @@ Returns the flow direction for this widget.
 
 `FGUI::LAYOUT_FLOW`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Every widget.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 ***
 

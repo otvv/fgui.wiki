@@ -8,9 +8,9 @@ Adds many tab titles.
 
 String vector.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CTabPanel`.
+* [TabPanel](https://github.com/otvv/fgui/wiki/TabPanel)
 
 ***
 

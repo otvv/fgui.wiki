@@ -1,4 +1,4 @@
-## Several widgets::GetIndex
+## GetIndex
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,14 @@ Returns the selected index.
 
 `std::size_t`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Same as `SetIndex`.
+* [ComboBox](https://github.com/otvv/fgui/wiki/ComboBox)
+* [ListBox](https://github.com/otvv/fgui/wiki/ListBox)
+* [TabPanel](https://github.com/otvv/fgui/wiki/TabPanel)
+* [ItemSelector](https://github.com/otvv/fgui/wiki/ItemSelector)
+
+This function is shared across the types above.
 
 ***
 

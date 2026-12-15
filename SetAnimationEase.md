@@ -12,9 +12,9 @@ Turns eased scrolling and sliding on or off.
 
 Static.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-All widgets.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 <h4>Builder:</h4>
 

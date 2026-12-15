@@ -8,10 +8,6 @@ Calls `SetPosition`.
 
 x, y in pixels.
 
-<h4>Widgets:</h4>
-
-All widgets.
-
 ***
 
 ### What's next?

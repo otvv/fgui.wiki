@@ -8,6 +8,10 @@ Returns the overlay `HWND`.
 
 `HWND`.
 
+<h4>Used on:</h4>
+
+* [Overlay](https://github.com/otvv/fgui/wiki/Overlay) (`FGUI::OVERLAY`)
+
 ***
 
 ### What's next?

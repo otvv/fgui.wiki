@@ -8,9 +8,9 @@ Writes position during auto layout without marking manual placement.
 
 `int x`, `int y`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Used internally; custom layout code.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 ***
 

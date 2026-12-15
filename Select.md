@@ -1,4 +1,4 @@
-## Several widgets::Select
+## Select
 
 <h4>What it does:</h4>
 
@@ -12,9 +12,9 @@ Tab title.
 
 `true` when found.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CTabPanel`.
+* [TabPanel](https://github.com/otvv/fgui/wiki/TabPanel)
 
 ***
 

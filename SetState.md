@@ -1,4 +1,4 @@
-## Several widgets::SetState
+## SetState
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,14 @@ Opens or closes a window container.
 
 `bool state`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Window `CContainer`. Also checkboxes, combo/multi dropdowns.
+* [Container](https://github.com/otvv/fgui/wiki/Container)
+* [CheckBox](https://github.com/otvv/fgui/wiki/CheckBox)
+* [ComboBox](https://github.com/otvv/fgui/wiki/ComboBox)
+* [MultiBox](https://github.com/otvv/fgui/wiki/MultiBox)
+
+This function is shared across the types above.
 
 <h4>Builder:</h4>
 

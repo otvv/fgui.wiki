@@ -8,6 +8,10 @@ Registers a font for `Text()`.
 
 Family, size, flags, bold.
 
+<h4>Used on:</h4>
+
+* [Renderer](https://github.com/otvv/fgui/wiki/Renderer) (`FGUI::RENDER`)
+
 ***
 
 ### What's next?

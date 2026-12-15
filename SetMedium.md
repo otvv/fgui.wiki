@@ -8,9 +8,9 @@ Hooks this widget to a controller (tab panel, combo index, etc).
 
 Controller widget pointer and `int page`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Every widget.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 <h4>Builder:</h4>
 

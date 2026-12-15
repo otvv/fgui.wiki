@@ -8,10 +8,6 @@ Sets color on labels and pickers.
 
 RGBA or `FGUI::COLOR`.
 
-<h4>Widgets:</h4>
-
-`CLabel`, `CColorPicker`.
-
 ***
 
 ### What's next?

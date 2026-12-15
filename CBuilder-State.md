@@ -8,10 +8,6 @@ Sets open/checked/dropdown state.
 
 `bool`.
 
-<h4>Widgets:</h4>
-
-Window, checkbox, combo, multibox.
-
 ***
 
 ### What's next?

@@ -8,10 +8,6 @@ Sets slider suffix.
 
 `std::string`.
 
-<h4>Widgets:</h4>
-
-`CSlider`.
-
 ***
 
 ### What's next?

@@ -8,6 +8,10 @@ Matches overlay size and position to the target.
 
 `false` when the target is gone.
 
+<h4>Used on:</h4>
+
+* [Overlay](https://github.com/otvv/fgui/wiki/Overlay) (`FGUI::OVERLAY`)
+
 ***
 
 ### What's next?

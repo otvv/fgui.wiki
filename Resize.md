@@ -8,9 +8,9 @@ Writes size during auto layout.
 
 Width and height.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Used internally.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 ***
 

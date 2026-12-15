@@ -8,9 +8,9 @@ Adds a child widget to the container.
 
 Widget pointer and `bool padding`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CContainer`.
+* [Container](https://github.com/otvv/fgui/wiki/Container)
 
 <h4>Builder:</h4>
 

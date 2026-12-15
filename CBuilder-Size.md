@@ -8,10 +8,6 @@ Calls `SetSize`.
 
 width, height.
 
-<h4>Widgets:</h4>
-
-All widgets.
-
 ***
 
 ### What's next?

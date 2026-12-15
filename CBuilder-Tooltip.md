@@ -1,4 +1,4 @@
-## CBuilder::Tooltip
+## CWidgets::Tooltip
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,9 @@ Calls `SetTooltip`.
 
 `std::string`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-All widgets.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 ***
 

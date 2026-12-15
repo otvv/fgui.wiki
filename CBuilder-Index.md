@@ -8,10 +8,6 @@ Selects list/tab/combo index.
 
 `std::size_t`.
 
-<h4>Widgets:</h4>
-
-List widgets.
-
 ***
 
 ### What's next?

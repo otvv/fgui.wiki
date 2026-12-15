@@ -1,4 +1,4 @@
-## Several widgets::SetValue
+## SetValue
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,14 @@ Sets slider value or per-entry payload.
 
 Depends on widget.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CSlider`, `CComboBox`, `CItemSelector`, `CMultiBox`.
+* [Slider](https://github.com/otvv/fgui/wiki/Slider)
+* [ComboBox](https://github.com/otvv/fgui/wiki/ComboBox)
+* [ItemSelector](https://github.com/otvv/fgui/wiki/ItemSelector)
+* [MultiBox](https://github.com/otvv/fgui/wiki/MultiBox)
+
+This function is shared across the types above.
 
 <h4>Builder:</h4>
 

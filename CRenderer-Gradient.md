@@ -8,6 +8,10 @@ Two-color gradient fill.
 
 Colors and horizontal flag.
 
+<h4>Used on:</h4>
+
+* [Renderer](https://github.com/otvv/fgui/wiki/Renderer) (`FGUI::RENDER`)
+
 ***
 
 ### What's next?

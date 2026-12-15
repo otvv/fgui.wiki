@@ -8,9 +8,9 @@ Sets the widget label shown in chrome.
 
 `std::string title`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Every widget.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 <h4>Builder:</h4>
 

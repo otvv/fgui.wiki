@@ -8,6 +8,10 @@ Captures backdrop for blur and clears the render target.
 
 Optional clear `FGUI::COLOR`.
 
+<h4>Used on:</h4>
+
+* [Renderer](https://github.com/otvv/fgui/wiki/Renderer) (`FGUI::RENDER`)
+
 ***
 
 ### What's next?

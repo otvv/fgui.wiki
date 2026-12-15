@@ -8,10 +8,6 @@ Calls `SetTitle` on the queued widget.
 
 `std::string`.
 
-<h4>Widgets:</h4>
-
-All widgets.
-
 ***
 
 ### What's next?

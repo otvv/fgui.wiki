@@ -8,9 +8,9 @@ Returns whether the group scrollbar is enabled.
 
 `bool`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CContainer`.
+* [Container](https://github.com/otvv/fgui/wiki/Container)
 
 ***
 

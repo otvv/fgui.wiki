@@ -8,10 +8,6 @@ Calls `SetScrollBarState` on group containers.
 
 `bool`.
 
-<h4>Widgets:</h4>
-
-Group `CContainer`.
-
 ***
 
 ### What's next?

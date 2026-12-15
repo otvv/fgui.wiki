@@ -4,9 +4,9 @@
 
 Write JSON state for config save. Called by the library; do not call from game code.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Custom widgets that inherit `CWidgets`.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 ***
 

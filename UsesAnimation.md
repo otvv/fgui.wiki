@@ -12,9 +12,9 @@ Checks whether this widget runs a given animation flag.
 
 `true` when supported and enabled.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Every widget.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 ***
 

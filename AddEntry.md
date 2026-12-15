@@ -1,4 +1,4 @@
-## Several widgets::AddEntry
+## AddEntry
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,14 @@ Adds a row to list-style widgets.
 
 `std::string name`, optional `unsigned int` or `bool` value.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CComboBox`, `CMultiBox`, `CListBox`, `CItemSelector`. `CTabPanel` uses `AddTab` instead.
+* [ComboBox](https://github.com/otvv/fgui/wiki/ComboBox)
+* [MultiBox](https://github.com/otvv/fgui/wiki/MultiBox)
+* [ListBox](https://github.com/otvv/fgui/wiki/ListBox)
+* [ItemSelector](https://github.com/otvv/fgui/wiki/ItemSelector)
+
+This function is shared across the types above.
 
 <h4>Builder:</h4>
 

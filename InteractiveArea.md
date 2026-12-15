@@ -8,9 +8,9 @@ Screen rectangle that blocks clicks through focused widgets.
 
 `FGUI::AREA`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Widgets with popups (`CColorPicker`, etc).
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 ***
 

@@ -8,9 +8,9 @@ Default flow for children without their own `SetFlow`.
 
 `FGUI::LAYOUT_FLOW`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CContainer`.
+* [Container](https://github.com/otvv/fgui/wiki/Container)
 
 <h4>Builder:</h4>
 

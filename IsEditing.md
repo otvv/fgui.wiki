@@ -1,4 +1,4 @@
-## Several widgets::IsEditing
+## IsEditing
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,9 @@ Whether a text box has focus for typing.
 
 `bool`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CTextBox`.
+* [TextBox](https://github.com/otvv/fgui/wiki/TextBox)
 
 ***
 

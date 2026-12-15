@@ -1,4 +1,4 @@
-## Several widgets::GetKey
+## GetKey
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,12 @@ Reads the bound virtual-key.
 
 `unsigned int` on windows. `CKeyBinder` uses a different getter signature.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Window, `CKeyBinder`.
+* [Container](https://github.com/otvv/fgui/wiki/Container)
+* [KeyBinder](https://github.com/otvv/fgui/wiki/KeyBinder)
+
+This function is shared across the types above.
 
 <h4>Builder:</h4>
 

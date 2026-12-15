@@ -1,4 +1,4 @@
-## Several widgets::GetText
+## GetText
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,9 @@ Reads text box contents.
 
 `std::string`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CTextBox`.
+* [TextBox](https://github.com/otvv/fgui/wiki/TextBox)
 
 ***
 

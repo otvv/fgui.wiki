@@ -8,9 +8,9 @@ Returns the widget position relative to its parent container.
 
 `FGUI::POINT` with `m_iX` and `m_iY`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Every widget.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 <h4>Builder:</h4>
 

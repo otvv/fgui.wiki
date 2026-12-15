@@ -1,4 +1,4 @@
-## Several widgets::AddLinkCallback
+## AddLinkCallback
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,9 @@ Sets link target for `LABEL_STYLE::LINK`.
 
 Tab title or URL.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CLabel`.
+* [Label](https://github.com/otvv/fgui/wiki/Label)
 
 <h4>Builder:</h4>
 

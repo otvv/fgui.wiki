@@ -8,9 +8,9 @@ Cursor chosen after hover tests.
 
 `FGUI::CURSOR_STYLE`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CContainer`.
+* [Container](https://github.com/otvv/fgui/wiki/Container)
 
 ***
 

@@ -14,6 +14,177 @@ def L(name: str) -> str:
     return f"[{name}]({W}/{name})"
 
 
+SETUP_SLUGS = ["First-Steps", "Builder-Pattern", "Definitions", "Color-Scheme"]
+
+WIDGET_SLUGS = [
+    "Button",
+    "CheckBox",
+    "ColorPicker",
+    "ComboBox",
+    "Container",
+    "ItemSelector",
+    "KeyBinder",
+    "Label",
+    "ListBox",
+    "MultiBox",
+    "Slider",
+    "TabPanel",
+    "TextBox",
+]
+
+# CBuilder pages that mirror widget setters; sidebar lists the setter page instead.
+CBUILDER_DUPLICATE_SLUGS = {
+    "CBuilder-Title",
+    "CBuilder-Position",
+    "CBuilder-Size",
+    "CBuilder-Font",
+    "CBuilder-Tooltip",
+    "CBuilder-Flag",
+    "CBuilder-Flow",
+    "CBuilder-ScrollBar",
+    "CBuilder-Medium",
+    "CBuilder-Color",
+    "CBuilder-Key",
+    "CBuilder-Text",
+    "CBuilder-Index",
+    "CBuilder-Value",
+    "CBuilder-Prefix",
+    "CBuilder-State",
+    "CBuilder-Style",
+    "CBuilder-Callback",
+    "CBuilder-Range",
+    "CBuilder-Length",
+    "CBuilder-Tab",
+    "CBuilder-Entry",
+    "CBuilder-Pixelation",
+}
+
+OVERVIEW_SLUGS = {"Home", "Renderer", "Win32-Input", "Overlay", "Color-Scheme", "Definitions", "First-Steps", "Builder-Pattern"}
+
+# Wiki page links for classes and widgets (shared functions).
+USED_ON: dict[str, list[str]] = {
+    "SetState": ["Container", "CheckBox", "ComboBox", "MultiBox"],
+    "GetState": ["Container", "CheckBox", "ComboBox", "MultiBox"],
+    "SetKey": ["Container", "KeyBinder"],
+    "GetKey": ["Container", "KeyBinder"],
+    "AddCallback": ["Button", "CheckBox", "ComboBox", "ListBox", "Label", "Container"],
+    "AddEntry": ["ComboBox", "MultiBox", "ListBox", "ItemSelector"],
+    "AddTab": ["TabPanel"],
+    "SetIndex": ["ComboBox", "ListBox", "TabPanel", "ItemSelector"],
+    "GetIndex": ["ComboBox", "ListBox", "TabPanel", "ItemSelector"],
+    "SetValue": ["Slider", "ComboBox", "ItemSelector", "MultiBox"],
+    "GetValue": ["Slider", "ListBox", "ComboBox", "MultiBox", "ItemSelector"],
+    "SetColor": ["Label", "ColorPicker"],
+    "GetColor": ["Label", "ColorPicker"],
+    "SetPixelation": ["ColorPicker"],
+    "GetPixelation": ["ColorPicker"],
+    "SetText": ["TextBox"],
+    "GetText": ["TextBox"],
+    "SetLength": ["TextBox"],
+    "SetStyle": ["Label", "TextBox", "TabPanel", "KeyBinder"],
+    "GetStyle": ["Label", "TabPanel"],
+    "SetRange": ["Slider"],
+    "SetPrefix": ["Slider"],
+    "AddLinkCallback": ["Label"],
+    "HasAction": ["Label"],
+    "IsEditing": ["TextBox"],
+    "Select": ["TabPanel"],
+    "TabBounds": ["TabPanel"],
+    "OpenBrowser": ["Label"],
+    "Render": ["Container"],
+    "SaveToFile": ["Container"],
+    "LoadFromFile": ["Container"],
+    "AddWidget": ["Container"],
+    "Arrange": ["Container"],
+    "SelectTab": ["Container"],
+    "SetScrollBarState": ["Container"],
+    "GetScrollBarState": ["Container"],
+    "GetScrollOffset": ["Container"],
+    "GetScrollOffsetX": ["Container"],
+    "SetFocusedWidget": ["Container"],
+    "GetFocusedWidget": ["Container"],
+    "SetChildFlow": ["Container"],
+    "SetCursor": ["Container"],
+    "GetCursor": ["Container"],
+    "CBuilder-Widget": ["Builder-Pattern"],
+    "SpawnIn": ["Builder-Pattern"],
+    "Animation": ["Builder-Pattern"],
+    "HREF": ["Label"],
+    "Entries": ["ComboBox", "MultiBox", "ListBox", "TabPanel", "ItemSelector"],
+    "Tabs": ["TabPanel"],
+}
+
+CWIDGETS_BASE = {
+    "SetPosition",
+    "IsManualPosition",
+    "SetFlow",
+    "GetFlow",
+    "HasFlow",
+    "GetPosition",
+    "GetAbsolutePosition",
+    "SetSize",
+    "GetSize",
+    "HasSize",
+    "PreferredSize",
+    "SetAnimationType",
+    "SetAnimationSpeed",
+    "SetAnimationEase",
+    "UsesAnimation",
+    "SetAnimationSupport",
+    "SetTitle",
+    "GetTitle",
+    "SetTooltip",
+    "GetTooltip",
+    "SetFlags",
+    "GetFlags",
+    "IsUnlocked",
+    "SetMedium",
+    "GetMedium",
+    "GetType",
+    "SetFont",
+    "GetFont",
+    "GetWindowContainer",
+    "SetParentWidget",
+    "GetParentWidget",
+    "GetParentContainer",
+    "InteractiveArea",
+    "Place",
+    "Resize",
+    "Geometry",
+    "Update",
+    "Input",
+    "Save",
+    "Load",
+    "Tooltip",
+}
+
+CUSTOM_WIDGET_API = {
+    "SetAnimationSupport",
+    "Geometry",
+    "Update",
+    "Input",
+    "Save",
+    "Load",
+    "Tooltip",
+}
+
+
+def slug_label(slug: str) -> str:
+    if slug.startswith("CBuilder-"):
+        return slug[len("CBuilder-") :]
+    if slug.startswith("CRenderer-"):
+        return slug[len("CRenderer-") :]
+    if slug.startswith("CInput-"):
+        return slug[len("CInput-") :]
+    if slug.startswith("COverlay-"):
+        return slug[len("COverlay-") :]
+    return slug
+
+
+def L_slug(slug: str) -> str:
+    return f"[{slug_label(slug)}]({W}/{slug})"
+
+
 def fn(
     cls: str,
     name: str,
@@ -21,19 +192,53 @@ def fn(
     *,
     returns: str | None = None,
     params: str | None = None,
-    widgets: str | None = None,
+    used_on: list[str] | None = None,
     builder: str | None = None,
     example: str | None = None,
     next_name: str | None = None,
     next_page: str | None = None,
 ) -> str:
-    lines = [f"## {cls}::{name}", "", "<h4>What it does:</h4>", "", does, ""]
+    owners = used_on if used_on is not None else USED_ON.get(name)
+    shared = owners is not None and len(owners) > 1
+    if name in CWIDGETS_BASE:
+        title = f"## CWidgets::{name}"
+    elif shared or cls in ("Several widgets", ""):
+        title = f"## {name}"
+    else:
+        title = f"## {cls}::{name}"
+
+    lines = [title, "", "<h4>What it does:</h4>", "", does, ""]
     if params:
         lines += ["<h4>Parameters:</h4>", "", params, ""]
     if returns:
         lines += ["<h4>What it returns:</h4>", "", returns, ""]
-    if widgets:
-        lines += ["<h4>Widgets:</h4>", "", widgets, ""]
+    if name in CWIDGETS_BASE:
+        lines += [
+            "<h4>Used on:</h4>",
+            "",
+            "Every widget. Defined on `CWidgets` and inherited by all controls.",
+            "",
+        ]
+    elif name in CUSTOM_WIDGET_API:
+        lines += [
+            "<h4>Used on:</h4>",
+            "",
+            "Custom widgets that inherit `CWidgets`.",
+            "",
+        ]
+    elif cls == "CRenderer":
+        lines += ["<h4>Used on:</h4>", "", f"* {L('Renderer')} (`FGUI::RENDER`)", ""]
+    elif cls == "CInput":
+        lines += ["<h4>Used on:</h4>", "", f"* {L('Win32-Input')} (`FGUI::INPUT`)", ""]
+    elif cls == "COverlay":
+        lines += ["<h4>Used on:</h4>", "", f"* {L('Overlay')} (`FGUI::OVERLAY`)", ""]
+    elif owners:
+        lines += ["<h4>Used on:</h4>", ""]
+        for page in owners:
+            lines.append(f"* {L(page)}")
+        lines.append("")
+        if len(owners) > 1:
+            lines += ["This function is shared across the types above.", ""]
     if builder:
         lines += ["<h4>Builder:</h4>", "", builder, ""]
     if example:
@@ -43,6 +248,56 @@ def fn(
         lines += [f"### What's next?", f"Next you will learn about the {L(next_page)} {next_name}."]
     else:
         lines += ["### What's next?", f"See the {L('Home')} page or the sidebar for more topics."]
+    lines.append("")
+    return "\n".join(lines)
+
+
+def build_sidebar(page_slugs: set[str]) -> str:
+    funcs: list[str] = []
+    render: list[str] = []
+    inp: list[str] = []
+    overlay: list[str] = []
+
+    for slug in page_slugs:
+        if slug in OVERVIEW_SLUGS or slug in WIDGET_SLUGS or slug.startswith("_"):
+            continue
+        if slug.startswith("CRenderer-"):
+            render.append(slug)
+        elif slug.startswith("CInput-"):
+            inp.append(slug)
+        elif slug.startswith("COverlay-"):
+            overlay.append(slug)
+        elif slug in CBUILDER_DUPLICATE_SLUGS:
+            continue
+        else:
+            funcs.append(slug)
+
+    funcs.sort(key=slug_label)
+    render.sort(key=slug_label)
+    inp.sort(key=slug_label)
+    overlay.sort(key=slug_label)
+
+    lines = ["<h4>Setup:</h4>", ""]
+    for slug in SETUP_SLUGS:
+        lines.append(f"* {L(slug)}")
+    lines += ["", "<h4>Widgets:</h4>", ""]
+    for slug in WIDGET_SLUGS:
+        lines.append(f"* {L(slug)}")
+    lines += ["", "<h4>Functions:</h4>", ""]
+    for slug in funcs:
+        lines.append(f"* {L_slug(slug)}")
+    lines += ["", "<h4>Renderer:</h4>", ""]
+    lines.append(f"* {L('Renderer')}")
+    for slug in render:
+        lines.append(f"* {L_slug(slug)}")
+    lines += ["", "<h4>Input System:</h4>", ""]
+    lines.append(f"* {L('Win32-Input')}")
+    for slug in inp:
+        lines.append(f"* {L_slug(slug)}")
+    lines += ["", "<h4>External Overlay:</h4>", ""]
+    lines.append(f"* {L('Overlay')}")
+    for slug in overlay:
+        lines.append(f"* {L_slug(slug)}")
     lines.append("")
     return "\n".join(lines)
 
@@ -310,7 +565,7 @@ base_fns = [
     ("SetMedium", "Hooks this widget to a controller (tab panel, combo index, etc).", "Controller widget pointer and `int page`.", None, "Every widget.", "`Medium(medium, page)`.", None),
     ("GetMedium", "Returns the controller widget.", None, "`std::shared_ptr<FGUI::CWidgets>`.", "Every widget.", None, None),
     ("GetType", "Returns the `WIDGET_TYPE` value.", None, "`int`.", "Every widget.", None, None),
-    ("SetFont", "Creates or assigns the widget font.", "Family string, size, flags, bold — or a `WIDGET_FONT` struct.", None, "Every widget.", "`Font(...)`.", None),
+    ("SetFont", "Creates or assigns the widget font.", "Family string, size, flags, bold, or a `WIDGET_FONT` struct.", None, "Every widget.", "`Font(...)`.", None),
     ("GetFont", "Returns the font handle used for drawing.", None, "`FGUI::FONT`.", "Every widget.", None, None),
     ("GetWindowContainer", "Walks parents until it finds the root window container.", None, "Window container pointer.", "Every widget.", None, None),
     ("SetParentWidget", "Sets the parent link. Usually done by `AddWidget`.", "Parent widget pointer.", None, "Every widget.", None, None),
@@ -324,7 +579,17 @@ base_fns = [
 for i, tup in enumerate(base_fns):
     name = tup[0]
     nxt = base_fns[i + 1][0] if i + 1 < len(base_fns) else "Render"
-    PAGES[name] = fn("CWidgets", name, tup[1], params=tup[2], returns=tup[3], widgets=tup[4], builder=tup[5], example=tup[6], next_name="function", next_page=nxt)
+    PAGES[name] = fn(
+        "CWidgets",
+        name,
+        tup[1],
+        params=tup[2],
+        returns=tup[3],
+        builder=tup[5],
+        example=tup[6],
+        next_name="function",
+        next_page=nxt,
+    )
 
 # Container methods
 container_fns = [
@@ -360,7 +625,6 @@ for i, tup in enumerate(container_fns):
         tup[1],
         params=tup[2],
         returns=tup[3],
-        widgets=tup[4],
         builder=tup[5],
         example=tup[6],
         next_name="function",
@@ -394,14 +658,22 @@ shared = [
     ("OpenBrowser", "Opens a URL with the shell.", "URL string.", None, "Global helper declared with labels.", None, None),
 ]
 for name, *rest in shared:
-    PAGES[name] = fn("Several widgets", name, rest[0], params=rest[1], returns=rest[2], widgets=rest[3], builder=rest[4], example=rest[5])
+    PAGES[name] = fn(
+        "Several widgets",
+        name,
+        rest[0],
+        params=rest[1],
+        returns=rest[2],
+        builder=rest[4],
+        example=rest[5],
+    )
 
 BUILDER_METHODS = [
     ("Widget", "Selects the widget that the next chained calls configure.", "`std::shared_ptr<CWidgets>` — must be constructed first.", None, "Start of every chain.", None, None),
     ("Title", "Calls `SetTitle` on the queued widget.", "`std::string`.", None, "All widgets.", None, None),
     ("Position", "Calls `SetPosition`.", "x, y in pixels.", None, "All widgets.", None, None),
     ("Size", "Calls `SetSize`.", "width, height.", None, "All widgets.", None, None),
-    ("Font", "Calls `SetFont`.", "family, size, bold, flags — or `WIDGET_FONT`.", None, "All widgets.", None, None),
+    ("Font", "Calls `SetFont`.", "family, size, bold, flags, or `WIDGET_FONT`.", None, "All widgets.", None, None),
     ("Tooltip", "Calls `SetTooltip`.", "`std::string`.", None, "All widgets.", None, None),
     ("Flag", "Calls `SetFlags` with one `WIDGET_FLAG`.", "Flag enum.", None, "All widgets.", None, None),
     ("Flow", "Calls `SetChildFlow` on containers or `SetFlow` on widgets.", "`LAYOUT_FLOW`.", None, "Containers and widgets.", None, None),
@@ -423,7 +695,15 @@ BUILDER_METHODS = [
 ]
 for name, *rest in BUILDER_METHODS:
     page = f"CBuilder-{name}"
-    PAGES[page] = fn("CBuilder", name, rest[0], params=rest[1], returns=rest[2], widgets=rest[3], builder=rest[4], example=rest[5])
+    PAGES[page] = fn(
+        "CBuilder",
+        name,
+        rest[0],
+        params=rest[1],
+        returns=rest[2],
+        builder=rest[4],
+        example=rest[5],
+    )
 
 # Builder-only pages
 builder_only = [
@@ -434,7 +714,7 @@ builder_only = [
     ("Tabs", "Adds many tab titles.", "String vector.", None, "`CTabPanel`.", None, None),
 ]
 for name, *rest in builder_only:
-    PAGES[name] = fn("CBuilder", name, rest[0], params=rest[1], returns=rest[2], widgets=rest[3], builder=rest[4], example=rest[5])
+    PAGES[name] = fn("CBuilder", name, rest[0], params=rest[1], returns=rest[2], builder=rest[4], example=rest[5])
 
 # Virtual overrides (protected methods on CWidgets)
 for display, does in [
@@ -449,7 +729,6 @@ for display, does in [
         "CWidgets",
         display,
         does + " Called by the library; do not call from game code.",
-        widgets="Custom widgets that inherit `CWidgets`.",
     )
 
 RENDER_FNS = [
@@ -485,7 +764,17 @@ for i, tup in enumerate(RENDER_FNS):
     name, does, params, returns, widgets, builder, example = _tup7(tup)
     nxt = f"CRenderer-{RENDER_FNS[i + 1][0]}" if i + 1 < len(RENDER_FNS) else "CInput-Attach"
     page = f"CRenderer-{name}"
-    PAGES[page] = fn("CRenderer", name, does, params=params, returns=returns, widgets=widgets, builder=builder, example=example, next_name="function", next_page=nxt)
+    PAGES[page] = fn(
+        "CRenderer",
+        name,
+        does,
+        params=params,
+        returns=returns,
+        builder=builder,
+        example=example,
+        next_name="function",
+        next_page=nxt,
+    )
 
 INPUT_FNS = [
     ("Attach", "Binds input sampling to a window.", "`HWND`.", None, None, None),
@@ -504,7 +793,17 @@ for i, tup in enumerate(INPUT_FNS):
     name, does, params, returns, widgets, builder, example = _tup7(tup)
     nxt = f"CInput-{INPUT_FNS[i + 1][0]}" if i + 1 < len(INPUT_FNS) else "COverlay-Hijack"
     page = f"CInput-{name}"
-    PAGES[page] = fn("CInput", name, does, params=params, returns=returns, widgets=widgets, builder=builder, example=example, next_name="function", next_page=nxt)
+    PAGES[page] = fn(
+        "CInput",
+        name,
+        does,
+        params=params,
+        returns=returns,
+        builder=builder,
+        example=example,
+        next_name="function",
+        next_page=nxt,
+    )
 
 OVERLAY_FNS = [
     ("Hijack", "Finds or takes a target window and creates the overlay.", "HWND, title string, pid, or process name overloads.", "`bool` success.", None, None),
@@ -517,7 +816,17 @@ for i, tup in enumerate(OVERLAY_FNS):
     name, does, params, returns, widgets, builder, example = _tup7(tup)
     nxt = f"COverlay-{OVERLAY_FNS[i + 1][0]}" if i + 1 < len(OVERLAY_FNS) else "Home"
     page = f"COverlay-{name}"
-    PAGES[page] = fn("COverlay", name, does, params=params, returns=returns, widgets=widgets, builder=builder, example=example, next_name="page", next_page=nxt)
+    PAGES[page] = fn(
+        "COverlay",
+        name,
+        does,
+        params=params,
+        returns=returns,
+        builder=builder,
+        example=example,
+        next_name="page",
+        next_page=nxt,
+    )
 
 # System pages
 PAGES["Home"] = f"""<p align="center">
@@ -530,12 +839,12 @@ This library ships a Direct3D 12 renderer, Win32 input, optional overlay hijack,
 
 <h4>Start here</h4>
 
-* {L('First-Steps')} — CMake, `FGUI_IMPLEMENTATION`, demo loop
-* {L('Builder-Pattern')} — fluent widget setup
-* {L('Color-Scheme')} — `FGUI::CONFIG` colors
-* {L('Renderer')} — `FGUI::RENDER`
-* {L('Win32-Input')} — `FGUI::INPUT`
-* {L('Overlay')} — external `FGUI::OVERLAY`
+* {L('First-Steps')}: CMake, `FGUI_IMPLEMENTATION`, demo loop
+* {L('Builder-Pattern')}: fluent widget setup
+* {L('Color-Scheme')}: `FGUI::CONFIG` colors
+* {L('Renderer')}: `FGUI::RENDER`
+* {L('Win32-Input')}: `FGUI::INPUT`
+* {L('Overlay')}: external `FGUI::OVERLAY`
 
 <h4>Widgets</h4>
 
@@ -633,9 +942,9 @@ Colors live in `FGUI/config.hpp` as public fields on `FGUI::CConfig`. The global
 
 <h4>Fields:</h4>
 
-* `m_clrAccent` — highlights, thumbs, selections
-* `m_clrBackground` — `BeginFrame` clear color
-* `m_clrWindow`, `m_clrGroup` — frosted panels (alpha controls blur strength)
+* `m_clrAccent`: highlights, thumbs, selections
+* `m_clrBackground`: `BeginFrame` clear color
+* `m_clrWindow`, `m_clrGroup`: frosted panels (alpha controls blur strength)
 * `m_clrSurface`, `m_clrField`, `m_clrButton`, `m_clrButtonHovered`
 * `m_clrBorder`, `m_clrHairline`, `m_clrText`, `m_clrTextMuted`, `m_clrTrack`, `m_clrOverlay`
 
@@ -740,17 +1049,17 @@ PAGES["Definitions"] = f"""# Definitions
 
 <h4>Structs:</h4>
 
-* `FGUI::POINT` — `m_iX`, `m_iY`
-* `FGUI::DIMENSION` — `m_iWidth`, `m_iHeight`
-* `FGUI::AREA` — `m_iLeft`, `m_iTop`, `m_iRight`, `m_iBottom`
-* `FGUI::COLOR` — `m_ucRed`, `m_ucGreen`, `m_ucBlue`, `m_ucAlpha`
-* `FGUI::RANGE` — `m_flMin`, `m_flMax`
+* `FGUI::POINT`: `m_iX`, `m_iY`
+* `FGUI::DIMENSION`: `m_iWidth`, `m_iHeight`
+* `FGUI::AREA`: `m_iLeft`, `m_iTop`, `m_iRight`, `m_iBottom`
+* `FGUI::COLOR`: `m_ucRed`, `m_ucGreen`, `m_ucBlue`, `m_ucAlpha`
+* `FGUI::RANGE`: `m_flMin`, `m_flMax`
 
 <h4>Enums:</h4>
 
 * `WIDGET_TYPE`, `WIDGET_FLAG`, `WIDGET_STATUS`
-* `LAYOUT_FLOW` — vertical stack vs horizontal wrap
-* `ANIMATION` — `FADE`, `SCROLL`, `SLIDE`, combinable with `|`
+* `LAYOUT_FLOW`: vertical stack vs horizontal wrap
+* `ANIMATION`: `FADE`, `SCROLL`, `SLIDE`, combinable with `|`
 * `LABEL_STYLE`, `TEXTBOX_STYLE`, `TAB_STYLE`, `KEY_BINDER_STYLE`
 
 Headers live in `FGUI/internal/definitions.hpp`.
@@ -761,70 +1070,7 @@ Headers live in `FGUI/internal/definitions.hpp`.
 See {L('First-Steps')}.
 """
 
-PAGES["_Sidebar"] = f"""<h4>Setup:</h4>
-
-* {L('First-Steps')}
-* {L('Builder-Pattern')}
-* {L('Definitions')}
-* {L('Color-Scheme')}
-* {L('Renderer')}
-* {L('Win32-Input')}
-* {L('Overlay')}
-
-<h4>Widgets:</h4>
-
-* {L('Button')}
-* {L('CheckBox')}
-* {L('ColorPicker')}
-* {L('ComboBox')}
-* {L('Container')}
-* {L('ItemSelector')}
-* {L('KeyBinder')}
-* {L('Label')}
-* {L('ListBox')}
-* {L('MultiBox')}
-* {L('Slider')}
-* {L('TabPanel')}
-* {L('TextBox')}
-
-<h4>Functions — CWidgets:</h4>
-
-* {L('SetPosition')}, {L('GetPosition')}, {L('GetAbsolutePosition')}, {L('SetSize')}, {L('GetSize')}, {L('PreferredSize')}
-* {L('SetFlow')}, {L('GetFlow')}, {L('SetTitle')}, {L('GetTitle')}, {L('SetTooltip')}, {L('GetTooltip')}
-* {L('SetFlags')}, {L('GetFlags')}, {L('IsUnlocked')}, {L('SetMedium')}, {L('GetMedium')}
-* {L('SetFont')}, {L('GetFont')}, {L('GetType')}, {L('GetWindowContainer')}, {L('GetParentWidget')}, {L('GetParentContainer')}
-* {L('SetAnimationType')}, {L('UsesAnimation')}, {L('InteractiveArea')}, {L('Place')}, {L('Resize')}
-
-<h4>Functions — CContainer:</h4>
-
-* {L('Render')}, {L('SaveToFile')}, {L('LoadFromFile')}, {L('AddWidget')}, {L('Arrange')}, {L('SelectTab')}
-* {L('SetScrollBarState')}, {L('GetScrollBarState')}, {L('GetScrollOffset')}, {L('GetScrollOffsetX')}
-* {L('SetFocusedWidget')}, {L('GetFocusedWidget')}, {L('SetChildFlow')}, {L('SetCursor')}, {L('GetCursor')}
-
-<h4>Functions — shared:</h4>
-
-* {L('AddCallback')}, {L('AddEntry')}, {L('AddTab')}, {L('SetState')}, {L('GetState')}, {L('SetKey')}, {L('GetKey')}
-* {L('SetIndex')}, {L('GetIndex')}, {L('SetValue')}, {L('GetValue')}, {L('SetColor')}, {L('GetColor')}
-* {L('SetText')}, {L('GetText')}, {L('SetStyle')}, {L('SetRange')}, {L('SetPrefix')}, {L('AddLinkCallback')}
-
-<h4>Functions — CBuilder:</h4>
-
-* {L('CBuilder-Widget')}, {L('CBuilder-Title')}, {L('SpawnIn')}, {L('Animation')}, {L('CBuilder-Callback')}, {L('HREF')}, {L('Entries')}
-
-<h4>Custom widgets:</h4>
-
-* {L('Geometry')}, {L('Update')}, {L('Input')}, {L('Save')}, {L('Load')}, {L('Tooltip')}
-
-<h4>CRenderer:</h4>
-
-* {L('CRenderer-Initialize')}, {L('CRenderer-BeginFrame')}, {L('CRenderer-EndFrame')}, {L('CRenderer-BlurredRectangle')} … see {L('Renderer')}
-
-<h4>CInput / COverlay:</h4>
-
-* {L('CInput-PullInput')}, {L('COverlay-Hijack')}, {L('COverlay-Follow')}
-"""
-
-PAGES["_Footer"] = "[FGUI on GitHub](https://github.com/otvv/fgui) · [Issues](https://github.com/otvv/fgui/issues)"
+PAGES["_Footer"] = "[FGUI on GitHub](https://github.com/otvv/fgui) | [Issues](https://github.com/otvv/fgui/issues)"
 
 
 def main() -> None:
@@ -846,6 +1092,10 @@ def main() -> None:
         "Builder-Pattern": "Builder-Pattern",
         "First-Steps": "First-Steps",
     }
+
+    slug_keys = {file_key.get(k, k) for k in PAGES if not k.startswith("_")}
+    sidebar = build_sidebar(slug_keys)
+    PAGES["_Sidebar"] = sidebar
 
     for key, content in PAGES.items():
         fname = file_key.get(key, key) + ".md"

@@ -1,1 +1,1 @@
-[FGUI on GitHub](https://github.com/otvv/fgui) · [Issues](https://github.com/otvv/fgui/issues)
+[FGUI on GitHub](https://github.com/otvv/fgui) | [Issues](https://github.com/otvv/fgui/issues)

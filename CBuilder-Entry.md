@@ -8,10 +8,6 @@ Adds one list entry.
 
 Title and optional value.
 
-<h4>Widgets:</h4>
-
-List-style widgets.
-
 ***
 
 ### What's next?

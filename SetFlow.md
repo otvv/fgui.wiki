@@ -8,9 +8,9 @@ Sets how this widget flows when auto placement runs inside a horizontal containe
 
 `FGUI::LAYOUT_FLOW` value.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Every widget.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 <h4>Builder:</h4>
 

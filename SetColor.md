@@ -1,4 +1,4 @@
-## Several widgets::SetColor
+## SetColor
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,12 @@ Sets label or picker color.
 
 `FGUI::COLOR` or RGBA bytes.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CLabel`, `CColorPicker`.
+* [Label](https://github.com/otvv/fgui/wiki/Label)
+* [ColorPicker](https://github.com/otvv/fgui/wiki/ColorPicker)
+
+This function is shared across the types above.
 
 <h4>Builder:</h4>
 

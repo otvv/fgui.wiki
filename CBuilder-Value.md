@@ -8,10 +8,6 @@ Sets slider value.
 
 `float`.
 
-<h4>Widgets:</h4>
-
-`CSlider`.
-
 ***
 
 ### What's next?

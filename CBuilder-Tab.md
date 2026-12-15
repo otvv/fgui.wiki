@@ -8,10 +8,6 @@ Adds one tab.
 
 Title string.
 
-<h4>Widgets:</h4>
-
-`CTabPanel`.
-
 ***
 
 ### What's next?

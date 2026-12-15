@@ -8,9 +8,9 @@ Returns screen-space position of the widget.
 
 `FGUI::POINT`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Every widget.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 ***
 

@@ -4,9 +4,9 @@
 
 Runs auto placement for children without manual positions.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CContainer`.
+* [Container](https://github.com/otvv/fgui/wiki/Container)
 
 ***
 

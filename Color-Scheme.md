@@ -6,9 +6,9 @@ Colors live in `FGUI/config.hpp` as public fields on `FGUI::CConfig`. The global
 
 <h4>Fields:</h4>
 
-* `m_clrAccent` — highlights, thumbs, selections
-* `m_clrBackground` — `BeginFrame` clear color
-* `m_clrWindow`, `m_clrGroup` — frosted panels (alpha controls blur strength)
+* `m_clrAccent`: highlights, thumbs, selections
+* `m_clrBackground`: `BeginFrame` clear color
+* `m_clrWindow`, `m_clrGroup`: frosted panels (alpha controls blur strength)
 * `m_clrSurface`, `m_clrField`, `m_clrButton`, `m_clrButtonHovered`
 * `m_clrBorder`, `m_clrHairline`, `m_clrText`, `m_clrTextMuted`, `m_clrTrack`, `m_clrOverlay`
 

@@ -8,12 +8,12 @@ This library ships a Direct3D 12 renderer, Win32 input, optional overlay hijack,
 
 <h4>Start here</h4>
 
-* [First-Steps](https://github.com/otvv/fgui/wiki/First-Steps) — CMake, `FGUI_IMPLEMENTATION`, demo loop
-* [Builder-Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern) — fluent widget setup
-* [Color-Scheme](https://github.com/otvv/fgui/wiki/Color-Scheme) — `FGUI::CONFIG` colors
-* [Renderer](https://github.com/otvv/fgui/wiki/Renderer) — `FGUI::RENDER`
-* [Win32-Input](https://github.com/otvv/fgui/wiki/Win32-Input) — `FGUI::INPUT`
-* [Overlay](https://github.com/otvv/fgui/wiki/Overlay) — external `FGUI::OVERLAY`
+* [First-Steps](https://github.com/otvv/fgui/wiki/First-Steps): CMake, `FGUI_IMPLEMENTATION`, demo loop
+* [Builder-Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern): fluent widget setup
+* [Color-Scheme](https://github.com/otvv/fgui/wiki/Color-Scheme): `FGUI::CONFIG` colors
+* [Renderer](https://github.com/otvv/fgui/wiki/Renderer): `FGUI::RENDER`
+* [Win32-Input](https://github.com/otvv/fgui/wiki/Win32-Input): `FGUI::INPUT`
+* [Overlay](https://github.com/otvv/fgui/wiki/Overlay): external `FGUI::OVERLAY`
 
 <h4>Widgets</h4>
 

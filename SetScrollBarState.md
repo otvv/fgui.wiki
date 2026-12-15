@@ -8,9 +8,9 @@ Enables vertical scrolling inside a group.
 
 `bool`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CContainer` groups.
+* [Container](https://github.com/otvv/fgui/wiki/Container)
 
 <h4>Builder:</h4>
 

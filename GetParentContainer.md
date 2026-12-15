@@ -8,9 +8,9 @@ Returns the parent when it is a `CContainer`.
 
 `std::shared_ptr<CContainer>` or null.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Every widget.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 ***
 

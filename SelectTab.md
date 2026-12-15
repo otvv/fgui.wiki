@@ -12,9 +12,9 @@ Tab title string.
 
 `true` when found.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CContainer` windows.
+* [Container](https://github.com/otvv/fgui/wiki/Container)
 
 <h4>Example:</h4>
 

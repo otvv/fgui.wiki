@@ -6,11 +6,11 @@ Creates or assigns the widget font.
 
 <h4>Parameters:</h4>
 
-Family string, size, flags, bold — or a `WIDGET_FONT` struct.
+Family string, size, flags, bold, or a `WIDGET_FONT` struct.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Every widget.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 <h4>Builder:</h4>
 

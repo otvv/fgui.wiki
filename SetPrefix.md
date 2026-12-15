@@ -1,4 +1,4 @@
-## Several widgets::SetPrefix
+## SetPrefix
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,9 @@ Suffix shown beside slider value.
 
 `std::string`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CSlider`.
+* [Slider](https://github.com/otvv/fgui/wiki/Slider)
 
 <h4>Builder:</h4>
 

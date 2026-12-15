@@ -8,9 +8,9 @@ Chooses fade, scroll, slide, or none for this widget.
 
 `FGUI::ANIMATION` flags combined with `|`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Widgets that support the chosen type.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 <h4>Builder:</h4>
 

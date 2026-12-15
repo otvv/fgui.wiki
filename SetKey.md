@@ -1,4 +1,4 @@
-## Several widgets::SetKey
+## SetKey
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,12 @@ Toggle key for the root window.
 
 Virtual-key `unsigned int`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Window `CContainer`, `CKeyBinder`.
+* [Container](https://github.com/otvv/fgui/wiki/Container)
+* [KeyBinder](https://github.com/otvv/fgui/wiki/KeyBinder)
+
+This function is shared across the types above.
 
 <h4>Builder:</h4>
 

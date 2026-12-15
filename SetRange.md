@@ -1,4 +1,4 @@
-## Several widgets::SetRange
+## SetRange
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,9 @@ Slider min and max.
 
 Two `float` values.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CSlider`.
+* [Slider](https://github.com/otvv/fgui/wiki/Slider)
 
 <h4>Builder:</h4>
 

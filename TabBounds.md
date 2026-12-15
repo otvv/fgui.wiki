@@ -1,4 +1,4 @@
-## Several widgets::TabBounds
+## TabBounds
 
 <h4>What it does:</h4>
 
@@ -12,9 +12,9 @@ Tab index.
 
 `FGUI::AREA`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CTabPanel`.
+* [TabPanel](https://github.com/otvv/fgui/wiki/TabPanel)
 
 ***
 

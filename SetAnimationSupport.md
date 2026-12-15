@@ -8,9 +8,9 @@ Marks which animation types a custom widget allows.
 
 `FGUI::ANIMATION` mask.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Custom widgets.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 ***
 

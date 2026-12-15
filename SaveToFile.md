@@ -8,9 +8,9 @@ Writes widget state to a JSON file.
 
 `std::string file` path.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Root containers.
+* [Container](https://github.com/otvv/fgui/wiki/Container)
 
 <h4>Example:</h4>
 

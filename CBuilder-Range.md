@@ -8,10 +8,6 @@ Sets slider min/max.
 
 Two floats.
 
-<h4>Widgets:</h4>
-
-`CSlider`.
-
 ***
 
 ### What's next?

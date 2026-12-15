@@ -8,6 +8,10 @@ Returns wheel notches and clears them.
 
 `int`.
 
+<h4>Used on:</h4>
+
+* [Win32-Input](https://github.com/otvv/fgui/wiki/Win32-Input) (`FGUI::INPUT`)
+
 ***
 
 ### What's next?

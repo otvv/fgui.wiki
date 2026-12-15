@@ -8,10 +8,6 @@ Calls `SetChildFlow` on containers or `SetFlow` on widgets.
 
 `LAYOUT_FLOW`.
 
-<h4>Widgets:</h4>
-
-Containers and widgets.
-
 ***
 
 ### What's next?

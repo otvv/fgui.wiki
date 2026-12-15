@@ -1,4 +1,4 @@
-## CBuilder::Entries
+## Entries
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,15 @@ Adds many strings at once.
 
 `std::vector<std::string>`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-List-style widgets.
+* [ComboBox](https://github.com/otvv/fgui/wiki/ComboBox)
+* [MultiBox](https://github.com/otvv/fgui/wiki/MultiBox)
+* [ListBox](https://github.com/otvv/fgui/wiki/ListBox)
+* [TabPanel](https://github.com/otvv/fgui/wiki/TabPanel)
+* [ItemSelector](https://github.com/otvv/fgui/wiki/ItemSelector)
+
+This function is shared across the types above.
 
 ***
 

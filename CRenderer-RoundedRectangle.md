@@ -8,6 +8,10 @@ Rounded or square panel fill.
 
 Radius, optional glass and corner flags.
 
+<h4>Used on:</h4>
+
+* [Renderer](https://github.com/otvv/fgui/wiki/Renderer) (`FGUI::RENDER`)
+
 ***
 
 ### What's next?

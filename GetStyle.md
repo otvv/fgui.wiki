@@ -1,4 +1,4 @@
-## Several widgets::GetStyle
+## GetStyle
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,12 @@ Reads style as `int`.
 
 `int`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CLabel`, `CTabPanel`.
+* [Label](https://github.com/otvv/fgui/wiki/Label)
+* [TabPanel](https://github.com/otvv/fgui/wiki/TabPanel)
+
+This function is shared across the types above.
 
 ***
 

@@ -1,4 +1,4 @@
-## Several widgets::SetStyle
+## SetStyle
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,14 @@ Widget-specific style enum.
 
 Label, text box, tab, or key binder style.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Those widget types.
+* [Label](https://github.com/otvv/fgui/wiki/Label)
+* [TextBox](https://github.com/otvv/fgui/wiki/TextBox)
+* [TabPanel](https://github.com/otvv/fgui/wiki/TabPanel)
+* [KeyBinder](https://github.com/otvv/fgui/wiki/KeyBinder)
+
+This function is shared across the types above.
 
 <h4>Builder:</h4>
 

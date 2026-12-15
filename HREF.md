@@ -8,9 +8,9 @@ Link label destination.
 
 Tab name or `https://` URL.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CLabel` only.
+* [Label](https://github.com/otvv/fgui/wiki/Label)
 
 ***
 

@@ -1,4 +1,4 @@
-## Several widgets::GetPixelation
+## GetPixelation
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,9 @@ Returns picker cell size.
 
 `unsigned int`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CColorPicker`.
+* [ColorPicker](https://github.com/otvv/fgui/wiki/ColorPicker)
 
 ***
 

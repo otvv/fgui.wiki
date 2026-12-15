@@ -8,9 +8,9 @@ Returns the controller widget.
 
 `std::shared_ptr<FGUI::CWidgets>`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Every widget.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 ***
 

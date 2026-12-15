@@ -8,9 +8,9 @@ Sets animation type, duration, and easing for the queued widget.
 
 See `CWidgets::SetAnimationType`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Optional on any widget.
+* [Builder-Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern)
 
 <h4>Builder:</h4>
 

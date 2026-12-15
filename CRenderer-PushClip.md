@@ -8,6 +8,10 @@ Pushes a rectangular clip rect.
 
 x, y, width, height.
 
+<h4>Used on:</h4>
+
+* [Renderer](https://github.com/otvv/fgui/wiki/Renderer) (`FGUI::RENDER`)
+
 ***
 
 ### What's next?

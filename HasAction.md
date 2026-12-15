@@ -1,4 +1,4 @@
-## Several widgets::HasAction
+## HasAction
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,9 @@ Whether the label runs a callback or link.
 
 `bool`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CLabel`.
+* [Label](https://github.com/otvv/fgui/wiki/Label)
 
 ***
 

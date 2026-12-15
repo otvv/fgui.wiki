@@ -8,10 +8,6 @@ Sets window toggle key or key binder key.
 
 Virtual-key.
 
-<h4>Widgets:</h4>
-
-Window, `CKeyBinder`.
-
 ***
 
 ### What's next?

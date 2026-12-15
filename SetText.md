@@ -1,4 +1,4 @@
-## Several widgets::SetText
+## SetText
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,9 @@ Sets text box contents.
 
 `std::string`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CTextBox`. Labels use `SetTitle` / builder `Text()`.
+* [TextBox](https://github.com/otvv/fgui/wiki/TextBox)
 
 <h4>Builder:</h4>
 

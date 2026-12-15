@@ -8,10 +8,6 @@ Sets widget-specific style enum.
 
 Label, text box, tab, or binder style.
 
-<h4>Widgets:</h4>
-
-Those types.
-
 ***
 
 ### What's next?

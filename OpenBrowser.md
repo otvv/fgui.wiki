@@ -1,4 +1,4 @@
-## Several widgets::OpenBrowser
+## OpenBrowser
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,9 @@ Opens a URL with the shell.
 
 URL string.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Global helper declared with labels.
+* [Label](https://github.com/otvv/fgui/wiki/Label)
 
 ***
 

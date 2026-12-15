@@ -8,10 +8,6 @@ Sets text box limit.
 
 `unsigned int`.
 
-<h4>Widgets:</h4>
-
-`CTextBox`.
-
 ***
 
 ### What's next?

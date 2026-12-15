@@ -8,9 +8,9 @@ Returns the direct parent widget.
 
 Parent pointer or null.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Every widget.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 ***
 

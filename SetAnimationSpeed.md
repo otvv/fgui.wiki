@@ -12,9 +12,9 @@ Global animation duration in milliseconds.
 
 Static. Affects the next `Animation()` call.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-All widgets.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 <h4>Builder:</h4>
 

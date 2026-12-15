@@ -1,4 +1,4 @@
-## Several widgets::AddTab
+## AddTab
 
 <h4>What it does:</h4>
 
@@ -8,9 +8,9 @@ Adds a tab button.
 
 `std::string title`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-`CTabPanel`.
+* [TabPanel](https://github.com/otvv/fgui/wiki/TabPanel)
 
 <h4>Builder:</h4>
 

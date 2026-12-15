@@ -8,9 +8,9 @@ Adds the current widget to a container.
 
 `std::shared_ptr<CContainer>` and optional `bool padding` (default `true`).
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-End of every builder chain.
+* [Builder-Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern)
 
 <h4>Example:</h4>
 

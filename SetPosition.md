@@ -8,9 +8,9 @@ Stores the widget position in pixels inside its parent. Manual positions skip au
 
 Two `unsigned int` values: `x` and `y`.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Every widget.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 <h4>Builder:</h4>
 

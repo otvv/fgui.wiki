@@ -8,10 +8,6 @@ Sets text box text or label title.
 
 `std::string`.
 
-<h4>Widgets:</h4>
-
-`CTextBox`, `CLabel`.
-
 ***
 
 ### What's next?

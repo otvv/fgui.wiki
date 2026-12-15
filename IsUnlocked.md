@@ -8,9 +8,9 @@ Returns whether the widget is allowed to draw and receive input.
 
 `true` when unlocked.
 
-<h4>Widgets:</h4>
+<h4>Used on:</h4>
 
-Every widget.
+Every widget. Defined on `CWidgets` and inherited by all controls.
 
 ***
 
