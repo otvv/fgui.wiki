@@ -19,4 +19,4 @@ HWND, title string, pid, or process name overloads.
 ***
 
 ### What's next?
-Next you will learn about the [COverlay-Follow](https://github.com/otvv/fgui/wiki/COverlay-Follow) page.
+Next you will learn about the [COverlay Follow](https://github.com/otvv/fgui/wiki/COverlay-Follow) function.

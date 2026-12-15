@@ -20,4 +20,4 @@ Headers live in `FGUI/internal/definitions.hpp`.
 ***
 
 ### What's next?
-See [First-Steps](https://github.com/otvv/fgui/wiki/First-Steps).
+See [First Steps](https://github.com/otvv/fgui/wiki/First-Steps).

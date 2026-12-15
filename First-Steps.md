@@ -43,4 +43,4 @@ Run `build/fgui_demo.exe` (or `build/Release/fgui_demo.exe`) to preview the stoc
 ***
 
 ### What's next?
-Read the [Builder-Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern) page, then walk through the widgets in the sidebar.
+Read the [Builder Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern) page, then walk through the widgets in the sidebar.

@@ -11,4 +11,4 @@ Draws text with a font handle.
 ***
 
 ### What's next?
-Next you will learn about the [CInput-Attach](https://github.com/otvv/fgui/wiki/CInput-Attach) function.
+Next you will learn about the [CInput Attach](https://github.com/otvv/fgui/wiki/CInput-Attach) function.

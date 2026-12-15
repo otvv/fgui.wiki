@@ -10,7 +10,7 @@ Adds the current widget to a container.
 
 <h4>Used on:</h4>
 
-* [Builder-Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern)
+* [Builder Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern)
 
 <h4>Example:</h4>
 

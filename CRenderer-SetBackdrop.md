@@ -15,4 +15,4 @@ Target `HWND`.
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer-CreateFont](https://github.com/otvv/fgui/wiki/CRenderer-CreateFont) function.
+Next you will learn about the [CRenderer CreateFont](https://github.com/otvv/fgui/wiki/CRenderer-CreateFont) function.

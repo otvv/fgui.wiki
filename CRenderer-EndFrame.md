@@ -11,4 +11,4 @@ Presents the frame.
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer-PushClip](https://github.com/otvv/fgui/wiki/CRenderer-PushClip) function.
+Next you will learn about the [CRenderer PushClip](https://github.com/otvv/fgui/wiki/CRenderer-PushClip) function.

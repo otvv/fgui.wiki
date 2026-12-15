@@ -11,4 +11,4 @@ Rounded gradient fill.
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer-Line](https://github.com/otvv/fgui/wiki/CRenderer-Line) function.
+Next you will learn about the [CRenderer Line](https://github.com/otvv/fgui/wiki/CRenderer-Line) function.

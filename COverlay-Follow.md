@@ -15,4 +15,4 @@ Matches overlay size and position to the target.
 ***
 
 ### What's next?
-Next you will learn about the [COverlay-Release](https://github.com/otvv/fgui/wiki/COverlay-Release) page.
+Next you will learn about the [COverlay Release](https://github.com/otvv/fgui/wiki/COverlay-Release) function.

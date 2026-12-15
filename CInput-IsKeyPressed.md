@@ -14,9 +14,9 @@ Virtual-key code.
 
 <h4>Used on:</h4>
 
-* [Win32-Input](https://github.com/otvv/fgui/wiki/Win32-Input) (`FGUI::INPUT`)
+* [Win32 Input](https://github.com/otvv/fgui/wiki/Win32-Input) (`FGUI::INPUT`)
 
 ***
 
 ### What's next?
-Next you will learn about the [CInput-IsKeyReleased](https://github.com/otvv/fgui/wiki/CInput-IsKeyReleased) function.
+Next you will learn about the [CInput IsKeyReleased](https://github.com/otvv/fgui/wiki/CInput-IsKeyReleased) function.

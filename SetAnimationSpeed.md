@@ -2,7 +2,7 @@
 
 <h4>What it does:</h4>
 
-Global animation duration in milliseconds.
+Forwards to `FGUI::ANIM.SetSpeed`. Static helper on `CWidgets`.
 
 <h4>Parameters:</h4>
 
@@ -10,7 +10,7 @@ Global animation duration in milliseconds.
 
 <h4>What it returns:</h4>
 
-Static. Affects the next `Animation()` call.
+Static.
 
 <h4>Used on:</h4>
 
@@ -18,7 +18,7 @@ Every widget. Defined on `CWidgets` and inherited by all controls.
 
 <h4>Builder:</h4>
 
-Second argument of `Animation()`.
+Second argument of builder `Animation()`, or call `ANIM.SetSpeed` directly.
 
 ***
 

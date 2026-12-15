@@ -18,6 +18,72 @@ def L(name: str) -> str:
     return f"[{wiki_label(name)}]({W}/{name})"
 
 
+WIDGET_TO_CLASS = {
+    "Button": "CButton",
+    "CheckBox": "CCheckBox",
+    "ColorPicker": "CColorPicker",
+    "ComboBox": "CComboBox",
+    "Container": "CContainer",
+    "ItemSelector": "CItemSelector",
+    "KeyBinder": "CKeyBinder",
+    "Label": "CLabel",
+    "ListBox": "CListBox",
+    "MultiBox": "CMultiBox",
+    "Slider": "CSlider",
+    "TabPanel": "CTabPanel",
+    "TextBox": "CTextBox",
+    "Builder-Pattern": "CBuilder",
+}
+
+CBUILDER_ONLY_SLUGS = {"SpawnIn", "HREF", "Entries", "Tabs", "CBuilder-Animation"}
+
+GLOBAL_FUNCTION_SLUGS = {"OpenBrowser"}
+
+
+def function_slug_name(slug: str) -> str:
+    if slug.startswith("CBuilder-"):
+        return slug[len("CBuilder-") :]
+    return slug
+
+
+def is_shared_function(slug: str) -> bool:
+    name = function_slug_name(slug)
+    owners = USED_ON.get(slug) or USED_ON.get(name)
+    return owners is not None and len(owners) > 1
+
+
+def sidebar_display(slug: str) -> str:
+    if slug.startswith("CRenderer-"):
+        return f"CRenderer::{slug[len('CRenderer-'):]}"
+    if slug.startswith("CInput-"):
+        return f"CInput::{slug[len('CInput-'):]}"
+    if slug.startswith("COverlay-"):
+        return f"COverlay::{slug[len('COverlay-'):]}"
+    if slug.startswith("CAnimation-"):
+        return f"CAnimation::{slug[len('CAnimation-'):]}"
+    if slug.startswith("CBuilder-"):
+        return f"CBuilder::{slug[len('CBuilder-'):]}"
+
+    name = function_slug_name(slug)
+    if is_shared_function(slug):
+        return name
+    if slug in GLOBAL_FUNCTION_SLUGS:
+        return name
+    if slug in CWIDGETS_BASE:
+        return f"CWidgets::{name}"
+    if slug in CBUILDER_ONLY_SLUGS:
+        return f"CBuilder::{name}"
+
+    owners = USED_ON.get(slug) or USED_ON.get(name)
+    if owners and len(owners) == 1:
+        owner = owners[0]
+        cls = WIDGET_TO_CLASS.get(owner)
+        if cls:
+            return f"{cls}::{name}"
+
+    return name
+
+
 SETUP_SLUGS = ["First-Steps", "Builder-Pattern", "Definitions", "Color-Scheme"]
 
 WIDGET_SLUGS = [
@@ -63,7 +129,17 @@ CBUILDER_DUPLICATE_SLUGS = {
     "CBuilder-Pixelation",
 }
 
-OVERVIEW_SLUGS = {"Home", "Renderer", "Win32-Input", "Overlay", "Color-Scheme", "Definitions", "First-Steps", "Builder-Pattern"}
+OVERVIEW_SLUGS = {
+    "Home",
+    "Renderer",
+    "Win32-Input",
+    "Overlay",
+    "Animation",
+    "Color-Scheme",
+    "Definitions",
+    "First-Steps",
+    "Builder-Pattern",
+}
 
 # Wiki page links for classes and widgets (shared functions).
 USED_ON: dict[str, list[str]] = {
@@ -112,7 +188,7 @@ USED_ON: dict[str, list[str]] = {
     "GetCursor": ["Container"],
     "CBuilder-Widget": ["Builder-Pattern"],
     "SpawnIn": ["Builder-Pattern"],
-    "Animation": ["Builder-Pattern"],
+    "CBuilder-Animation": ["Builder-Pattern"],
     "HREF": ["Label"],
     "Entries": ["ComboBox", "MultiBox", "ListBox", "TabPanel", "ItemSelector"],
     "Tabs": ["TabPanel"],
@@ -174,7 +250,7 @@ CUSTOM_WIDGET_API = {
 
 
 def L_slug(slug: str) -> str:
-    return f"[{wiki_label(slug)}]({W}/{slug})"
+    return f"[{sidebar_display(slug)}]({W}/{slug})"
 
 
 def fn(
@@ -224,6 +300,8 @@ def fn(
         lines += ["<h4>Used on:</h4>", "", f"* {L('Win32-Input')} (`FGUI::INPUT`)", ""]
     elif cls == "COverlay":
         lines += ["<h4>Used on:</h4>", "", f"* {L('Overlay')} (`FGUI::OVERLAY`)", ""]
+    elif cls == "CAnimation":
+        lines += ["<h4>Used on:</h4>", "", f"* {L('Animation')} (`FGUI::ANIM`)", ""]
     elif owners:
         lines += ["<h4>Used on:</h4>", ""]
         for page in owners:
@@ -246,6 +324,7 @@ def fn(
 
 def build_sidebar(page_slugs: set[str]) -> str:
     funcs: list[str] = []
+    anim: list[str] = []
     render: list[str] = []
     inp: list[str] = []
     overlay: list[str] = []
@@ -259,15 +338,19 @@ def build_sidebar(page_slugs: set[str]) -> str:
             inp.append(slug)
         elif slug.startswith("COverlay-"):
             overlay.append(slug)
+        elif slug.startswith("CAnimation-"):
+            anim.append(slug)
         elif slug in CBUILDER_DUPLICATE_SLUGS:
             continue
         else:
             funcs.append(slug)
 
-    funcs.sort(key=wiki_label)
-    render.sort(key=wiki_label)
-    inp.sort(key=wiki_label)
-    overlay.sort(key=wiki_label)
+    sort_key = sidebar_display
+    funcs.sort(key=sort_key)
+    anim.sort(key=sort_key)
+    render.sort(key=sort_key)
+    inp.sort(key=sort_key)
+    overlay.sort(key=sort_key)
 
     lines = ["<h4>Setup:</h4>", ""]
     for slug in SETUP_SLUGS:
@@ -277,6 +360,10 @@ def build_sidebar(page_slugs: set[str]) -> str:
         lines.append(f"* {L(slug)}")
     lines += ["", "<h4>Functions:</h4>", ""]
     for slug in funcs:
+        lines.append(f"* {L_slug(slug)}")
+    lines += ["", "<h4>Animation:</h4>", ""]
+    lines.append(f"* {L('Animation')}")
+    for slug in anim:
         lines.append(f"* {L_slug(slug)}")
     lines += ["", "<h4>Renderer:</h4>", ""]
     lines.append(f"* {L('Renderer')}")
@@ -543,8 +630,8 @@ base_fns = [
     ("HasSize", "Returns whether an explicit size was set.", None, "`true` when `SetSize` ran.", "Every widget.", None, None),
     ("PreferredSize", "Returns the size from the constructor or from `SetSize`.", None, "`FGUI::DIMENSION`.", "Every widget.", None, None),
     ("SetAnimationType", "Chooses fade, scroll, slide, or none for this widget.", "`FGUI::ANIMATION` flags combined with `|`.", None, "Widgets that support the chosen type.", "`Animation(type, ms, ease)`.", None),
-    ("SetAnimationSpeed", "Global animation duration in milliseconds.", "`int milliseconds`.", "Static. Affects the next `Animation()` call.", "All widgets.", "Second argument of `Animation()`.", None),
-    ("SetAnimationEase", "Turns eased scrolling and sliding on or off.", "`bool enabled`.", "Static.", "All widgets.", "Third argument of `Animation()`.", None),
+    ("SetAnimationSpeed", "Forwards to `FGUI::ANIM.SetSpeed`. Static helper on `CWidgets`.", "`int milliseconds`.", "Static.", "All widgets.", "Second argument of builder `Animation()`, or call `ANIM.SetSpeed` directly.", None),
+    ("SetAnimationEase", "Forwards to `FGUI::ANIM.SetEase`. Static helper on `CWidgets`.", "`bool enabled`.", "Static.", "All widgets.", "Third argument of builder `Animation()`, or call `ANIM.SetEase` directly.", None),
     ("UsesAnimation", "Checks whether this widget runs a given animation flag.", "`FGUI::ANIMATION type`.", "`true` when supported and enabled.", "Every widget.", None, None),
     ("SetAnimationSupport", "Marks which animation types a custom widget allows.", "`FGUI::ANIMATION` mask.", None, "Custom widgets.", None, None),
     ("SetTitle", "Sets the widget label shown in chrome.", "`std::string title`.", None, "Every widget.", "`Title(title)`.", None),
@@ -700,13 +787,21 @@ for name, *rest in BUILDER_METHODS:
 # Builder-only pages
 builder_only = [
     ("SpawnIn", "Adds the current widget to a container.", "`std::shared_ptr<CContainer>` and optional `bool padding` (default `true`).", None, "End of every builder chain.", None, "```cpp\nui.Widget(box).Title(\"General\").SpawnIn(window, false);\n```"),
-    ("Animation", "Sets animation type, duration, and easing for the queued widget.", "See `CWidgets::SetAnimationType`.", None, "Optional on any widget.", "Calls `SetAnimationSpeed`, `SetAnimationEase`, and `SetAnimationType`.", "```cpp\nui.Widget(group).Animation(FGUI::ANIMATION::SLIDE).SpawnIn(window, false);\n```"),
     ("HREF", "Link label destination.", "Tab name or `https://` URL.", None, "`CLabel` only.", None, None),
     ("Entries", "Adds many strings at once.", "`std::vector<std::string>`.", None, "List-style widgets.", None, None),
     ("Tabs", "Adds many tab titles.", "String vector.", None, "`CTabPanel`.", None, None),
 ]
 for name, *rest in builder_only:
     PAGES[name] = fn("CBuilder", name, rest[0], params=rest[1], returns=rest[2], builder=rest[4], example=rest[5])
+
+PAGES["CBuilder-Animation"] = fn(
+    "CBuilder",
+    "Animation",
+    "Sets animation type, duration, and easing for the queued widget.",
+    params="See `CWidgets::SetAnimationType`.",
+    builder="Calls `SetAnimationSpeed`, `SetAnimationEase`, and `SetAnimationType`.",
+    example="```cpp\nui.Widget(group).Animation(FGUI::ANIMATION::SLIDE).SpawnIn(window, false);\n```",
+)
 
 # Virtual overrides (protected methods on CWidgets)
 for display, does in [
@@ -806,7 +901,7 @@ OVERLAY_FNS = [
 ]
 for i, tup in enumerate(OVERLAY_FNS):
     name, does, params, returns, widgets, builder, example = _tup7(tup)
-    nxt = f"COverlay-{OVERLAY_FNS[i + 1][0]}" if i + 1 < len(OVERLAY_FNS) else "Home"
+    nxt = f"COverlay-{OVERLAY_FNS[i + 1][0]}" if i + 1 < len(OVERLAY_FNS) else "CAnimation-SetSpeed"
     page = f"COverlay-{name}"
     PAGES[page] = fn(
         "COverlay",
@@ -816,7 +911,43 @@ for i, tup in enumerate(OVERLAY_FNS):
         returns=returns,
         builder=builder,
         example=example,
-        next_name="page",
+        next_name="function",
+        next_page=nxt,
+    )
+
+ANIMATION_FNS = [
+    (
+        "SetSpeed",
+        "Sets how long fade, scroll, and slide motion take across the UI.",
+        "`int milliseconds` (clamped to at least 1).",
+        None,
+        None,
+        "```cpp\nFGUI::ANIM.SetSpeed(220);\n```",
+    ),
+    ("GetSpeed", "Returns the animation duration.", None, "`int` milliseconds.", None, None, None),
+    (
+        "SetEase",
+        "When false, scroll and slide jump straight to the target.",
+        "`bool enabled`.",
+        None,
+        None,
+        None,
+    ),
+    ("GetEase", "Returns whether easing is enabled.", None, "`bool`.", None, None, None),
+]
+for i, tup in enumerate(ANIMATION_FNS):
+    name, does, params, returns, widgets, builder, example = _tup7(tup)
+    nxt = f"CAnimation-{ANIMATION_FNS[i + 1][0]}" if i + 1 < len(ANIMATION_FNS) else "Home"
+    page = f"CAnimation-{name}"
+    PAGES[page] = fn(
+        "CAnimation",
+        name,
+        does,
+        params=params,
+        returns=returns,
+        builder=builder,
+        example=example,
+        next_name="function",
         next_page=nxt,
     )
 
@@ -825,27 +956,32 @@ PAGES["Home"] = f"""<p align="center">
   <img width="178" src="https://github.com/otvv/fgui/blob/fgui-reborn/resources/repo/fgui_logo.png" alt="logo">
 </p>
 
-Welcome to the **FGUI** wiki (v0.3.x).
+Welcome to the **FGUI** wiki.
 
-This library ships a Direct3D 12 renderer, Win32 input, optional overlay hijack, backdrop blur, JSON save/load, and auto widget placement.
+This library ships a Direct3D 12 renderer, Win32 input, optional window hijacker (for external overlay), JSON save/load config system and auto widget positioning.
 
 <h4>Start here</h4>
 
 * {L('First-Steps')}: CMake, `FGUI_IMPLEMENTATION`, demo loop
 * {L('Builder-Pattern')}: fluent widget setup
-* {L('Color-Scheme')}: `FGUI::CONFIG` colors
+* [Basic Theming]({W}/Color-Scheme): `FGUI::CONFIG` colors
+* {L('Animation')}: `FGUI::ANIM` timing
 * {L('Renderer')}: `FGUI::RENDER`
-* {L('Win32-Input')}: `FGUI::INPUT`
-* {L('Overlay')}: external `FGUI::OVERLAY`
+* [Input System]({W}/Win32-Input): `FGUI::INPUT`
+* [External Overlay]({W}/Overlay): external `FGUI::OVERLAY`
 
 <h4>Widgets</h4>
 
-See the sidebar for Button, CheckBox, ColorPicker, ComboBox, Container, ItemSelector, KeyBinder, Label, ListBox, MultiBox, Slider, TabPanel, and TextBox.
+See the sidebar for Button, CheckBox, ColorPicker, ComboBox, Container, ItemSelector, KeyBinder, Label, ListBox, MultiBox, Slider, TabPanel, and TextBox documentation.
+
+<h4>Functions/API</h4>
+
+You can also check for the documentation of every public function from the library in the sidebar.
 
 <h4>Notes</h4>
 
-* Virtual-key codes are Windows VK values (`0x2D` is Insert).
-* Group boxes are `CContainer` widgets spawned inside a window.
+* Virtual-key codes are Windows VK values (ex: `0x2D` is Insert).
+* Group boxes are `CContainer` widgets spawned inside a CContainer (window) parent.
 * Leave out `Position()` to let FGUI stack or tile children automatically.
 """
 
@@ -949,6 +1085,31 @@ FGUI::RENDER.BeginFrame(FGUI::CONFIG.m_clrBackground);
 ```
 
 You do not need a custom `theme.hpp` for normal projects.
+
+***
+
+### What's next?
+See {L('Animation')}.
+"""
+
+PAGES["Animation"] = f"""# Animation
+
+<h4>Introduction:</h4>
+
+`FGUI::ANIM` is a `FGUI::CAnimation` instance. It stores shared timing for fades, scroll easing, and slides. Each widget still chooses its own motion flags through `CWidgets::SetAnimationType`.
+
+<h4>Functions:</h4>
+
+* `SetSpeed`, `GetSpeed`, `SetEase`, `GetEase`
+
+`CWidgets::SetAnimationSpeed` and `CWidgets::SetAnimationEase` forward to this object. The builder `Animation()` call does the same before it sets the widget type.
+
+```cpp
+FGUI::ANIM.SetSpeed(180);
+FGUI::ANIM.SetEase(true);
+```
+
+See the **Animation** section in the sidebar for each function.
 
 ***
 

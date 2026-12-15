@@ -23,4 +23,4 @@ Custom drawing should stay inside widget `Geometry()` overrides.
 ***
 
 ### What's next?
-See [Win32-Input](https://github.com/otvv/fgui/wiki/Win32-Input).
+See [Win32 Input](https://github.com/otvv/fgui/wiki/Win32-Input).

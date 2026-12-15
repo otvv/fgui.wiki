@@ -10,9 +10,9 @@ Movement since last `PullInput`.
 
 <h4>Used on:</h4>
 
-* [Win32-Input](https://github.com/otvv/fgui/wiki/Win32-Input) (`FGUI::INPUT`)
+* [Win32 Input](https://github.com/otvv/fgui/wiki/Win32-Input) (`FGUI::INPUT`)
 
 ***
 
 ### What's next?
-Next you will learn about the [CInput-IsCursorInArea](https://github.com/otvv/fgui/wiki/CInput-IsCursorInArea) function.
+Next you will learn about the [CInput IsCursorInArea](https://github.com/otvv/fgui/wiki/CInput-IsCursorInArea) function.

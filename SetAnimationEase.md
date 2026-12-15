@@ -2,7 +2,7 @@
 
 <h4>What it does:</h4>
 
-Turns eased scrolling and sliding on or off.
+Forwards to `FGUI::ANIM.SetEase`. Static helper on `CWidgets`.
 
 <h4>Parameters:</h4>
 
@@ -18,7 +18,7 @@ Every widget. Defined on `CWidgets` and inherited by all controls.
 
 <h4>Builder:</h4>
 
-Third argument of `Animation()`.
+Third argument of builder `Animation()`, or call `ANIM.SetEase` directly.
 
 ***
 

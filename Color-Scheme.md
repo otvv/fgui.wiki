@@ -25,4 +25,4 @@ You do not need a custom `theme.hpp` for normal projects.
 ***
 
 ### What's next?
-See [Renderer](https://github.com/otvv/fgui/wiki/Renderer).
+See [Animation](https://github.com/otvv/fgui/wiki/Animation).

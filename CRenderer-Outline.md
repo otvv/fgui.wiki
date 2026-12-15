@@ -11,4 +11,4 @@
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer-Gradient](https://github.com/otvv/fgui/wiki/CRenderer-Gradient) function.
+Next you will learn about the [CRenderer Gradient](https://github.com/otvv/fgui/wiki/CRenderer-Gradient) function.

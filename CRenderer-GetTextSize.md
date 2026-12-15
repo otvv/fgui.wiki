@@ -19,4 +19,4 @@ Font handle and text.
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer-Rectangle](https://github.com/otvv/fgui/wiki/CRenderer-Rectangle) function.
+Next you will learn about the [CRenderer Rectangle](https://github.com/otvv/fgui/wiki/CRenderer-Rectangle) function.

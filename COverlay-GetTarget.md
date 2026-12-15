@@ -15,4 +15,4 @@ Returns the hijacked `HWND`.
 ***
 
 ### What's next?
-Next you will learn about the [COverlay-GetWindow](https://github.com/otvv/fgui/wiki/COverlay-GetWindow) page.
+Next you will learn about the [COverlay GetWindow](https://github.com/otvv/fgui/wiki/COverlay-GetWindow) function.

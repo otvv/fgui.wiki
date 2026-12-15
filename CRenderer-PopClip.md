@@ -11,4 +11,4 @@ Restores the previous clip rect.
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer-Window](https://github.com/otvv/fgui/wiki/CRenderer-Window) function.
+Next you will learn about the [CRenderer Window](https://github.com/otvv/fgui/wiki/CRenderer-Window) function.

@@ -15,4 +15,4 @@ Runs the Win32 message loop for the FGUI window.
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer-BeginFrame](https://github.com/otvv/fgui/wiki/CRenderer-BeginFrame) function.
+Next you will learn about the [CRenderer BeginFrame](https://github.com/otvv/fgui/wiki/CRenderer-BeginFrame) function.

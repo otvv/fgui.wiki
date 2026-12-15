@@ -15,4 +15,4 @@ Every widget. Defined on `CWidgets` and inherited by all controls.
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer-PumpMessages](https://github.com/otvv/fgui/wiki/CRenderer-PumpMessages) function.
+Next you will learn about the [CRenderer PumpMessages](https://github.com/otvv/fgui/wiki/CRenderer-PumpMessages) function.

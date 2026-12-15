@@ -1,28 +1,23 @@
-## CBuilder::Animation
+# Animation
 
-<h4>What it does:</h4>
+<h4>Introduction:</h4>
 
-Sets animation type, duration, and easing for the queued widget.
+`FGUI::ANIM` is a `FGUI::CAnimation` instance. It stores shared timing for fades, scroll easing, and slides. Each widget still chooses its own motion flags through `CWidgets::SetAnimationType`.
 
-<h4>Parameters:</h4>
+<h4>Functions:</h4>
 
-See `CWidgets::SetAnimationType`.
+* `SetSpeed`, `GetSpeed`, `SetEase`, `GetEase`
 
-<h4>Used on:</h4>
-
-* [Builder-Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern)
-
-<h4>Builder:</h4>
-
-Calls `SetAnimationSpeed`, `SetAnimationEase`, and `SetAnimationType`.
-
-<h4>Example:</h4>
+`CWidgets::SetAnimationSpeed` and `CWidgets::SetAnimationEase` forward to this object. The builder `Animation()` call does the same before it sets the widget type.
 
 ```cpp
-ui.Widget(group).Animation(FGUI::ANIMATION::SLIDE).SpawnIn(window, false);
+FGUI::ANIM.SetSpeed(180);
+FGUI::ANIM.SetEase(true);
 ```
+
+See the **Animation** section in the sidebar for each function.
 
 ***
 
 ### What's next?
-See the [Home](https://github.com/otvv/fgui/wiki/Home) page or the sidebar for more topics.
+See [Renderer](https://github.com/otvv/fgui/wiki/Renderer).

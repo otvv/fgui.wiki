@@ -15,4 +15,4 @@ Derives a bold variant from a font handle.
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer-GetScreenSize](https://github.com/otvv/fgui/wiki/CRenderer-GetScreenSize) function.
+Next you will learn about the [CRenderer GetScreenSize](https://github.com/otvv/fgui/wiki/CRenderer-GetScreenSize) function.

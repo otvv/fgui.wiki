@@ -15,4 +15,4 @@ Family, size, flags, bold.
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer-BoldFont](https://github.com/otvv/fgui/wiki/CRenderer-BoldFont) function.
+Next you will learn about the [CRenderer BoldFont](https://github.com/otvv/fgui/wiki/CRenderer-BoldFont) function.

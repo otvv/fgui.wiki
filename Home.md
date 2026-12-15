@@ -11,6 +11,7 @@ This library ships a Direct3D 12 renderer, Win32 input, optional window hijacker
 * [First Steps](https://github.com/otvv/fgui/wiki/First-Steps): CMake, `FGUI_IMPLEMENTATION`, demo loop
 * [Builder Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern): fluent widget setup
 * [Basic Theming](https://github.com/otvv/fgui/wiki/Color-Scheme): `FGUI::CONFIG` colors
+* [Animation](https://github.com/otvv/fgui/wiki/Animation): `FGUI::ANIM` timing
 * [Renderer](https://github.com/otvv/fgui/wiki/Renderer): `FGUI::RENDER`
 * [Input System](https://github.com/otvv/fgui/wiki/Win32-Input): `FGUI::INPUT`
 * [External Overlay](https://github.com/otvv/fgui/wiki/Overlay): external `FGUI::OVERLAY`

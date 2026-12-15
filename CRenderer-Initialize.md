@@ -19,4 +19,4 @@ Two overloads: `HWND` or `(width, height, title)`.
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer-Shutdown](https://github.com/otvv/fgui/wiki/CRenderer-Shutdown) function.
+Next you will learn about the [CRenderer Shutdown](https://github.com/otvv/fgui/wiki/CRenderer-Shutdown) function.

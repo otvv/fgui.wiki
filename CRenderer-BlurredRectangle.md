@@ -11,4 +11,4 @@ Square frosted panel.
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer-RoundedGradient](https://github.com/otvv/fgui/wiki/CRenderer-RoundedGradient) function.
+Next you will learn about the [CRenderer RoundedGradient](https://github.com/otvv/fgui/wiki/CRenderer-RoundedGradient) function.

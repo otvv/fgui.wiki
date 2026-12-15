@@ -15,4 +15,4 @@ Returns the `HWND` owned or attached by the renderer.
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer-SetBackdrop](https://github.com/otvv/fgui/wiki/CRenderer-SetBackdrop) function.
+Next you will learn about the [CRenderer SetBackdrop](https://github.com/otvv/fgui/wiki/CRenderer-SetBackdrop) function.

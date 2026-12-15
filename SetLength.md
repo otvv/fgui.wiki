@@ -8,6 +8,10 @@ Maximum text box length.
 
 `unsigned int`.
 
+<h4>Used on:</h4>
+
+* [TextBox](https://github.com/otvv/fgui/wiki/TextBox)
+
 <h4>Builder:</h4>
 
 `Length(n)`.

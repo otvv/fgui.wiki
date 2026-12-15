@@ -11,4 +11,4 @@ Destroys the overlay window.
 ***
 
 ### What's next?
-Next you will learn about the [COverlay-GetTarget](https://github.com/otvv/fgui/wiki/COverlay-GetTarget) page.
+Next you will learn about the [COverlay GetTarget](https://github.com/otvv/fgui/wiki/COverlay-GetTarget) function.

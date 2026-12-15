@@ -15,4 +15,4 @@ Optional clear `FGUI::COLOR`.
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer-EndFrame](https://github.com/otvv/fgui/wiki/CRenderer-EndFrame) function.
+Next you will learn about the [CRenderer EndFrame](https://github.com/otvv/fgui/wiki/CRenderer-EndFrame) function.

@@ -15,4 +15,4 @@ x, y, width, height.
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer-PopClip](https://github.com/otvv/fgui/wiki/CRenderer-PopClip) function.
+Next you will learn about the [CRenderer PopClip](https://github.com/otvv/fgui/wiki/CRenderer-PopClip) function.

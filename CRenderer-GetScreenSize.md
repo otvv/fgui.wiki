@@ -15,4 +15,4 @@ Client size of the render target.
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer-GetTextSize](https://github.com/otvv/fgui/wiki/CRenderer-GetTextSize) function.
+Next you will learn about the [CRenderer GetTextSize](https://github.com/otvv/fgui/wiki/CRenderer-GetTextSize) function.

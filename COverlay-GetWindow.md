@@ -15,4 +15,4 @@ Returns the overlay `HWND`.
 ***
 
 ### What's next?
-Next you will learn about the [Home](https://github.com/otvv/fgui/wiki/Home) page.
+Next you will learn about the [CAnimation SetSpeed](https://github.com/otvv/fgui/wiki/CAnimation-SetSpeed) function.

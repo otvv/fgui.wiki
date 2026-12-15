@@ -11,4 +11,4 @@ Frosted rounded panel.
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer-BlurredRectangle](https://github.com/otvv/fgui/wiki/CRenderer-BlurredRectangle) function.
+Next you will learn about the [CRenderer BlurredRectangle](https://github.com/otvv/fgui/wiki/CRenderer-BlurredRectangle) function.
