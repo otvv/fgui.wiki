@@ -21,43 +21,26 @@
 * [TabPanel](https://github.com/otvv/fgui/wiki/TabPanel)
 * [TextBox](https://github.com/otvv/fgui/wiki/TextBox)
 
-<h4>Functions:</h4>
+<h4>Shared Functions:</h4>
 
 * [AddCallback](https://github.com/otvv/fgui/wiki/AddCallback)
 * [AddEntry](https://github.com/otvv/fgui/wiki/AddEntry)
-* [CBuilder::Animation](https://github.com/otvv/fgui/wiki/CBuilder-Animation)
-* [CBuilder::HREF](https://github.com/otvv/fgui/wiki/HREF)
-* [CBuilder::SpawnIn](https://github.com/otvv/fgui/wiki/SpawnIn)
-* [CBuilder::Tabs](https://github.com/otvv/fgui/wiki/Tabs)
-* [CBuilder::Widget](https://github.com/otvv/fgui/wiki/CBuilder-Widget)
-* [CColorPicker::GetPixelation](https://github.com/otvv/fgui/wiki/GetPixelation)
-* [CColorPicker::SetPixelation](https://github.com/otvv/fgui/wiki/SetPixelation)
-* [CContainer::AddWidget](https://github.com/otvv/fgui/wiki/AddWidget)
-* [CContainer::Arrange](https://github.com/otvv/fgui/wiki/Arrange)
-* [CContainer::GetCursor](https://github.com/otvv/fgui/wiki/GetCursor)
-* [CContainer::GetFocusedWidget](https://github.com/otvv/fgui/wiki/GetFocusedWidget)
-* [CContainer::GetScrollBarState](https://github.com/otvv/fgui/wiki/GetScrollBarState)
-* [CContainer::GetScrollOffset](https://github.com/otvv/fgui/wiki/GetScrollOffset)
-* [CContainer::GetScrollOffsetX](https://github.com/otvv/fgui/wiki/GetScrollOffsetX)
-* [CContainer::LoadFromFile](https://github.com/otvv/fgui/wiki/LoadFromFile)
-* [CContainer::Render](https://github.com/otvv/fgui/wiki/Render)
-* [CContainer::SaveToFile](https://github.com/otvv/fgui/wiki/SaveToFile)
-* [CContainer::SelectTab](https://github.com/otvv/fgui/wiki/SelectTab)
-* [CContainer::SetChildFlow](https://github.com/otvv/fgui/wiki/SetChildFlow)
-* [CContainer::SetCursor](https://github.com/otvv/fgui/wiki/SetCursor)
-* [CContainer::SetFocusedWidget](https://github.com/otvv/fgui/wiki/SetFocusedWidget)
-* [CContainer::SetScrollBarState](https://github.com/otvv/fgui/wiki/SetScrollBarState)
-* [CLabel::AddLinkCallback](https://github.com/otvv/fgui/wiki/AddLinkCallback)
-* [CLabel::HasAction](https://github.com/otvv/fgui/wiki/HasAction)
-* [CSlider::SetPrefix](https://github.com/otvv/fgui/wiki/SetPrefix)
-* [CSlider::SetRange](https://github.com/otvv/fgui/wiki/SetRange)
-* [CTabPanel::AddTab](https://github.com/otvv/fgui/wiki/AddTab)
-* [CTabPanel::Select](https://github.com/otvv/fgui/wiki/Select)
-* [CTabPanel::TabBounds](https://github.com/otvv/fgui/wiki/TabBounds)
-* [CTextBox::GetText](https://github.com/otvv/fgui/wiki/GetText)
-* [CTextBox::IsEditing](https://github.com/otvv/fgui/wiki/IsEditing)
-* [CTextBox::SetLength](https://github.com/otvv/fgui/wiki/SetLength)
-* [CTextBox::SetText](https://github.com/otvv/fgui/wiki/SetText)
+* [Entries](https://github.com/otvv/fgui/wiki/Entries)
+* [GetColor](https://github.com/otvv/fgui/wiki/GetColor)
+* [GetIndex](https://github.com/otvv/fgui/wiki/GetIndex)
+* [GetKey](https://github.com/otvv/fgui/wiki/GetKey)
+* [GetState](https://github.com/otvv/fgui/wiki/GetState)
+* [GetStyle](https://github.com/otvv/fgui/wiki/GetStyle)
+* [GetValue](https://github.com/otvv/fgui/wiki/GetValue)
+* [SetColor](https://github.com/otvv/fgui/wiki/SetColor)
+* [SetIndex](https://github.com/otvv/fgui/wiki/SetIndex)
+* [SetKey](https://github.com/otvv/fgui/wiki/SetKey)
+* [SetState](https://github.com/otvv/fgui/wiki/SetState)
+* [SetStyle](https://github.com/otvv/fgui/wiki/SetStyle)
+* [SetValue](https://github.com/otvv/fgui/wiki/SetValue)
+
+<h4>CWidgets:</h4>
+
 * [CWidgets::Geometry](https://github.com/otvv/fgui/wiki/Geometry)
 * [CWidgets::GetAbsolutePosition](https://github.com/otvv/fgui/wiki/GetAbsolutePosition)
 * [CWidgets::GetFlags](https://github.com/otvv/fgui/wiki/GetFlags)
@@ -99,20 +82,84 @@
 * [CWidgets::Tooltip](https://github.com/otvv/fgui/wiki/Tooltip)
 * [CWidgets::Update](https://github.com/otvv/fgui/wiki/Update)
 * [CWidgets::UsesAnimation](https://github.com/otvv/fgui/wiki/UsesAnimation)
-* [Entries](https://github.com/otvv/fgui/wiki/Entries)
-* [GetColor](https://github.com/otvv/fgui/wiki/GetColor)
-* [GetIndex](https://github.com/otvv/fgui/wiki/GetIndex)
-* [GetKey](https://github.com/otvv/fgui/wiki/GetKey)
-* [GetState](https://github.com/otvv/fgui/wiki/GetState)
-* [GetStyle](https://github.com/otvv/fgui/wiki/GetStyle)
-* [GetValue](https://github.com/otvv/fgui/wiki/GetValue)
-* [OpenBrowser](https://github.com/otvv/fgui/wiki/OpenBrowser)
-* [SetColor](https://github.com/otvv/fgui/wiki/SetColor)
-* [SetIndex](https://github.com/otvv/fgui/wiki/SetIndex)
-* [SetKey](https://github.com/otvv/fgui/wiki/SetKey)
-* [SetState](https://github.com/otvv/fgui/wiki/SetState)
-* [SetStyle](https://github.com/otvv/fgui/wiki/SetStyle)
-* [SetValue](https://github.com/otvv/fgui/wiki/SetValue)
+
+<h4>CContainer:</h4>
+
+* [CContainer::AddWidget](https://github.com/otvv/fgui/wiki/AddWidget)
+* [CContainer::Arrange](https://github.com/otvv/fgui/wiki/Arrange)
+* [CContainer::GetCursor](https://github.com/otvv/fgui/wiki/GetCursor)
+* [CContainer::GetFocusedWidget](https://github.com/otvv/fgui/wiki/GetFocusedWidget)
+* [CContainer::GetScrollBarState](https://github.com/otvv/fgui/wiki/GetScrollBarState)
+* [CContainer::GetScrollOffset](https://github.com/otvv/fgui/wiki/GetScrollOffset)
+* [CContainer::GetScrollOffsetX](https://github.com/otvv/fgui/wiki/GetScrollOffsetX)
+* [CContainer::LoadFromFile](https://github.com/otvv/fgui/wiki/LoadFromFile)
+* [CContainer::Render](https://github.com/otvv/fgui/wiki/Render)
+* [CContainer::SaveToFile](https://github.com/otvv/fgui/wiki/SaveToFile)
+* [CContainer::SelectTab](https://github.com/otvv/fgui/wiki/SelectTab)
+* [CContainer::SetChildFlow](https://github.com/otvv/fgui/wiki/SetChildFlow)
+* [CContainer::SetCursor](https://github.com/otvv/fgui/wiki/SetCursor)
+* [CContainer::SetFocusedWidget](https://github.com/otvv/fgui/wiki/SetFocusedWidget)
+* [CContainer::SetScrollBarState](https://github.com/otvv/fgui/wiki/SetScrollBarState)
+
+<h4>CBuilder:</h4>
+
+* [Builder Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern)
+* [CBuilder::Animation](https://github.com/otvv/fgui/wiki/CBuilder-Animation)
+* [CBuilder::Callback](https://github.com/otvv/fgui/wiki/CBuilder-Callback)
+* [CBuilder::Color](https://github.com/otvv/fgui/wiki/CBuilder-Color)
+* [CBuilder::Entry](https://github.com/otvv/fgui/wiki/CBuilder-Entry)
+* [CBuilder::Flag](https://github.com/otvv/fgui/wiki/CBuilder-Flag)
+* [CBuilder::Flow](https://github.com/otvv/fgui/wiki/CBuilder-Flow)
+* [CBuilder::Font](https://github.com/otvv/fgui/wiki/CBuilder-Font)
+* [CBuilder::HREF](https://github.com/otvv/fgui/wiki/HREF)
+* [CBuilder::Index](https://github.com/otvv/fgui/wiki/CBuilder-Index)
+* [CBuilder::Key](https://github.com/otvv/fgui/wiki/CBuilder-Key)
+* [CBuilder::Length](https://github.com/otvv/fgui/wiki/CBuilder-Length)
+* [CBuilder::Medium](https://github.com/otvv/fgui/wiki/CBuilder-Medium)
+* [CBuilder::Position](https://github.com/otvv/fgui/wiki/CBuilder-Position)
+* [CBuilder::Prefix](https://github.com/otvv/fgui/wiki/CBuilder-Prefix)
+* [CBuilder::Range](https://github.com/otvv/fgui/wiki/CBuilder-Range)
+* [CBuilder::ScrollBar](https://github.com/otvv/fgui/wiki/CBuilder-ScrollBar)
+* [CBuilder::Size](https://github.com/otvv/fgui/wiki/CBuilder-Size)
+* [CBuilder::SpawnIn](https://github.com/otvv/fgui/wiki/SpawnIn)
+* [CBuilder::State](https://github.com/otvv/fgui/wiki/CBuilder-State)
+* [CBuilder::Style](https://github.com/otvv/fgui/wiki/CBuilder-Style)
+* [CBuilder::Tab](https://github.com/otvv/fgui/wiki/CBuilder-Tab)
+* [CBuilder::Tabs](https://github.com/otvv/fgui/wiki/Tabs)
+* [CBuilder::Text](https://github.com/otvv/fgui/wiki/CBuilder-Text)
+* [CBuilder::Title](https://github.com/otvv/fgui/wiki/CBuilder-Title)
+* [CBuilder::Tooltip](https://github.com/otvv/fgui/wiki/CBuilder-Tooltip)
+* [CBuilder::Value](https://github.com/otvv/fgui/wiki/CBuilder-Value)
+* [CBuilder::Widget](https://github.com/otvv/fgui/wiki/CBuilder-Widget)
+
+<h4>CColorPicker:</h4>
+
+* [CColorPicker::GetPixelation](https://github.com/otvv/fgui/wiki/GetPixelation)
+* [CColorPicker::SetPixelation](https://github.com/otvv/fgui/wiki/SetPixelation)
+
+<h4>CLabel:</h4>
+
+* [CLabel::AddLinkCallback](https://github.com/otvv/fgui/wiki/AddLinkCallback)
+* [CLabel::HasAction](https://github.com/otvv/fgui/wiki/HasAction)
+* [CLabel::OpenBrowser](https://github.com/otvv/fgui/wiki/OpenBrowser)
+
+<h4>CSlider:</h4>
+
+* [CSlider::SetPrefix](https://github.com/otvv/fgui/wiki/SetPrefix)
+* [CSlider::SetRange](https://github.com/otvv/fgui/wiki/SetRange)
+
+<h4>CTabPanel:</h4>
+
+* [CTabPanel::AddTab](https://github.com/otvv/fgui/wiki/AddTab)
+* [CTabPanel::Select](https://github.com/otvv/fgui/wiki/Select)
+* [CTabPanel::TabBounds](https://github.com/otvv/fgui/wiki/TabBounds)
+
+<h4>CTextBox:</h4>
+
+* [CTextBox::GetText](https://github.com/otvv/fgui/wiki/GetText)
+* [CTextBox::IsEditing](https://github.com/otvv/fgui/wiki/IsEditing)
+* [CTextBox::SetLength](https://github.com/otvv/fgui/wiki/SetLength)
+* [CTextBox::SetText](https://github.com/otvv/fgui/wiki/SetText)
 
 <h4>Animation:</h4>
 
