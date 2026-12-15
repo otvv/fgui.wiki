@@ -2,22 +2,17 @@
 
 <h4>What it does:</h4>
 
-This function returns the parent widget of another widget. In most cases will be either a Window Container or a GroupBox Container.
+Returns the direct parent widget.
+
+<h4>What it returns:</h4>
+
+Parent pointer or null.
 
 <h4>Widgets:</h4>
 
-List of widgets that are using this function:
-
-* `ComboBox`
-* `ColorPicker`
-* `Container`
-* `MultiBox`
-
-Widgets that can use this function:
-
-* All of them.
+Every widget.
 
 ***
 
 ### What's next?
-Next you will learn about the [GetWindowContainer](https://github.com/otvv/fgui/wiki/GetWindowContainer) function.
+Next you will learn about the [GetParentContainer](https://github.com/otvv/fgui/wiki/GetParentContainer) function.

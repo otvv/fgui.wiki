@@ -2,15 +2,17 @@
 
 <h4>What it does:</h4>
 
-This functions returns the current medium (Controller) of a widget.
+Returns the controller widget.
+
+<h4>What it returns:</h4>
+
+`std::shared_ptr<FGUI::CWidgets>`.
 
 <h4>Widgets:</h4>
 
-List of widgets that can use this function:
-
-* All of them.
+Every widget.
 
 ***
 
 ### What's next?
-Next you will learn about the [GetParentWidget](https://github.com/otvv/fgui/wiki/GetParentWidget) function.
+Next you will learn about the [GetType](https://github.com/otvv/fgui/wiki/GetType) function.

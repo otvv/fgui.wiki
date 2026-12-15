@@ -2,22 +2,17 @@
 
 <h4>What it does:</h4>
 
-This function returns the actual current position of the widget. 
-
+Returns screen-space position of the widget.
 
 <h4>What it returns:</h4>
 
-This function returns a `FGUI::POINT` instance. _(x, y)_
-
-_NOTE:_ This function is not meant to be used outside the library.
+`FGUI::POINT`.
 
 <h4>Widgets:</h4>
 
-List of widgets that are using this function:
-
-* All of them.
+Every widget.
 
 ***
 
 ### What's next?
-Next you will learn about the [GetSize](https://github.com/otvv/fgui/wiki/GetSize) function.
+Next you will learn about the [SetSize](https://github.com/otvv/fgui/wiki/SetSize) function.

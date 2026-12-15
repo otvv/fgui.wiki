@@ -1,33 +1,18 @@
-## CWidgets::GetText
+## Several widgets::GetText
 
 <h4>What it does:</h4>
 
-This functions returns the current typed text from a widget. 
+Reads text box contents.
 
 <h4>What it returns:</h4>
 
-This function returns a `std::string`.
-
-<h4>Usage:</h4>
-
-This function can be used to get the current text from a TextBox.
+`std::string`.
 
 <h4>Widgets:</h4>
 
-List of widgets that are using this function:
-
-* TextBox
-
-<h4>Example:</h4>
-
-Let's say I want to draw what I'm typing on the screen:
-
-```cpp
-// This will render a string on the screen with the text typed in the TextBox.
-FGUI::REBDER.Text(10, 10, myFont, TextBox->GetText())
-```
+`CTextBox`.
 
 ***
 
 ### What's next?
-Next you will learn about the [GetState](https://github.com/otvv/fgui/wiki/GetState) function.
+See the [Home](https://github.com/otvv/fgui/wiki/Home) page or the sidebar for more topics.

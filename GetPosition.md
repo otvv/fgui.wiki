@@ -2,29 +2,25 @@
 
 <h4>What it does:</h4>
 
-This function returns the current position of the widget inside the Container. 
+Returns the widget position relative to its parent container.
 
 <h4>What it returns:</h4>
 
-This function returns a `FGUI::POINT` instance. _(x, y)_
-
-_NOTE:_ This function doesn't return the widget absolute position (Container + Widget), but the widget initial position.
+`FGUI::POINT` with `m_iX` and `m_iY`.
 
 <h4>Widgets:</h4>
 
-List of widgets that are using this function:
+Every widget.
 
-* All of them.
+<h4>Builder:</h4>
+
+No builder alias. Set with `Position()`.
 
 <h4>Example:</h4>
 
-Let's say I want to add a second widget at the same `y` position of the first widget.
-
 ```cpp
-buildrPattern.Widget(SecondButton).Title("Click me!").Font("Tahoma", 12, true).Position(200, FirstButton->GetPosition().m_iY).SpawnIn(Container);
+auto pt = widget->GetPosition();
 ```
-
-This is just a example where this function might be useful. You don't need to use this to assemble your menu.
 
 ***
 

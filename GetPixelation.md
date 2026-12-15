@@ -1,20 +1,18 @@
-## CWidgets::GetPixelation
+## Several widgets::GetPixelation
 
 <h4>What it does:</h4>
 
-This functions returns the current pixelation of the color pallet inside the ColorPicker.
+Returns picker cell size.
 
 <h4>What it returns:</h4>
 
-This function returns an `int` value.
+`unsigned int`.
 
 <h4>Widgets:</h4>
 
-List of widgets that are using this function:
-
-* `ColorPicker`
+`CColorPicker`.
 
 ***
 
 ### What's next?
-Next you will learn about the [GetType](https://github.com/otvv/fgui/wiki/GetType) function.
+See the [Home](https://github.com/otvv/fgui/wiki/Home) page or the sidebar for more topics.

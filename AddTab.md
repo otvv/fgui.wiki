@@ -1,36 +1,22 @@
-## CTabPanel::AddTab
+## Several widgets::AddTab
 
 <h4>What it does:</h4>
 
-This function adds a new tab inside a Container.
+Adds a tab button.
 
 <h4>Parameters:</h4>
 
-This function takes a `std::string` as an argument. 
-The argument is: The name of the tab that you want to add into the Tab Panel.
+`std::string title`.
 
 <h4>Widgets:</h4>
 
-List of widgets that are using this function:
+`CTabPanel`.
 
-* `TabPanel`
+<h4>Builder:</h4>
 
-<h4>Setting up a Tab</h4>
-
-Here's how you can add a new tab into the Tab Panel:
-
-```cpp
-buildrPattern.Widget(TabPanel).Tab("Tab 1")
-.Tab("Tab 2")
-.Tab("Tab 3")
-.Tab("Tab 4")
-.Tab("Tab 5")
-.Font("Tahoma", 12, true).Position(..).Font(...).SpawnIn(Container);
-```
-
-After adding this into your menu, You should have a Tab Panel (widget) with 5 tab buttons.
+`Tab(title)` or `Tabs(vector)`.
 
 ***
 
 ### What's next?
-Next you will learn about the [AddWidget](https://github.com/otvv/fgui/wiki/AddWidget) function.
+See the [Home](https://github.com/otvv/fgui/wiki/Home) page or the sidebar for more topics.

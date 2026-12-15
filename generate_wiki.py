@@ -1,0 +1,858 @@
+#!/usr/bin/env python3
+"""Regenerate FGUI GitHub wiki from the current public API."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+W = "https://github.com/otvv/fgui/wiki"
+
+
+def L(name: str) -> str:
+    return f"[{name}]({W}/{name})"
+
+
+def fn(
+    cls: str,
+    name: str,
+    does: str,
+    *,
+    returns: str | None = None,
+    params: str | None = None,
+    widgets: str | None = None,
+    builder: str | None = None,
+    example: str | None = None,
+    next_name: str | None = None,
+    next_page: str | None = None,
+) -> str:
+    lines = [f"## {cls}::{name}", "", "<h4>What it does:</h4>", "", does, ""]
+    if params:
+        lines += ["<h4>Parameters:</h4>", "", params, ""]
+    if returns:
+        lines += ["<h4>What it returns:</h4>", "", returns, ""]
+    if widgets:
+        lines += ["<h4>Widgets:</h4>", "", widgets, ""]
+    if builder:
+        lines += ["<h4>Builder:</h4>", "", builder, ""]
+    if example:
+        lines += ["<h4>Example:</h4>", "", example, ""]
+    lines += ["***", ""]
+    if next_name and next_page:
+        lines += [f"### What's next?", f"Next you will learn about the {L(next_page)} {next_name}."]
+    else:
+        lines += ["### What's next?", f"See the {L('Home')} page or the sidebar for more topics."]
+    lines.append("")
+    return "\n".join(lines)
+
+
+def widget_page(
+    title: str,
+    intro: str,
+    how: str,
+    example: str,
+    usage: str | None = None,
+    next_page: str | None = None,
+) -> str:
+    lines = [
+        f"# {title}",
+        "",
+        "<h4>Introduction:</h4>",
+        "",
+        intro,
+        "",
+        "<h4>How it works:</h4>",
+        "",
+        how,
+        "",
+        "<h6>Example:</h6>",
+        "",
+        example,
+    ]
+    if usage:
+        lines += ["", "<h5>Usage:</h5>", "", usage]
+    lines += ["", "***", "", "### What's next?"]
+    if next_page:
+        lines.append(f"Next you will learn about the {L(next_page)} widget.")
+    lines.append("")
+    return "\n".join(lines)
+
+
+BUILDER_INTRO = f"""FGUI ships a fluent builder, {L('Builder-Pattern')}. Call `Widget()` first, chain setup calls, then `SpawnIn()` on a container.
+
+```cpp
+FGUI::CBuilder ui;
+ui.Widget(myWidget).Title("Example").Font("Tahoma", 12, true).SpawnIn(group, false);
+```"""
+
+CB = "std::make_shared"
+WIDGET_CHAIN = [
+    ("Button", "CheckBox"),
+    ("CheckBox", "ColorPicker"),
+    ("ColorPicker", "ComboBox"),
+    ("ComboBox", "Container"),
+    ("Container", "ItemSelector"),
+    ("ItemSelector", "KeyBinder"),
+    ("KeyBinder", "Label"),
+    ("Label", "ListBox"),
+    ("ListBox", "MultiBox"),
+    ("MultiBox", "Slider"),
+    ("Slider", "TabPanel"),
+    ("TabPanel", "TextBox"),
+    ("TextBox", "Home"),
+]
+
+WIDGET_PAGES: dict[str, str] = {}
+
+for i, (cur, nxt) in enumerate(WIDGET_CHAIN):
+    if cur == "Button":
+        WIDGET_PAGES[cur] = widget_page(
+            "Button",
+            "Buttons trigger a callback when clicked.",
+            "Attach a `std::function<void()>` with `AddCallback` or the builder `Callback()`.",
+            f"""```cpp
+std::shared_ptr<FGUI::CButton> apply = {CB}<FGUI::CButton>();
+
+void OnApply() {{ /* ... */ }}
+
+FGUI::CBuilder ui;
+ui.Widget(apply).Title("Apply").Font("Tahoma", 12, true).Callback(OnApply).SpawnIn(group, false);
+```""",
+            next_page=nxt,
+        )
+    elif cur == "CheckBox":
+        WIDGET_PAGES[cur] = widget_page(
+            "CheckBox",
+            "A checkbox is a boolean toggle.",
+            "Use `GetState()` while your game logic runs, or `SetState()` to change it from code.",
+            f"""```cpp
+std::shared_ptr<FGUI::CCheckBox> enabled = {CB}<FGUI::CCheckBox>();
+FGUI::CBuilder ui;
+ui.Widget(enabled).Title("Enabled").State(true).SpawnIn(group, false);
+```""",
+            "```cpp\nif (enabled->GetState()) { /* on */ }\n```",
+            next_page=nxt,
+        )
+    elif cur == "ColorPicker":
+        WIDGET_PAGES[cur] = widget_page(
+            "ColorPicker",
+            "HSB color picker with hex entry and swatch history.",
+            "The picked color is read with `GetColor()`. Lower `Pixelation()` keeps cells sharper.",
+            f"""```cpp
+std::shared_ptr<FGUI::CColorPicker> accent = {CB}<FGUI::CColorPicker>();
+FGUI::CBuilder ui;
+ui.Widget(accent).Title("Accent").Color(106, 160, 246).Pixelation(2).SpawnIn(group, false);
+FGUI::CONFIG.m_clrAccent = accent->GetColor();
+```""",
+            next_page=nxt,
+        )
+    elif cur == "ComboBox":
+        WIDGET_PAGES[cur] = widget_page(
+            "ComboBox",
+            "Dropdown list. Entries use `AddEntry` or builder `Entry()`.",
+            "The list scrolls when it overflows. `AddCallback` runs when the selection changes.",
+            f"""```cpp
+std::shared_ptr<FGUI::CComboBox> mode = {CB}<FGUI::CComboBox>();
+FGUI::CBuilder ui;
+ui.Widget(mode).Title("Mode").Size(240, 20).Entry("Solid").Entry("Glass").Index(0).SpawnIn(group, false);
+```""",
+            next_page=nxt,
+        )
+    elif cur == "Container":
+        WIDGET_PAGES[cur] = widget_page(
+            "Container",
+            "Containers are windows and group boxes. No parent means a top-level window. With a parent, the container is a group.",
+            "Call `Render()` on the root window each frame. Toggle visibility with `Key()` on the window and `GetState()` / `SetState()`.",
+            f"""```cpp
+std::shared_ptr<FGUI::CContainer> window = {CB}<FGUI::CContainer>();
+std::shared_ptr<FGUI::CContainer> general = {CB}<FGUI::CContainer>();
+FGUI::CBuilder ui;
+ui.Widget(window).Title("FGUI").Size(900, 560).Key(0x2D).State(true);
+ui.Widget(general).Title("General").SpawnIn(window, false);
+
+while (FGUI::RENDER.PumpMessages()) {{
+  FGUI::RENDER.BeginFrame(FGUI::CONFIG.m_clrBackground);
+  window->Render();
+  FGUI::RENDER.EndFrame();
+}}
+```""",
+            f"Auto placement stacks children. Group boxes tile and wrap. See {L('SetFlow')}, {L('Arrange')}, and {L('SpawnIn')}.",
+            next_page=nxt,
+        )
+    elif cur == "ItemSelector":
+        WIDGET_PAGES[cur] = widget_page(
+            "ItemSelector",
+            "Left and right arrows pick one entry from a list.",
+            "Entries are added like a combo box. The widget slides between items when animation is enabled.",
+            f"""```cpp
+std::shared_ptr<FGUI::CItemSelector> side = {CB}<FGUI::CItemSelector>();
+FGUI::CBuilder ui;
+ui.Widget(side).Title("Side").Entry("Left").Entry("Right").Index(0).SpawnIn(group, false);
+```""",
+            next_page=nxt,
+        )
+    elif cur == "KeyBinder":
+        WIDGET_PAGES[cur] = widget_page(
+            "KeyBinder",
+            "Captures a virtual-key for hold, click, or toggle styles.",
+            "Use `KEY_BINDER_STYLE` with the builder `Style()` call.",
+            f"""```cpp
+std::shared_ptr<FGUI::CKeyBinder> toggle = {CB}<FGUI::CKeyBinder>();
+FGUI::CBuilder ui;
+ui.Widget(toggle).Title("Toggle").Key(0x2D).Style(FGUI::KEY_BINDER_STYLE::TOGGLE).SpawnIn(group, false);
+```""",
+            next_page=nxt,
+        )
+    elif cur == "Label":
+        WIDGET_PAGES[cur] = widget_page(
+            "Label",
+            "Text label. Supports normal, colored, separator, and link styles.",
+            "Link labels use `HREF()` with a tab title (switches tabs) or an `https://` URL. `Medium()` can show a label only on one tab page.",
+            f"""```cpp
+std::shared_ptr<FGUI::CLabel> link = {CB}<FGUI::CLabel>();
+FGUI::CBuilder ui;
+ui.Widget(link).Title("Open site").Style(FGUI::LABEL_STYLE::LINK).HREF("https://example.com").SpawnIn(group, false);
+```""",
+            next_page=nxt,
+        )
+    elif cur == "ListBox":
+        WIDGET_PAGES[cur] = widget_page(
+            "ListBox",
+            "Scrollable list of entries with its own scrollbar.",
+            "`GetValue()` returns the custom value passed to `AddEntry`. `AddCallback` runs when the selection changes.",
+            f"""```cpp
+std::shared_ptr<FGUI::CListBox> players = {CB}<FGUI::CListBox>();
+FGUI::CBuilder ui;
+ui.Widget(players).Title("Players").Size(280, 120).Entry("alpha").Entry("bravo").Index(0).SpawnIn(group, false);
+```""",
+            next_page=nxt,
+        )
+    elif cur == "MultiBox":
+        WIDGET_PAGES[cur] = widget_page(
+            "MultiBox",
+            "Multi-select dropdown. Each entry is a checkbox inside the list.",
+            "Read flags with `GetValue(index)`. Toggle the dropdown with `GetState()` / `SetState()`.",
+            f"""```cpp
+std::shared_ptr<FGUI::CMultiBox> flags = {CB}<FGUI::CMultiBox>();
+FGUI::CBuilder ui;
+ui.Widget(flags).Title("Flags").Entry("Aim", true).Entry("Visuals").SpawnIn(group, false);
+```""",
+            next_page=nxt,
+        )
+    elif cur == "Slider":
+        WIDGET_PAGES[cur] = widget_page(
+            "Slider",
+            "Draggable float value between a min and max range.",
+            "Use `Prefix()` for units shown next to the value (`%`, `deg`, etc).",
+            f"""```cpp
+std::shared_ptr<FGUI::CSlider> amount = {CB}<FGUI::CSlider>();
+FGUI::CBuilder ui;
+ui.Widget(amount).Title("Amount").Range(0.f, 100.f).Value(35.f).Prefix("%").SpawnIn(group, false);
+```""",
+            next_page=nxt,
+        )
+    elif cur == "TabPanel":
+        WIDGET_PAGES[cur] = widget_page(
+            "TabPanel",
+            "Tab headers that control which child widgets are visible through `Medium()`.",
+            "Add tabs with `Tab()` or `AddTab()`. Children use `Medium(tabPanel, pageIndex)`.",
+            f"""```cpp
+std::shared_ptr<FGUI::CTabPanel> tabs = {CB}<FGUI::CTabPanel>();
+std::shared_ptr<FGUI::CListBox> list = {CB}<FGUI::CListBox>();
+FGUI::CBuilder ui;
+ui.Widget(tabs).Tab("Players").Tab("Labels").Index(0).SpawnIn(group, false);
+ui.Widget(list).Medium(tabs, 0).Entry("alpha").SpawnIn(group, false);
+```""",
+            next_page=nxt,
+        )
+    elif cur == "TextBox":
+        WIDGET_PAGES[cur] = widget_page(
+            "TextBox",
+            "Single-line text field with undo, clipboard shortcuts, and optional password or uppercase styles.",
+            "Limit length with `Length()`. Read the string with `GetText()`.",
+            f"""```cpp
+std::shared_ptr<FGUI::CTextBox> name = {CB}<FGUI::CTextBox>();
+FGUI::CBuilder ui;
+ui.Widget(name).Title("Name").Text("player").Length(24).SpawnIn(group, false);
+```""",
+            next_page=nxt,
+        )
+
+
+PAGES: dict[str, str] = dict(WIDGET_PAGES)
+
+# --- CWidgets base ---
+base_fns = [
+    ("SetPosition", "Stores the widget position in pixels inside its parent. Manual positions skip auto placement.", "Two `unsigned int` values: `x` and `y`.", None, "Every widget.", "`Position(x, y)` on the builder.", "```cpp\nwidget->SetPosition(10, 20);\n```"),
+    ("IsManualPosition", "Returns whether `SetPosition` or builder `Position()` was used.", None, "`true` when the widget keeps a manual position.", "Every widget.", None, None),
+    ("SetFlow", "Sets how this widget flows when auto placement runs inside a horizontal container.", "`FGUI::LAYOUT_FLOW` value.", None, "Every widget.", "`Flow(flow)` on non-container widgets.", None),
+    ("GetFlow", "Returns the flow direction for this widget.", None, "`FGUI::LAYOUT_FLOW`.", "Every widget.", None, None),
+    ("HasFlow", "Returns whether `SetFlow` was called.", None, "`true` when flow was set.", "Every widget.", None, None),
+    ("GetPosition", "Returns the widget position relative to its parent container.", None, "`FGUI::POINT` with `m_iX` and `m_iY`.", "Every widget.", "No builder alias. Set with `Position()`.", "```cpp\nauto pt = widget->GetPosition();\n```"),
+    ("GetAbsolutePosition", "Returns screen-space position of the widget.", None, "`FGUI::POINT`.", "Every widget.", None, None),
+    ("SetSize", "Sets width and height in pixels.", "Two overloads: `(width, height)` or `FGUI::DIMENSION`.", None, "Every widget.", "`Size(width, height)`.", None),
+    ("GetSize", "Returns the widget size.", None, "`FGUI::DIMENSION` with `m_iWidth` and `m_iHeight`.", "Every widget.", None, None),
+    ("HasSize", "Returns whether an explicit size was set.", None, "`true` when `SetSize` ran.", "Every widget.", None, None),
+    ("PreferredSize", "Returns the size from the constructor or from `SetSize`.", None, "`FGUI::DIMENSION`.", "Every widget.", None, None),
+    ("SetAnimationType", "Chooses fade, scroll, slide, or none for this widget.", "`FGUI::ANIMATION` flags combined with `|`.", None, "Widgets that support the chosen type.", "`Animation(type, ms, ease)`.", None),
+    ("SetAnimationSpeed", "Global animation duration in milliseconds.", "`int milliseconds`.", "Static. Affects the next `Animation()` call.", "All widgets.", "Second argument of `Animation()`.", None),
+    ("SetAnimationEase", "Turns eased scrolling and sliding on or off.", "`bool enabled`.", "Static.", "All widgets.", "Third argument of `Animation()`.", None),
+    ("UsesAnimation", "Checks whether this widget runs a given animation flag.", "`FGUI::ANIMATION type`.", "`true` when supported and enabled.", "Every widget.", None, None),
+    ("SetAnimationSupport", "Marks which animation types a custom widget allows.", "`FGUI::ANIMATION` mask.", None, "Custom widgets.", None, None),
+    ("SetTitle", "Sets the widget label shown in chrome.", "`std::string title`.", None, "Every widget.", "`Title(title)`.", None),
+    ("GetTitle", "Returns the title string.", None, "`std::string`.", "Every widget.", None, None),
+    ("SetTooltip", "Sets hover tooltip text.", "`std::string tooltip`.", None, "Every widget.", "`Tooltip(text)`.", None),
+    ("GetTooltip", "Returns tooltip text.", None, "`std::string`.", "Every widget.", None, None),
+    ("SetFlags", "Replaces widget flags (`WIDGET_FLAG`).", "`int flags`.", None, "Every widget.", "`Flag(flag)`.", None),
+    ("GetFlags", "Tests a single flag.", "`FGUI::WIDGET_FLAG`.", "`true` when present.", "Every widget.", None, None),
+    ("IsUnlocked", "Returns whether the widget is allowed to draw and receive input.", None, "`true` when unlocked.", "Every widget.", None, None),
+    ("SetMedium", "Hooks this widget to a controller (tab panel, combo index, etc).", "Controller widget pointer and `int page`.", None, "Every widget.", "`Medium(medium, page)`.", None),
+    ("GetMedium", "Returns the controller widget.", None, "`std::shared_ptr<FGUI::CWidgets>`.", "Every widget.", None, None),
+    ("GetType", "Returns the `WIDGET_TYPE` value.", None, "`int`.", "Every widget.", None, None),
+    ("SetFont", "Creates or assigns the widget font.", "Family string, size, flags, bold — or a `WIDGET_FONT` struct.", None, "Every widget.", "`Font(...)`.", None),
+    ("GetFont", "Returns the font handle used for drawing.", None, "`FGUI::FONT`.", "Every widget.", None, None),
+    ("GetWindowContainer", "Walks parents until it finds the root window container.", None, "Window container pointer.", "Every widget.", None, None),
+    ("SetParentWidget", "Sets the parent link. Usually done by `AddWidget`.", "Parent widget pointer.", None, "Every widget.", None, None),
+    ("GetParentWidget", "Returns the direct parent widget.", None, "Parent pointer or null.", "Every widget.", None, None),
+    ("GetParentContainer", "Returns the parent when it is a `CContainer`.", None, "`std::shared_ptr<CContainer>` or null.", "Every widget.", None, None),
+    ("InteractiveArea", "Screen rectangle that blocks clicks through focused widgets.", None, "`FGUI::AREA`.", "Widgets with popups (`CColorPicker`, etc).", None, None),
+    ("Place", "Writes position during auto layout without marking manual placement.", "`int x`, `int y`.", None, "Used internally; custom layout code.", None, None),
+    ("Resize", "Writes size during auto layout.", "Width and height.", None, "Used internally.", None, None),
+]
+
+for i, tup in enumerate(base_fns):
+    name = tup[0]
+    nxt = base_fns[i + 1][0] if i + 1 < len(base_fns) else "Render"
+    PAGES[name] = fn("CWidgets", name, tup[1], params=tup[2], returns=tup[3], widgets=tup[4], builder=tup[5], example=tup[6], next_name="function", next_page=nxt)
+
+# Container methods
+container_fns = [
+    ("Render", "Draws the container, runs input, and renders children.", None, None, "`CContainer` windows and groups.", None, "```cpp\nwindow->Render();\n```"),
+    ("SaveToFile", "Writes widget state to a JSON file.", "`std::string file` path.", None, "Root containers.", None, "```cpp\nwindow->SaveToFile(\"menu.json\");\n```"),
+    ("LoadFromFile", "Loads widget state from JSON.", "File path.", None, "Root containers.", None, None),
+    ("SetState", "Opens or closes a window container.", "`bool state`.", None, "Window `CContainer`. Also checkboxes, combo/multi dropdowns.", "`State(bool)`.", None),
+    ("GetState", "Returns open/checked/dropdown state depending on widget type.", None, "`bool`.", "Window, `CCheckBox`, `CComboBox`, `CMultiBox`.", None, None),
+    ("SetScrollBarState", "Enables vertical scrolling inside a group.", "`bool`.", None, "`CContainer` groups.", "`ScrollBar(bool)`.", None),
+    ("GetScrollBarState", "Returns whether the group scrollbar is enabled.", None, "`bool`.", "`CContainer`.", None, None),
+    ("GetScrollOffset", "Vertical scroll offset in pixels.", None, "`int`.", "`CContainer`.", None, None),
+    ("GetScrollOffsetX", "Horizontal scroll offset in pixels.", None, "`int`.", "`CContainer`.", None, None),
+    ("SetFocusedWidget", "Focuses a child widget.", "Widget pointer.", None, "`CContainer`.", None, None),
+    ("GetFocusedWidget", "Returns the focused child.", None, "Widget pointer.", "`CContainer`.", None, None),
+    ("AddCallback", "Runs a function while a window container stays open.", "`std::function<void()>`.", None, "Window `CContainer`, `CButton`, `CCheckBox`, `CComboBox`, `CListBox`, `CLabel`.", "`Callback(fn)`.", None),
+    ("SetKey", "Toggle key for the root window.", "Virtual-key `unsigned int`.", None, "Window `CContainer`, `CKeyBinder`.", "`Key(vk)`.", None),
+    ("GetKey", "Reads the bound virtual-key.", None, "`unsigned int` on windows. `CKeyBinder` uses a different getter signature.", "Window, `CKeyBinder`.", "`Key(vk)`.", None),
+    ("AddWidget", "Adds a child widget to the container.", "Widget pointer and `bool padding`.", None, "`CContainer`.", "`SpawnIn(container, padding)`.", None),
+    ("SetChildFlow", "Default flow for children without their own `SetFlow`.", "`FGUI::LAYOUT_FLOW`.", None, "`CContainer`.", "`Flow(flow)` on containers.", None),
+    ("Arrange", "Runs auto placement for children without manual positions.", None, None, "`CContainer`.", None, None),
+    ("SetCursor", "Forces a container cursor style.", "`FGUI::CURSOR_STYLE`.", None, "`CContainer`.", None, None),
+    ("GetCursor", "Cursor chosen after hover tests.", None, "`FGUI::CURSOR_STYLE`.", "`CContainer`.", None, None),
+    ("SelectTab", "Selects a tab by title in this container subtree.", "Tab title string.", "`true` when found.", "`CContainer` windows.", None, "```cpp\nwindow->SelectTab(\"Players\");\n```"),
+]
+SHARED_MULTI = {"AddCallback", "SetState", "GetState", "SetKey", "GetKey"}
+for i, tup in enumerate(container_fns):
+    name = tup[0]
+    nxt = container_fns[i + 1][0] if i + 1 < len(container_fns) else "AddEntry"
+    cls = "Several widgets" if name in SHARED_MULTI else "CContainer"
+    PAGES[name] = fn(
+        cls,
+        name,
+        tup[1],
+        params=tup[2],
+        returns=tup[3],
+        widgets=tup[4],
+        builder=tup[5],
+        example=tup[6],
+        next_name="function",
+        next_page=nxt,
+    )
+
+# Shared widget methods
+shared = [
+    ("AddEntry", "Adds a row to list-style widgets.", "`std::string name`, optional `unsigned int` or `bool` value.", None, "`CComboBox`, `CMultiBox`, `CListBox`, `CItemSelector`. `CTabPanel` uses `AddTab` instead.", "`Entry(title, value)` or `Entries(vector)`.", None),
+    ("AddTab", "Adds a tab button.", "`std::string title`.", None, "`CTabPanel`.", "`Tab(title)` or `Tabs(vector)`.", None),
+    ("SetIndex", "Selects an entry by index.", "`std::size_t index`.", None, "`CComboBox`, `CListBox`, `CTabPanel`, `CItemSelector`.", "`Index(i)`.", None),
+    ("GetIndex", "Returns the selected index.", None, "`std::size_t`.", "Same as `SetIndex`.", None, None),
+    ("SetValue", "Sets slider value or per-entry payload.", "Depends on widget.", None, "`CSlider`, `CComboBox`, `CItemSelector`, `CMultiBox`.", "`Value(float)` on sliders.", None),
+    ("GetValue", "Reads slider value or entry payload.", None, "Type depends on widget.", "`CSlider`, `CListBox`, `CComboBox`, `CMultiBox`, `CItemSelector`.", None, None),
+    ("SetColor", "Sets label or picker color.", "`FGUI::COLOR` or RGBA bytes.", None, "`CLabel`, `CColorPicker`.", "`Color(...)`.", None),
+    ("GetColor", "Returns widget color.", None, "`FGUI::COLOR`.", "`CLabel`, `CColorPicker`.", None, None),
+    ("SetPixelation", "Color picker cell size.", "`unsigned int`.", None, "`CColorPicker`.", "`Pixelation(n)`.", None),
+    ("GetPixelation", "Returns picker cell size.", None, "`unsigned int`.", "`CColorPicker`.", None, None),
+    ("SetText", "Sets text box contents.", "`std::string`.", None, "`CTextBox`. Labels use `SetTitle` / builder `Text()`.", "`Text(string)`.", None),
+    ("GetText", "Reads text box contents.", None, "`std::string`.", "`CTextBox`.", None, None),
+    ("SetLength", "Maximum text box length.", "`unsigned int`.", None, "`CTextBox`.", "`Length(n)`.", None),
+    ("SetStyle", "Widget-specific style enum.", "Label, text box, tab, or key binder style.", None, "Those widget types.", "`Style(enum)`.", None),
+    ("GetStyle", "Reads style as `int`.", None, "`int`.", "`CLabel`, `CTabPanel`.", None, None),
+    ("SetRange", "Slider min and max.", "Two `float` values.", None, "`CSlider`.", "`Range(min, max)`.", None),
+    ("SetPrefix", "Suffix shown beside slider value.", "`std::string`.", None, "`CSlider`.", "`Prefix(text)`.", None),
+    ("AddLinkCallback", "Sets link target for `LABEL_STYLE::LINK`.", "Tab title or URL.", None, "`CLabel`.", "`HREF(target)`.", None),
+    ("HasAction", "Whether the label runs a callback or link.", None, "`bool`.", "`CLabel`.", None, None),
+    ("IsEditing", "Whether a text box has focus for typing.", None, "`bool`.", "`CTextBox`.", None, None),
+    ("Select", "Selects a tab on a panel by title.", "Tab title.", "`true` when found.", "`CTabPanel`.", None, None),
+    ("TabBounds", "Returns the screen rectangle of a tab button.", "Tab index.", "`FGUI::AREA`.", "`CTabPanel`.", None, None),
+    ("OpenBrowser", "Opens a URL with the shell.", "URL string.", None, "Global helper declared with labels.", None, None),
+]
+for name, *rest in shared:
+    PAGES[name] = fn("Several widgets", name, rest[0], params=rest[1], returns=rest[2], widgets=rest[3], builder=rest[4], example=rest[5])
+
+BUILDER_METHODS = [
+    ("Widget", "Selects the widget that the next chained calls configure.", "`std::shared_ptr<CWidgets>` — must be constructed first.", None, "Start of every chain.", None, None),
+    ("Title", "Calls `SetTitle` on the queued widget.", "`std::string`.", None, "All widgets.", None, None),
+    ("Position", "Calls `SetPosition`.", "x, y in pixels.", None, "All widgets.", None, None),
+    ("Size", "Calls `SetSize`.", "width, height.", None, "All widgets.", None, None),
+    ("Font", "Calls `SetFont`.", "family, size, bold, flags — or `WIDGET_FONT`.", None, "All widgets.", None, None),
+    ("Tooltip", "Calls `SetTooltip`.", "`std::string`.", None, "All widgets.", None, None),
+    ("Flag", "Calls `SetFlags` with one `WIDGET_FLAG`.", "Flag enum.", None, "All widgets.", None, None),
+    ("Flow", "Calls `SetChildFlow` on containers or `SetFlow` on widgets.", "`LAYOUT_FLOW`.", None, "Containers and widgets.", None, None),
+    ("ScrollBar", "Calls `SetScrollBarState` on group containers.", "`bool`.", None, "Group `CContainer`.", None, None),
+    ("Medium", "Calls `SetMedium`.", "Controller widget and page index.", None, "All widgets.", None, None),
+    ("Color", "Sets color on labels and pickers.", "RGBA or `FGUI::COLOR`.", None, "`CLabel`, `CColorPicker`.", None, None),
+    ("Key", "Sets window toggle key or key binder key.", "Virtual-key.", None, "Window, `CKeyBinder`.", None, None),
+    ("Text", "Sets text box text or label title.", "`std::string`.", None, "`CTextBox`, `CLabel`.", None, None),
+    ("Index", "Selects list/tab/combo index.", "`std::size_t`.", None, "List widgets.", None, None),
+    ("Value", "Sets slider value.", "`float`.", None, "`CSlider`.", None, None),
+    ("Prefix", "Sets slider suffix.", "`std::string`.", None, "`CSlider`.", None, None),
+    ("State", "Sets open/checked/dropdown state.", "`bool`.", None, "Window, checkbox, combo, multibox.", None, None),
+    ("Style", "Sets widget-specific style enum.", "Label, text box, tab, or binder style.", None, "Those types.", None, None),
+    ("Callback", "Registers `AddCallback` where supported.", "`std::function<void()>`", None, "Button, checkbox, combo, list, label, window.", None, None),
+    ("Range", "Sets slider min/max.", "Two floats.", None, "`CSlider`.", None, None),
+    ("Length", "Sets text box limit.", "`unsigned int`.", None, "`CTextBox`.", None, None),
+    ("Tab", "Adds one tab.", "Title string.", None, "`CTabPanel`.", None, None),
+    ("Entry", "Adds one list entry.", "Title and optional value.", None, "List-style widgets.", None, None),
+]
+for name, *rest in BUILDER_METHODS:
+    page = f"CBuilder-{name}"
+    PAGES[page] = fn("CBuilder", name, rest[0], params=rest[1], returns=rest[2], widgets=rest[3], builder=rest[4], example=rest[5])
+
+# Builder-only pages
+builder_only = [
+    ("SpawnIn", "Adds the current widget to a container.", "`std::shared_ptr<CContainer>` and optional `bool padding` (default `true`).", None, "End of every builder chain.", None, "```cpp\nui.Widget(box).Title(\"General\").SpawnIn(window, false);\n```"),
+    ("Animation", "Sets animation type, duration, and easing for the queued widget.", "See `CWidgets::SetAnimationType`.", None, "Optional on any widget.", "Calls `SetAnimationSpeed`, `SetAnimationEase`, and `SetAnimationType`.", "```cpp\nui.Widget(group).Animation(FGUI::ANIMATION::SLIDE).SpawnIn(window, false);\n```"),
+    ("HREF", "Link label destination.", "Tab name or `https://` URL.", None, "`CLabel` only.", None, None),
+    ("Entries", "Adds many strings at once.", "`std::vector<std::string>`.", None, "List-style widgets.", None, None),
+    ("Tabs", "Adds many tab titles.", "String vector.", None, "`CTabPanel`.", None, None),
+]
+for name, *rest in builder_only:
+    PAGES[name] = fn("CBuilder", name, rest[0], params=rest[1], returns=rest[2], widgets=rest[3], builder=rest[4], example=rest[5])
+
+# Virtual overrides (protected methods on CWidgets)
+for display, does in [
+    ("Geometry", "Draw the widget. Override in custom widgets."),
+    ("Update", "Per-frame logic before input."),
+    ("Input", "Handle mouse and keyboard inside the widget."),
+    ("Save", "Write JSON state for config save."),
+    ("Load", "Read JSON state for config load."),
+    ("Tooltip", "Draw tooltip when hovered."),
+]:
+    PAGES[display] = fn(
+        "CWidgets",
+        display,
+        does + " Called by the library; do not call from game code.",
+        widgets="Custom widgets that inherit `CWidgets`.",
+    )
+
+RENDER_FNS = [
+    ("Initialize", "Creates the device and swap chain, or attaches to an existing `HWND`.", "Two overloads: `HWND` or `(width, height, title)`.", "`bool` success.", None, None),
+    ("Shutdown", "Tears down D3D12 and the window.", None, None, None, None),
+    ("Resize", "Resizes the swap chain backing buffers.", "Width and height in pixels.", None, None, None),
+    ("PumpMessages", "Runs the Win32 message loop for the FGUI window.", None, "`false` when the window closes.", None, None),
+    ("BeginFrame", "Captures backdrop for blur and clears the render target.", "Optional clear `FGUI::COLOR`.", None, None, None),
+    ("EndFrame", "Presents the frame.", None, None, None, None),
+    ("PushClip", "Pushes a rectangular clip rect.", "x, y, width, height.", None, None, None),
+    ("PopClip", "Restores the previous clip rect.", None, None, None, None),
+    ("Window", "Returns the `HWND` owned or attached by the renderer.", None, "`HWND`.", None, None),
+    ("SetBackdrop", "Window sampled by `BlurredRectangle`.", "Target `HWND`.", None, None, None),
+    ("CreateFont", "Registers a font for `Text()`.", "Family, size, flags, bold.", None, None, None),
+    ("BoldFont", "Derives a bold variant from a font handle.", None, "`FGUI::FONT`.", None, None),
+    ("GetScreenSize", "Client size of the render target.", None, "`FGUI::DIMENSION`.", None, None),
+    ("GetTextSize", "Pixel size of a string.", "Font handle and text.", "`FGUI::DIMENSION`.", None, None),
+    ("Rectangle", "Filled axis-aligned rectangle.", "Position, size, color.", None, None, None),
+    ("Outline", "1px rectangle border.", None, None, None, None),
+    ("Gradient", "Two-color gradient fill.", "Colors and horizontal flag.", None, None, None),
+    ("RoundedRectangle", "Rounded or square panel fill.", "Radius, optional glass and corner flags.", None, None, None),
+    ("RoundedBlurredRectangle", "Frosted rounded panel.", None, None, None, None),
+    ("BlurredRectangle", "Square frosted panel.", None, None, None, None),
+    ("RoundedGradient", "Rounded gradient fill.", None, None, None, None),
+    ("Line", "Single line segment.", None, None, None, None),
+    ("Text", "Draws text with a font handle.", None, None, None, None),
+]
+def _tup7(tup: tuple) -> tuple:
+    return (*tup, *[None] * (7 - len(tup)))[:7]
+
+
+for i, tup in enumerate(RENDER_FNS):
+    name, does, params, returns, widgets, builder, example = _tup7(tup)
+    nxt = f"CRenderer-{RENDER_FNS[i + 1][0]}" if i + 1 < len(RENDER_FNS) else "CInput-Attach"
+    page = f"CRenderer-{name}"
+    PAGES[page] = fn("CRenderer", name, does, params=params, returns=returns, widgets=widgets, builder=builder, example=example, next_name="function", next_page=nxt)
+
+INPUT_FNS = [
+    ("Attach", "Binds input sampling to a window.", "`HWND`.", None, None, None),
+    ("PullInput", "Samples keyboard, mouse, and wheel for the frame.", None, None, None, None),
+    ("IsKeyHeld", "Key down this frame.", "Virtual-key code.", "`bool`.", None, None),
+    ("IsKeyPressed", "Key edge pressed.", "Virtual-key code.", "`bool`.", None, None),
+    ("IsKeyReleased", "Key edge released.", "Virtual-key code.", "`bool`.", None, None),
+    ("GetCursorPos", "Client cursor position.", None, "`FGUI::POINT`.", None, None),
+    ("GetCursorPosDelta", "Movement since last `PullInput`.", None, "`FGUI::POINT`.", None, None),
+    ("IsCursorInArea", "Hit-tests a rectangle.", "`FGUI::AREA`.", "`bool`.", None, None),
+    ("AddWheel", "Accumulates wheel delta (hook path).", "Signed delta.", None, None, None),
+    ("GetWheelDelta", "Peek wheel notches.", None, "`int`.", None, None),
+    ("ConsumeWheel", "Returns wheel notches and clears them.", None, "`int`.", None, None),
+]
+for i, tup in enumerate(INPUT_FNS):
+    name, does, params, returns, widgets, builder, example = _tup7(tup)
+    nxt = f"CInput-{INPUT_FNS[i + 1][0]}" if i + 1 < len(INPUT_FNS) else "COverlay-Hijack"
+    page = f"CInput-{name}"
+    PAGES[page] = fn("CInput", name, does, params=params, returns=returns, widgets=widgets, builder=builder, example=example, next_name="function", next_page=nxt)
+
+OVERLAY_FNS = [
+    ("Hijack", "Finds or takes a target window and creates the overlay.", "HWND, title string, pid, or process name overloads.", "`bool` success.", None, None),
+    ("Follow", "Matches overlay size and position to the target.", None, "`false` when the target is gone.", None, None),
+    ("Release", "Destroys the overlay window.", None, None, None, None),
+    ("GetTarget", "Returns the hijacked `HWND`.", None, "`HWND`.", None, None),
+    ("GetWindow", "Returns the overlay `HWND`.", None, "`HWND`.", None, None),
+]
+for i, tup in enumerate(OVERLAY_FNS):
+    name, does, params, returns, widgets, builder, example = _tup7(tup)
+    nxt = f"COverlay-{OVERLAY_FNS[i + 1][0]}" if i + 1 < len(OVERLAY_FNS) else "Home"
+    page = f"COverlay-{name}"
+    PAGES[page] = fn("COverlay", name, does, params=params, returns=returns, widgets=widgets, builder=builder, example=example, next_name="page", next_page=nxt)
+
+# System pages
+PAGES["Home"] = f"""<p align="center">
+  <img width="178" src="https://github.com/otvv/fgui/blob/fgui-reborn/resources/repo/fgui_logo.png" alt="logo">
+</p>
+
+Welcome to the **FGUI** wiki (v0.3.x).
+
+This library ships a Direct3D 12 renderer, Win32 input, optional overlay hijack, backdrop blur, JSON save/load, and auto widget placement.
+
+<h4>Start here</h4>
+
+* {L('First-Steps')} — CMake, `FGUI_IMPLEMENTATION`, demo loop
+* {L('Builder-Pattern')} — fluent widget setup
+* {L('Color-Scheme')} — `FGUI::CONFIG` colors
+* {L('Renderer')} — `FGUI::RENDER`
+* {L('Win32-Input')} — `FGUI::INPUT`
+* {L('Overlay')} — external `FGUI::OVERLAY`
+
+<h4>Widgets</h4>
+
+See the sidebar for Button, CheckBox, ColorPicker, ComboBox, Container, ItemSelector, KeyBinder, Label, ListBox, MultiBox, Slider, TabPanel, and TextBox.
+
+<h4>Notes</h4>
+
+* Virtual-key codes are Windows VK values (`0x2D` is Insert).
+* Group boxes are `CContainer` widgets spawned inside a window.
+* Leave out `Position()` to let FGUI stack or tile children automatically.
+"""
+
+PAGES["First-Steps"] = f"""# First Steps
+
+<h4>To start using FGUI:</h4>
+
+1. Clone the repository: `https://github.com/otvv/fgui.git` (branch `fgui-reborn`).
+2. Build with CMake (C++17, Windows SDK, D3D12):
+
+```text
+cmake -S . -B build
+cmake --build build --config Release
+```
+
+3. Add the `FGUI` folder to your project.
+4. Define `FGUI_IMPLEMENTATION` once, then include the header:
+
+```cpp
+#define FGUI_IMPLEMENTATION
+#include <FGUI/FGUI.hpp>
+```
+
+5. Create a window container and render each frame:
+
+```cpp
+auto window = std::make_shared<FGUI::CContainer>();
+FGUI::CBuilder ui;
+ui.Widget(window).Title("Menu").Size(640, 480).Key(0x2D).State(true);
+
+if (!FGUI::RENDER.Initialize(960, 640, L"FGUI"))
+  return 1;
+
+while (FGUI::RENDER.PumpMessages())
+{{
+  FGUI::RENDER.BeginFrame(FGUI::CONFIG.m_clrBackground);
+  window->Render();
+  FGUI::RENDER.EndFrame();
+}}
+
+FGUI::RENDER.Shutdown();
+```
+
+Run `build/fgui_demo.exe` (or `build/Release/fgui_demo.exe`) to preview the stock menu.
+
+***
+
+### What's next?
+Read the {L('Builder-Pattern')} page, then walk through the widgets in the sidebar.
+"""
+
+PAGES["Builder-Pattern"] = f"""# Builder Pattern
+
+<h4>Introduction:</h4>
+
+`FGUI::CBuilder` chains setup calls. Pick a widget with `Widget()`, configure it, then `SpawnIn()` on a container.
+
+<h4>Functions:</h4>
+
+* `Widget`, `Title`, `Position`, `Size`, `Font`, `Tooltip`, `Flag`, `Flow`, `ScrollBar`, `Medium`, `Animation`
+* `Color`, `Pixelation`, `Key`, `Text`, `Index`, `Value`, `Prefix`, `State`, `Range`, `Length`
+* `Entry`, `Entries`, `Tab`, `Tabs`, `Style`, `Callback`, `HREF`
+* `SpawnIn`
+
+Each name above has a wiki page under **Functions** in the sidebar.
+
+<h4>Example:</h4>
+
+```cpp
+FGUI::CBuilder ui;
+ui.Widget(check).Title("Team check").State(true).SpawnIn(group, false);
+ui.Widget(slider).Title("FOV").Range(0.f, 180.f).Value(90.f).Prefix("deg").SpawnIn(group, false);
+```
+
+***
+
+### What's next?
+Continue with the {L('Button')} widget.
+"""
+
+PAGES["Color-Scheme"] = f"""# Color Scheme
+
+<h4>Introduction:</h4>
+
+Colors live in `FGUI/config.hpp` as public fields on `FGUI::CConfig`. The global `FGUI::CONFIG` object is editable at runtime.
+
+<h4>Fields:</h4>
+
+* `m_clrAccent` — highlights, thumbs, selections
+* `m_clrBackground` — `BeginFrame` clear color
+* `m_clrWindow`, `m_clrGroup` — frosted panels (alpha controls blur strength)
+* `m_clrSurface`, `m_clrField`, `m_clrButton`, `m_clrButtonHovered`
+* `m_clrBorder`, `m_clrHairline`, `m_clrText`, `m_clrTextMuted`, `m_clrTrack`, `m_clrOverlay`
+
+<h4>Example:</h4>
+
+```cpp
+FGUI::CONFIG.m_clrAccent = {{106, 160, 246}};
+FGUI::CONFIG.m_clrWindow = {{35, 35, 35}};
+FGUI::RENDER.BeginFrame(FGUI::CONFIG.m_clrBackground);
+```
+
+You do not need a custom `theme.hpp` for normal projects.
+
+***
+
+### What's next?
+See {L('Renderer')}.
+"""
+
+PAGES["Renderer"] = f"""# Renderer
+
+<h4>Introduction:</h4>
+
+`FGUI::RENDER` is a `FGUI::CRenderer` instance. It owns the swap chain when you call `Initialize(width, height, title)` or attaches to your `HWND`.
+
+<h4>Lifecycle</h4>
+
+* `Initialize(HWND)` / `Initialize(int, int, const wchar_t*)`
+* `Shutdown()`, `Resize`, `PumpMessages`, `BeginFrame`, `EndFrame`
+* `Window()`, `SetBackdrop(HWND)` for blur sampling
+* `PushClip` / `PopClip`
+
+<h4>Drawing</h4>
+
+* `Rectangle`, `Outline`, `Gradient`, `Line`, `Text`
+* `RoundedRectangle`, `RoundedGradient`
+* `BlurredRectangle`, `RoundedBlurredRectangle`
+* `CreateFont`, `BoldFont`, `GetTextSize`, `GetScreenSize`
+
+Custom drawing should stay inside widget `Geometry()` overrides.
+
+***
+
+### What's next?
+See {L('Win32-Input')}.
+"""
+
+PAGES["Win32-Input"] = f"""# Win32 Input
+
+<h4>Introduction:</h4>
+
+`FGUI::INPUT` samples keyboard and mouse once per frame via `PullInput()`.
+
+<h4>Functions:</h4>
+
+* `Attach(HWND)`
+* `PullInput()`
+* `IsKeyHeld`, `IsKeyPressed`, `IsKeyReleased`
+* `GetCursorPos`, `GetCursorPosDelta`, `IsCursorInArea`
+* `AddWheel`, `GetWheelDelta`, `ConsumeWheel`
+
+Call `PullInput()` before `CContainer::Render()`. Forward `WM_MOUSEWHEEL` into `AddWheel` when you hook an external game window.
+
+***
+
+### What's next?
+See {L('Overlay')}.
+"""
+
+PAGES["Overlay"] = f"""# Overlay
+
+<h4>Introduction:</h4>
+
+`FGUI::OVERLAY` builds a topmost popup over another window. Use it when you cannot hook the game's Present.
+
+<h4>Functions:</h4>
+
+* `Hijack(HWND)`, `Hijack(std::string title)`, `HijackProcess(pid)`, `HijackProcess("game.exe")`
+* `Follow()` each frame
+* `Release()`, `GetTarget()`, `GetWindow()`
+
+Pair with `RENDER.SetBackdrop(target)` so blur matches the hijacked window.
+
+```cpp
+FGUI::OVERLAY.Hijack("Game Title");
+while (FGUI::RENDER.PumpMessages() && FGUI::OVERLAY.Follow())
+{{
+  FGUI::RENDER.BeginFrame(FGUI::CONFIG.m_clrBackground);
+  window->Render();
+  FGUI::RENDER.EndFrame();
+}}
+FGUI::OVERLAY.Release();
+```
+
+***
+
+### What's next?
+Return to {L('Home')}.
+"""
+
+PAGES["Definitions"] = f"""# Definitions
+
+<h4>Structs:</h4>
+
+* `FGUI::POINT` — `m_iX`, `m_iY`
+* `FGUI::DIMENSION` — `m_iWidth`, `m_iHeight`
+* `FGUI::AREA` — `m_iLeft`, `m_iTop`, `m_iRight`, `m_iBottom`
+* `FGUI::COLOR` — `m_ucRed`, `m_ucGreen`, `m_ucBlue`, `m_ucAlpha`
+* `FGUI::RANGE` — `m_flMin`, `m_flMax`
+
+<h4>Enums:</h4>
+
+* `WIDGET_TYPE`, `WIDGET_FLAG`, `WIDGET_STATUS`
+* `LAYOUT_FLOW` — vertical stack vs horizontal wrap
+* `ANIMATION` — `FADE`, `SCROLL`, `SLIDE`, combinable with `|`
+* `LABEL_STYLE`, `TEXTBOX_STYLE`, `TAB_STYLE`, `KEY_BINDER_STYLE`
+
+Headers live in `FGUI/internal/definitions.hpp`.
+
+***
+
+### What's next?
+See {L('First-Steps')}.
+"""
+
+PAGES["_Sidebar"] = f"""<h4>Setup:</h4>
+
+* {L('First-Steps')}
+* {L('Builder-Pattern')}
+* {L('Definitions')}
+* {L('Color-Scheme')}
+* {L('Renderer')}
+* {L('Win32-Input')}
+* {L('Overlay')}
+
+<h4>Widgets:</h4>
+
+* {L('Button')}
+* {L('CheckBox')}
+* {L('ColorPicker')}
+* {L('ComboBox')}
+* {L('Container')}
+* {L('ItemSelector')}
+* {L('KeyBinder')}
+* {L('Label')}
+* {L('ListBox')}
+* {L('MultiBox')}
+* {L('Slider')}
+* {L('TabPanel')}
+* {L('TextBox')}
+
+<h4>Functions — CWidgets:</h4>
+
+* {L('SetPosition')}, {L('GetPosition')}, {L('GetAbsolutePosition')}, {L('SetSize')}, {L('GetSize')}, {L('PreferredSize')}
+* {L('SetFlow')}, {L('GetFlow')}, {L('SetTitle')}, {L('GetTitle')}, {L('SetTooltip')}, {L('GetTooltip')}
+* {L('SetFlags')}, {L('GetFlags')}, {L('IsUnlocked')}, {L('SetMedium')}, {L('GetMedium')}
+* {L('SetFont')}, {L('GetFont')}, {L('GetType')}, {L('GetWindowContainer')}, {L('GetParentWidget')}, {L('GetParentContainer')}
+* {L('SetAnimationType')}, {L('UsesAnimation')}, {L('InteractiveArea')}, {L('Place')}, {L('Resize')}
+
+<h4>Functions — CContainer:</h4>
+
+* {L('Render')}, {L('SaveToFile')}, {L('LoadFromFile')}, {L('AddWidget')}, {L('Arrange')}, {L('SelectTab')}
+* {L('SetScrollBarState')}, {L('GetScrollBarState')}, {L('GetScrollOffset')}, {L('GetScrollOffsetX')}
+* {L('SetFocusedWidget')}, {L('GetFocusedWidget')}, {L('SetChildFlow')}, {L('SetCursor')}, {L('GetCursor')}
+
+<h4>Functions — shared:</h4>
+
+* {L('AddCallback')}, {L('AddEntry')}, {L('AddTab')}, {L('SetState')}, {L('GetState')}, {L('SetKey')}, {L('GetKey')}
+* {L('SetIndex')}, {L('GetIndex')}, {L('SetValue')}, {L('GetValue')}, {L('SetColor')}, {L('GetColor')}
+* {L('SetText')}, {L('GetText')}, {L('SetStyle')}, {L('SetRange')}, {L('SetPrefix')}, {L('AddLinkCallback')}
+
+<h4>Functions — CBuilder:</h4>
+
+* {L('CBuilder-Widget')}, {L('CBuilder-Title')}, {L('SpawnIn')}, {L('Animation')}, {L('CBuilder-Callback')}, {L('HREF')}, {L('Entries')}
+
+<h4>Custom widgets:</h4>
+
+* {L('Geometry')}, {L('Update')}, {L('Input')}, {L('Save')}, {L('Load')}, {L('Tooltip')}
+
+<h4>CRenderer:</h4>
+
+* {L('CRenderer-Initialize')}, {L('CRenderer-BeginFrame')}, {L('CRenderer-EndFrame')}, {L('CRenderer-BlurredRectangle')} … see {L('Renderer')}
+
+<h4>CInput / COverlay:</h4>
+
+* {L('CInput-PullInput')}, {L('COverlay-Hijack')}, {L('COverlay-Follow')}
+"""
+
+PAGES["_Footer"] = "[FGUI on GitHub](https://github.com/otvv/fgui) · [Issues](https://github.com/otvv/fgui/issues)"
+
+
+def main() -> None:
+    remove = {
+        "Aliases.md",
+        "Under-Construction.md",
+    }
+    for name in remove:
+        path = ROOT / name
+        if path.exists():
+            path.unlink()
+
+    # Map internal keys to filenames
+    file_key = {
+        "WidgetInput": "Input",
+        "WidgetTooltip": "Tooltip",
+        "Win32-Input": "Win32-Input",
+        "Color-Scheme": "Color-Scheme",
+        "Builder-Pattern": "Builder-Pattern",
+        "First-Steps": "First-Steps",
+    }
+
+    for key, content in PAGES.items():
+        fname = file_key.get(key, key) + ".md"
+        (ROOT / fname).write_text(content, encoding="utf-8", newline="\n")
+
+    print(f"Wrote {len(PAGES)} pages to {ROOT}")
+
+
+if __name__ == "__main__":
+    main()

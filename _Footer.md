@@ -1,1 +1,1 @@
-You can also read the library comments/functions for additional info.
+[FGUI on GitHub](https://github.com/otvv/fgui) · [Issues](https://github.com/otvv/fgui/issues)
