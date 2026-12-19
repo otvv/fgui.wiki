@@ -91,9 +91,7 @@ A host can also feed input itself. See [Input System](https://github.com/otvv/fg
 
 Call `Inject::External::Shutdown()` or `Inject::Internal::Shutdown()` before the DLL unloads. Restore the original window procedure if you subclassed it.
 
-A full injected D3D12 sketch is on [DLL Example](https://github.com/otvv/fgui/wiki/DLL-Example) and in `examples/dll_d3d12.cpp`.
-
 ***
 
 ### What's next?
-See [DLL Example](https://github.com/otvv/fgui/wiki/DLL-Example).
+See [Platform Files](https://github.com/otvv/fgui/wiki/Platform-Files).

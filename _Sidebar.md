@@ -3,7 +3,6 @@
 * [First Steps](https://github.com/otvv/fgui/wiki/First-Steps)
 * [Building](https://github.com/otvv/fgui/wiki/Building)
 * [Injection](https://github.com/otvv/fgui/wiki/Injection)
-* [DLL Example](https://github.com/otvv/fgui/wiki/DLL-Example)
 * [Menu Layout](https://github.com/otvv/fgui/wiki/Menu-Layout)
 * [Builder Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern)
 * [Definitions](https://github.com/otvv/fgui/wiki/Definitions)
@@ -220,4 +219,3 @@
 <h4>Inject:</h4>
 
 * [Injection](https://github.com/otvv/fgui/wiki/Injection)
-* [DLL Example](https://github.com/otvv/fgui/wiki/DLL-Example)

@@ -27,13 +27,11 @@ This builds `fgui` and, by default, `fgui_demo`. Visual Studio puts the demo in 
 |--------|---------|---------|
 | `FGUI_RENDERER` | `D3D12` | `D3D12` or `VULKAN`. Pick one. |
 | `FGUI_BUILD_DEMO` | `ON` | Build the overlay demo |
-| `FGUI_BUILD_DLL_EXAMPLE` | `OFF` | Build `examples/dll_d3d12.cpp` as a DLL |
 | `FGUI_USE_BUNDLED_FREETYPE` | `ON` | Build FreeType from the submodule |
 
 ```text
 cmake -S . -B build -DFGUI_RENDERER=VULKAN
 cmake -S . -B build -DFGUI_BUILD_DEMO=OFF
-cmake -S . -B build -DFGUI_BUILD_DLL_EXAMPLE=ON
 ```
 
 CMake adds the repository root and `dependencies/json/single_include` to the public include path. Link `fgui`. Define `FGUI_IMPLEMENTATION` in one source file of the host project.

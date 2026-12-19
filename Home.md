@@ -11,7 +11,6 @@ FGUI is a C++17 menu library with a Direct3D 12 or Vulkan renderer, Win32 input,
 * [First Steps](https://github.com/otvv/fgui/wiki/First-Steps): `FGUI_IMPLEMENTATION`, a window container, and the render call
 * [Building](https://github.com/otvv/fgui/wiki/Building): submodules, CMake, D3D12 or Vulkan
 * [Injection](https://github.com/otvv/fgui/wiki/Injection): `Inject::External` and `Inject::Internal`
-* [DLL Example](https://github.com/otvv/fgui/wiki/DLL-Example): injected D3D12 sample
 * [Menu Layout](https://github.com/otvv/fgui/wiki/Menu-Layout): windows, groups, auto placement
 * [Builder Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern): fluent widget setup
 * [Color Scheme](https://github.com/otvv/fgui/wiki/Color-Scheme): `FGUI::CONFIG` colors
