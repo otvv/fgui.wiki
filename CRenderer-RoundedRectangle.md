@@ -15,4 +15,4 @@ Radius, optional glass and corner flags.
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer RoundedBlurredRectangle](https://github.com/otvv/fgui/wiki/CRenderer-RoundedBlurredRectangle) function.
+Next you will learn about the [CRenderer RoundedGradient](https://github.com/otvv/fgui/wiki/CRenderer-RoundedGradient) function.

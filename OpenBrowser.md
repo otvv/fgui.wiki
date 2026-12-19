@@ -2,7 +2,7 @@
 
 <h4>What it does:</h4>
 
-Opens a URL with the shell.
+Opens a URL through `FGUI::OpenUrl`. On Windows that is `ShellExecuteW`. See [Platform](https://github.com/otvv/fgui/wiki/Platform).
 
 <h4>Parameters:</h4>
 

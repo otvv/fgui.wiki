@@ -1,18 +1,5 @@
 ## COverlay::GetTarget
 
-<h4>What it does:</h4>
+This API was removed. Pass the game `HWND` to `Inject::External::Initialize`.
 
-Returns the hijacked `HWND`.
-
-<h4>What it returns:</h4>
-
-`HWND`.
-
-<h4>Used on:</h4>
-
-* [Overlay](https://github.com/otvv/fgui/wiki/Overlay) (`FGUI::OVERLAY`)
-
-***
-
-### What's next?
-Next you will learn about the [COverlay GetWindow](https://github.com/otvv/fgui/wiki/COverlay-GetWindow) function.
+See [Injection](https://github.com/otvv/fgui/wiki/Injection).

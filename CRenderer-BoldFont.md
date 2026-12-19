@@ -1,18 +1,5 @@
 ## CRenderer::BoldFont
 
-<h4>What it does:</h4>
+This API was removed. Pass `bold = true` to `CreateFont`, or set bold on the widget font.
 
-Derives a bold variant from a font handle.
-
-<h4>What it returns:</h4>
-
-`FGUI::FONT`.
-
-<h4>Used on:</h4>
-
-* [Renderer](https://github.com/otvv/fgui/wiki/Renderer) (`FGUI::RENDER`)
-
-***
-
-### What's next?
-Next you will learn about the [CRenderer GetScreenSize](https://github.com/otvv/fgui/wiki/CRenderer-GetScreenSize) function.
+See [CRenderer::CreateFont](https://github.com/otvv/fgui/wiki/CRenderer-CreateFont).

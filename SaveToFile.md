@@ -2,7 +2,7 @@
 
 <h4>What it does:</h4>
 
-Writes widget state to a JSON file.
+Writes savable widget state to a JSON file. Nested groups flatten into the same object. See [Configs](https://github.com/otvv/fgui/wiki/Configs).
 
 <h4>Parameters:</h4>
 

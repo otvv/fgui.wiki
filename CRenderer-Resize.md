@@ -1,4 +1,4 @@
-## CWidgets::Resize
+## CRenderer::Resize
 
 <h4>What it does:</h4>
 
@@ -10,9 +10,9 @@ Width and height in pixels.
 
 <h4>Used on:</h4>
 
-Every widget. Defined on `CWidgets` and inherited by all controls.
+* [Renderer](https://github.com/otvv/fgui/wiki/Renderer) (`FGUI::RENDER`)
 
 ***
 
 ### What's next?
-Next you will learn about the [CRenderer PumpMessages](https://github.com/otvv/fgui/wiki/CRenderer-PumpMessages) function.
+See [Injection](https://github.com/otvv/fgui/wiki/Injection). On the internal path, call `OnSwapchain` again after the host recreates the swap chain.

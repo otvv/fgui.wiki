@@ -1,14 +1,5 @@
 ## COverlay::Release
 
-<h4>What it does:</h4>
+This API was removed. Call `FGUI::Inject::External::Shutdown()`.
 
-Destroys the overlay window.
-
-<h4>Used on:</h4>
-
-* [Overlay](https://github.com/otvv/fgui/wiki/Overlay) (`FGUI::OVERLAY`)
-
-***
-
-### What's next?
-Next you will learn about the [COverlay GetTarget](https://github.com/otvv/fgui/wiki/COverlay-GetTarget) function.
+See [Injection](https://github.com/otvv/fgui/wiki/Injection).

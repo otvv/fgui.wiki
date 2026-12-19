@@ -4,17 +4,23 @@
 
 Welcome to the **FGUI** wiki.
 
-This library ships a Direct3D 12 renderer, Win32 input, optional window hijacker (for external overlay), JSON save/load config system and auto widget positioning.
+FGUI is a C++17 menu library with a Direct3D 12 or Vulkan renderer, Win32 input, JSON configs, and auto widget placement. A host can draw an external overlay or composite the menu into a game swap chain.
 
 <h4>Start here</h4>
 
-* [First Steps](https://github.com/otvv/fgui/wiki/First-Steps): CMake, `FGUI_IMPLEMENTATION`, demo loop
+* [First Steps](https://github.com/otvv/fgui/wiki/First-Steps): `FGUI_IMPLEMENTATION`, a window container, and the render call
+* [Building](https://github.com/otvv/fgui/wiki/Building): submodules, CMake, D3D12 or Vulkan
+* [Injection](https://github.com/otvv/fgui/wiki/Injection): `Inject::External` and `Inject::Internal`
+* [DLL Example](https://github.com/otvv/fgui/wiki/DLL-Example): injected D3D12 sample
+* [Menu Layout](https://github.com/otvv/fgui/wiki/Menu-Layout): windows, groups, auto placement
 * [Builder Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern): fluent widget setup
-* [Basic Theming](https://github.com/otvv/fgui/wiki/Color-Scheme): `FGUI::CONFIG` colors
-* [Animation](https://github.com/otvv/fgui/wiki/Animation): `FGUI::ANIM` timing
-* [Renderer](https://github.com/otvv/fgui/wiki/Renderer): `FGUI::RENDER`
+* [Color Scheme](https://github.com/otvv/fgui/wiki/Color-Scheme): `FGUI::CONFIG` colors
+* [Configs](https://github.com/otvv/fgui/wiki/Configs): `SaveToFile` / `LoadFromFile`
 * [Input System](https://github.com/otvv/fgui/wiki/Win32-Input): `FGUI::INPUT`
-* [External Overlay](https://github.com/otvv/fgui/wiki/Overlay): external `FGUI::OVERLAY`
+* [Renderer](https://github.com/otvv/fgui/wiki/Renderer): `FGUI::RENDER`
+* [Platform](https://github.com/otvv/fgui/wiki/Platform): clipboard, URLs, font folder
+* [Platform Files](https://github.com/otvv/fgui/wiki/Platform-Files): which files are OS-specific
+* [Animation](https://github.com/otvv/fgui/wiki/Animation): `FGUI::ANIM` timing
 
 <h4>Widgets</h4>
 
@@ -26,6 +32,7 @@ You can also check for the documentation of every public function from the libra
 
 <h4>Notes</h4>
 
-* Virtual-key codes are Windows VK values (ex: `0x2D` is Insert).
-* Group boxes are `CContainer` widgets spawned inside a CContainer (window) parent.
+* Virtual-key codes are Windows VK values (ex: `0x2D` is Insert). `FGUI::KEY` uses the same indices.
+* Group boxes are `CContainer` widgets spawned inside a `CContainer` window parent.
 * Leave out `Position()` to let FGUI stack or tile children automatically.
+* The current tree builds on Windows. Platform files are the swap point for a later Linux port.

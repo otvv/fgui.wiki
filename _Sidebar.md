@@ -1,9 +1,19 @@
 <h4>Setup:</h4>
 
 * [First Steps](https://github.com/otvv/fgui/wiki/First-Steps)
+* [Building](https://github.com/otvv/fgui/wiki/Building)
+* [Injection](https://github.com/otvv/fgui/wiki/Injection)
+* [DLL Example](https://github.com/otvv/fgui/wiki/DLL-Example)
+* [Menu Layout](https://github.com/otvv/fgui/wiki/Menu-Layout)
 * [Builder Pattern](https://github.com/otvv/fgui/wiki/Builder-Pattern)
 * [Definitions](https://github.com/otvv/fgui/wiki/Definitions)
 * [Color Scheme](https://github.com/otvv/fgui/wiki/Color-Scheme)
+* [Configs](https://github.com/otvv/fgui/wiki/Configs)
+* [Animation](https://github.com/otvv/fgui/wiki/Animation)
+* [Input System](https://github.com/otvv/fgui/wiki/Win32-Input)
+* [Renderer](https://github.com/otvv/fgui/wiki/Renderer)
+* [Platform](https://github.com/otvv/fgui/wiki/Platform)
+* [Platform Files](https://github.com/otvv/fgui/wiki/Platform-Files)
 
 <h4>Widgets:</h4>
 
@@ -173,8 +183,6 @@
 
 * [Renderer](https://github.com/otvv/fgui/wiki/Renderer)
 * [CRenderer::BeginFrame](https://github.com/otvv/fgui/wiki/CRenderer-BeginFrame)
-* [CRenderer::BlurredRectangle](https://github.com/otvv/fgui/wiki/CRenderer-BlurredRectangle)
-* [CRenderer::BoldFont](https://github.com/otvv/fgui/wiki/CRenderer-BoldFont)
 * [CRenderer::CreateFont](https://github.com/otvv/fgui/wiki/CRenderer-CreateFont)
 * [CRenderer::EndFrame](https://github.com/otvv/fgui/wiki/CRenderer-EndFrame)
 * [CRenderer::GetScreenSize](https://github.com/otvv/fgui/wiki/CRenderer-GetScreenSize)
@@ -184,38 +192,32 @@
 * [CRenderer::Line](https://github.com/otvv/fgui/wiki/CRenderer-Line)
 * [CRenderer::Outline](https://github.com/otvv/fgui/wiki/CRenderer-Outline)
 * [CRenderer::PopClip](https://github.com/otvv/fgui/wiki/CRenderer-PopClip)
-* [CRenderer::PumpMessages](https://github.com/otvv/fgui/wiki/CRenderer-PumpMessages)
 * [CRenderer::PushClip](https://github.com/otvv/fgui/wiki/CRenderer-PushClip)
 * [CRenderer::Rectangle](https://github.com/otvv/fgui/wiki/CRenderer-Rectangle)
 * [CRenderer::Resize](https://github.com/otvv/fgui/wiki/CRenderer-Resize)
-* [CRenderer::RoundedBlurredRectangle](https://github.com/otvv/fgui/wiki/CRenderer-RoundedBlurredRectangle)
 * [CRenderer::RoundedGradient](https://github.com/otvv/fgui/wiki/CRenderer-RoundedGradient)
 * [CRenderer::RoundedRectangle](https://github.com/otvv/fgui/wiki/CRenderer-RoundedRectangle)
-* [CRenderer::SetBackdrop](https://github.com/otvv/fgui/wiki/CRenderer-SetBackdrop)
 * [CRenderer::Shutdown](https://github.com/otvv/fgui/wiki/CRenderer-Shutdown)
 * [CRenderer::Text](https://github.com/otvv/fgui/wiki/CRenderer-Text)
-* [CRenderer::Window](https://github.com/otvv/fgui/wiki/CRenderer-Window)
 
 <h4>CInput:</h4>
 
-* [Win32 Input](https://github.com/otvv/fgui/wiki/Win32-Input)
+* [Input System](https://github.com/otvv/fgui/wiki/Win32-Input)
 * [CInput::AddWheel](https://github.com/otvv/fgui/wiki/CInput-AddWheel)
-* [CInput::Attach](https://github.com/otvv/fgui/wiki/CInput-Attach)
 * [CInput::ConsumeWheel](https://github.com/otvv/fgui/wiki/CInput-ConsumeWheel)
 * [CInput::GetCursorPos](https://github.com/otvv/fgui/wiki/CInput-GetCursorPos)
 * [CInput::GetCursorPosDelta](https://github.com/otvv/fgui/wiki/CInput-GetCursorPosDelta)
-* [CInput::GetWheelDelta](https://github.com/otvv/fgui/wiki/CInput-GetWheelDelta)
 * [CInput::IsCursorInArea](https://github.com/otvv/fgui/wiki/CInput-IsCursorInArea)
 * [CInput::IsKeyHeld](https://github.com/otvv/fgui/wiki/CInput-IsKeyHeld)
 * [CInput::IsKeyPressed](https://github.com/otvv/fgui/wiki/CInput-IsKeyPressed)
 * [CInput::IsKeyReleased](https://github.com/otvv/fgui/wiki/CInput-IsKeyReleased)
 * [CInput::PullInput](https://github.com/otvv/fgui/wiki/CInput-PullInput)
+* [CInput::SetCursor](https://github.com/otvv/fgui/wiki/CInput-SetCursor)
+* [CInput::SetKey](https://github.com/otvv/fgui/wiki/CInput-SetKey)
+* [CInput::SetPlatformPoll](https://github.com/otvv/fgui/wiki/CInput-SetPlatformPoll)
+* [CInput::SetSurface](https://github.com/otvv/fgui/wiki/CInput-SetSurface)
 
-<h4>COverlay:</h4>
+<h4>Inject:</h4>
 
-* [Overlay](https://github.com/otvv/fgui/wiki/Overlay)
-* [COverlay::Follow](https://github.com/otvv/fgui/wiki/COverlay-Follow)
-* [COverlay::GetTarget](https://github.com/otvv/fgui/wiki/COverlay-GetTarget)
-* [COverlay::GetWindow](https://github.com/otvv/fgui/wiki/COverlay-GetWindow)
-* [COverlay::Hijack](https://github.com/otvv/fgui/wiki/COverlay-Hijack)
-* [COverlay::Release](https://github.com/otvv/fgui/wiki/COverlay-Release)
+* [Injection](https://github.com/otvv/fgui/wiki/Injection)
+* [DLL Example](https://github.com/otvv/fgui/wiki/DLL-Example)

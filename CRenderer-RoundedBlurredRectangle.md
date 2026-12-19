@@ -1,14 +1,5 @@
 ## CRenderer::RoundedBlurredRectangle
 
-<h4>What it does:</h4>
+This API was removed. Backdrop blur is no longer part of the renderer.
 
-Frosted rounded panel.
-
-<h4>Used on:</h4>
-
-* [Renderer](https://github.com/otvv/fgui/wiki/Renderer) (`FGUI::RENDER`)
-
-***
-
-### What's next?
-Next you will learn about the [CRenderer BlurredRectangle](https://github.com/otvv/fgui/wiki/CRenderer-BlurredRectangle) function.
+See [Renderer](https://github.com/otvv/fgui/wiki/Renderer).

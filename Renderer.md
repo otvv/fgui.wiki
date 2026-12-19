@@ -2,25 +2,28 @@
 
 <h4>Introduction:</h4>
 
-`FGUI::RENDER` is a `FGUI::CRenderer` instance. It owns the swap chain when you call `Initialize(width, height, title)` or attaches to your `HWND`.
+`FGUI::RENDER` is a `FGUI::CRenderer` instance. Hosts normally draw through [Injection](https://github.com/otvv/fgui/wiki/Injection). `Inject::External` and `Inject::Internal` call `BeginFrame`, the menu, and `EndFrame`.
+
+Custom widget drawing can still call the public primitives from `Geometry()`.
 
 <h4>Lifecycle</h4>
 
-* `Initialize(HWND)` / `Initialize(int, int, const wchar_t*)`
-* `Shutdown()`, `Resize`, `PumpMessages`, `BeginFrame`, `EndFrame`
-* `Window()`, `SetBackdrop(HWND)` for blur sampling
+* `Initialize` / `AttachD3D12` / `AttachVulkan` depending on the renderer
+* `Shutdown`, `Resize`, `BeginFrame`, `EndFrame`
 * `PushClip` / `PopClip`
+* `SetBackBufferIndex` or `SetSwapchainImage` on the internal path
 
 <h4>Drawing</h4>
 
 * `Rectangle`, `Outline`, `Gradient`, `Line`, `Text`
 * `RoundedRectangle`, `RoundedGradient`
-* `BlurredRectangle`, `RoundedBlurredRectangle`
-* `CreateFont`, `BoldFont`, `GetTextSize`, `GetScreenSize`
+* `CreateFont`, `GetTextSize`, `GetScreenSize`
 
-Custom drawing should stay inside widget `Geometry()` overrides.
+Fonts come from FreeType. `GetTextSize` measures on the CPU and does not need a live GPU frame.
+
+The old blur, backdrop, `PumpMessages`, and `Window` calls are gone. Overlay setup is on the Injection page.
 
 ***
 
 ### What's next?
-See [Win32 Input](https://github.com/otvv/fgui/wiki/Win32-Input).
+See [Input System](https://github.com/otvv/fgui/wiki/Win32-Input).
